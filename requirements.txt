@@ -1,0 +1,19 @@
+# Python 依赖
+# 版本已在开发环境实测通过（Python 3.10.8）
+
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+pandas>=2.0.0
+numpy>=1.26.0
+jieba>=0.42.1
+
+# 可视化（注意：1.2.1 无 Tab / DraggablePageLayout，大屏需手写 HTML）
+pyecharts==1.2.1
+
+# 可选：进阶前后端联动
+fastapi>=0.110.0
+uvicorn>=0.27.0
+
+# 可选：WebSocket 实时流（加分项）
+websockets>=12.0

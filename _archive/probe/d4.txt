@@ -1,0 +1,30 @@
+yearList 原文：
+[
+            {
+                year: '2026',
+                url: 'https://yz.chsi.com.cn/kyzx/kydt/202602/20260228/2293449091.html'
+            },
+            {
+                year: '2025',
+                url: 'https://yz.chsi.com.cn/kyzx/kydt/202502/20250224/2293352961.html'
+            },
+            {
+                year: '2024',
+                url: 'https://yz.chsi.com.cn/kyzx/kydt/202403/20240312/2293269479.html'
+            },
+            {
+                year: '2023',
+                url: 'https://yz.chsi.com.cn/kyzx/kydt/202303/20230310/2265487748.html'
+            },
+            {
+                year: '2022',
+                url: 'https://yz.chsi.com.cn/kyzx/kydt/202203/20220311/2172338979.html'
+            }
+        ]
+
+共 5 个年度公告 URL
+  2293449091.html                st=200 tables=0 rows=0 len=30780
+  2293352961.html                st=200 tables=0 rows=0 len=30845
+  2293269479.html                st=200 tables=0 rows=0 len=31040
+  2265487748.html                st=200 tables=0 rows=0 len=30731
+  2172338979.html                st=200 tables=0 rows=0 len=31600

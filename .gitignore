@@ -1,0 +1,48 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+
+# ===== 数据库（可由 schema.sql + CSV 重建，不进 Git）=====
+data/db/*.db
+data/db/*.db-journal
+data/db/*.db-wal
+data/db/*.db-shm
+
+# ===== 临时文件 =====
+*.tmp
+*.bak
+*.log.old
+~$*
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== 大文件压缩包 =====
+data/raw/*.zip
+*.7z
+
+# ===== 说明 =====
+# data/raw/*.csv          进 Git（数据真实性举证，体积可控）
+# data/raw/*.manifest.json 进 Git（SHA256 校验）
+# data/clean/*.csv        进 Git
+# data/agg/*.csv          进 Git
+# logs/*.log              进 Git（采集合规证据）
+# data/raw/verify_shots/  体积大，若总量 >50MB 则单独压缩提交
