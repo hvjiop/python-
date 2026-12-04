@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.tmp/
+.tools/
+.venv/
+logs/spider.log
+logs/requests.jsonl
+data/raw_jobs.jsonl
+data/jobs_index.json
+data/jobs.db
+probes/*.html
