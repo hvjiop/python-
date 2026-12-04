@@ -1,152 +1,178 @@
-# 招聘岗位 × 公考/考研历史数据采集项目
+# 就业市场数据分析与可视化
 
-对应任务 1-5：站点探查 → 爬虫工程 → 全量采集 → 数据落盘 → 质量校验。
+《Python 数据分析与可视化》课程大作业
 
-- 主数据源：**实习僧**（公开实习岗位）
-- 历史数据源：国家公务员局公告/华图统计表、事业单位联考公开报道、教育部考研国家线公开转录、院校复试线报道
-- 采集时间：**2026-12-04 18:53—19:29**（全部数据在 36 分钟内完成，满足“一周内完成数值采集”）
-- 代码仓库：`git@github.com:hvjiop/python-.git`（本地 `.git/config` 已配置 origin）
-- 采集方式：`requests + BeautifulSoup`，单线程，随机延时 1.0-1.8 秒，失败重试 3 次，逐 URL 日志
-- 合规声明：只抓公开页面；不登录、不采集简历/联系方式、不绕过验证码或 WAF、不并发轰炸
+用公开数据源分析就业市场的薪资结构、技能需求与区域分布，并通过 Pyecharts 构建交互式数据大屏。
 
 ---
 
-## 1. 快速开始
+## 项目概览
 
-```powershell
-# 1) 安装依赖（本项目在 Python 3.14 + requests 2.34 / bs4 4.15 下验证）
-pip install -r requirements.txt
-
-# 2) 最小可抓取性 Demo（1 页列表 + 10 条详情）
-python demo_probe.py
-
-# 3) 采集岗位：目标 1200 条（含去重余量），详情页补齐字段
-python spider.py --source shixiseng --target 1200 --pages 70 --resume
-
-# 4) 采集历史数据（华图国考 + 考研国家线 + 人工核对种子）
-python spider.py --source history
-
-# 5) 质量校验（默认回访 10 条原始页面）
-python qc.py --verify-sample 10
-
-# 6) 可选：写入 SQLite
-python build_sqlite.py
-```
-
-如果中途中断，直接加 `--resume` 重跑：列表索引在 `data/jobs_index.json`，明细断点在 `data/raw_jobs.jsonl`。
+| 项 | 内容 |
+|---|---|
+| 选题方向 | 方向 A：区域就业市场与薪资竞争力分析 |
+| 数据来源 | 中国公共招聘网（主）、实习僧（辅）、研招网（宏观） |
+| 数据规模 | 主源 ≥1200 条 / 分层 ≥800 条 / 实习 ≥800 条 |
+| 技术栈 | requests + BeautifulSoup + pandas + jieba + SQLite + pyecharts 1.2.1 |
+| 团队规模 | 4 人 / 6 周 |
 
 ---
 
-## 2. 目录结构
+## 分析维度
+
+### 截面分析（单时点）
+
+| # | 维度 | 数据源 | 图表 |
+|---|---|---|---|
+| 1 | 学历 × 薪资相关性 | 实习僧 | 柱状图 |
+| 2 | 城市薪资分布 | 公共招聘网 / 实习僧 | 箱线图 |
+| 3 | 技能需求结构 | 实习僧 | 词云 |
+| 4 | 城市 × 行业岗位密度 | 公共招聘网（分层） | 热力图 |
+| 5 | 区域岗位分布 | 公共招聘网（分层） | 地图 |
+
+### 双期对比（W2 / W4 两次采集）
+
+| # | 维度 | 方法 | 图表 |
+|---|---|---|---|
+| 6 | 岗位结构变化 | 主键跨期追踪（持续/新增/下架） | Timeline |
+
+### 宏观序列（官方多年数据）
+
+| # | 维度 | 数据源 | 图表 |
+|---|---|---|---|
+| 7 | 考研国家线 5 年趋势 | 研招网 | 折线图 |
+| 8 | 国考招录规模变化 | 公告人工整理 | 柱状图 |
+
+---
+
+## 目录结构
 
 ```
 .
-├─ spider.py                  # 采集主脚本（源A + 源B）
-├─ demo_probe.py              # 任务1 最小 Demo
-├─ qc.py                      # 任务5 质量校验 + 报告生成
-├─ build_sqlite.py            # 可选：CSV -> SQLite
-├─ requirements.txt
-├─ data/
-│  ├─ jobs_index.json         # 列表页索引（uuid + 列表字段）
-│  ├─ raw_jobs.jsonl          # 明细断点（逐条追加，可 resume）
-│  ├─ raw_jobs.csv            # 源A 原始岗位数据（交付物）
-│  ├─ raw_history.csv         # 源B 原始历史数据（交付物）
-│  ├─ history_seed.csv        # 人工核对的公开历史数据（带来源 URL）
-│  ├─ clean_jobs.csv          # 去重后岗位（附质检标记）
-│  ├─ clean_jobs_valid.csv    # 去重且无阻断性问题
-│  ├─ clean_history.csv       # 去重后历史数据
-│  ├─ qc_jobs_issues.csv      # 岗位异常清单
-│  ├─ qc_history_issues.csv   # 历史数据异常清单
-│  ├─ authenticity_sample.csv # 真实性回访抽样
-│  ├─ demo_sample.csv         # 最小 Demo 样例
-│  └─ jobs.db                 # 可选 SQLite
-├─ docs/
-│  ├─ site_survey_report.md   # 任务1 站点探查报告
-│  ├─ data_dictionary.md      # 字段字典
-│  └─ qc_report.md            # 任务5 校验报告（自动生成）
-└─ logs/
-   ├─ spider.log              # 运行日志（每条 URL 的成功/失败/耗时）
-   └─ requests.jsonl          # 结构化请求日志
+├── src/
+│   ├── spider/                 爬虫（4 个数据源）
+│   ├── storage/                SQLite 建库与导入
+│   ├── clean/                  清洗与特征工程
+│   ├── analysis/               统计分析
+│   └── dashboard/              可视化大屏
+│       ├── charts/             每个图表一个模块
+│       ├── assets/             echarts 本地化资源
+│       ├── index.html          最终大屏
+│       └── build_page.py       页面拼装
+├── data/
+│   ├── raw/                    原始数据（CSV + manifest）
+│   ├── clean/                  清洗后数据
+│   ├── agg/                    图表数据（8 CSV + KPI）
+│   └── db/                     SQLite 库（不进 Git）
+├── docs/                       项目文档
+│   └── team/                   四份分工文件
+├── report/                     数据分析报告
+├── ppt/                        立项与答辩 PPT
+├── demo/                       演示录屏
+├── logs/                       采集日志
+└── _archive/                   归档（过程留档，不计入交付）
 ```
 
 ---
 
-## 3. 数据规模与字段
+## 快速开始
 
-### 源A 岗位
+### 环境依赖
 
-- `raw_jobs.csv`：**1,200 条**原始岗位；按“岗位名+公司+城市”去重后 **1,175 条**，其中 1,173 条无阻断性问题
-- 必含字段：`job_title`、`company`、`salary_raw`、`education`、`experience`、`city`、`skills`、`industry`、`publish_date`
-- 附加字段：`job_id`、`source_url`、`collected_at`、`days_per_week`、`duration`、`description`，便于回访与复现
-- 每条记录均可通过 `source_url` 回到原始详情页核对
-- 发布时间分布：2026-12-02 至 2026-12-04，全部为采集日前 3 天内新刷新岗位
-- 字段完整率：岗位名/公司/薪资/学历/经验/城市/行业/发布时间均为 100%；`skills` 80.7%（描述未提技能时为空）
+```bash
+pip install -r requirements.txt
+```
 
-### 源B 历史数据
+**关键版本**：`pyecharts==1.2.1`（注意：1.2.1 没有 `Tab` 和 `DraggablePageLayout`，大屏需手写 HTML 拼装）
 
-- `raw_history.csv`：**54 条**（2019-2026 国考全国汇总 8 条；2024-2026 国考合格线 9 条；2025 省考 23 省联考汇总 1 条；2024 事业单位联考 5 条；2025-2026 考研国家线 28 条；2025 院校复试线 3 条）
-- 字段：`category`、`job_or_school`、`recruit_num`、`apply_num`、`competition_ratio`、`score_line`、`year`
-- 附加字段：`region`、`source`、`source_url`、`collected_at`、`note`
-- 未披露字段保持为空，不推算、不编造
+### 一键跑通
 
-字段口径见 [docs/data_dictionary.md](docs/data_dictionary.md)。
+```bash
+# 1. 采集（每源约 2-3 分钟）
+python src/spider/spider_mohrss.py
+python src/spider/spider_mohrss_stratified.py
+python src/spider/spider_shixiseng.py
+python src/spider/spider_kaoyan.py
 
----
+# 2. 建库并导入
+python src/storage/load_to_db.py
 
-## 4. 采集实现要点
+# 3. 清洗
+python src/clean/clean.py
 
-1. **SSR 解析**：实习僧列表页数据在 `window.__NUXT__`，是“函数参数 + 对象字面量”而非 JSON。`spider.py` 内置 `JsLiteralParser`，解析参数映射后还原岗位数组。
-2. **字体反爬处理**：列表页标题含 PUA 图标字符，会吃掉“一”等汉字；流程设计为“列表页发现 uuid → 详情页取 `.new_job_name`”，并在清洗时剔除 PUA 码点。
-3. **限速与重试**：所有请求经过 `HttpClient`，随机延时 1.0-1.8 秒；失败重试 3 次；连续 8 次详情失败自动停止，避免把封禁误判为“没数据”。
-4. **日志与断点**：每条请求写 `logs/requests.jsonl`（URL、状态码、字节数、耗时、是否 block、错误）；明细逐条追加 `raw_jobs.jsonl`，支持 `--resume`。
-5. **原始优先**：只做 HTML 实体解码、PUA 剔除、空白归一；不改写薪资/学历/经验原文。
-6. **源B 采集**：华图国考表用 `BeautifulSoup` 解析；考研国家线通过 GitHub API 读取公开 CSV 转录；国考合格线/事业单位/院校线用带 URL 的种子表 `history_seed.csv` 逐条录入，全部可回访。
+# 4. 生成图表数据
+python src/clean/features.py
 
----
-
-## 5. 质量校验（`qc.py`）
-
-- **完整性**：逐字段统计非空/缺失/缺失率
-- **去重**：岗位名 + 公司 + 城市（归一化）；历史数据 category + job_or_school + year
-- **数值合理性**：薪资折算月薪 K，合理区间 1K-100K；面议不判异常；招录/报名为正整数，竞争比为正数并复算
-- **真实性抽查**：随机抽取 N 条，回访原始页面比对标题/公司/薪资/城市/学历
-- **输出**：`data/qc_jobs_issues.csv`、`data/qc_history_issues.csv`、`docs/qc_report.md`
+# 5. 生成大屏
+python src/dashboard/build_page.py
+# 输出：src/dashboard/index.html（断网可直接打开）
+```
 
 ---
 
-## 6. 已知限制
+## 数据真实性保障
 
-1. 实习岗位普遍不标注经验要求，`experience` 大量为“未标注”；这是源数据事实，不是漏采。
-2. `skills` 是从职位描述抽取的弱字段，站点没有标准技能标签；为空不代表岗位无技能要求。
-3. 拉勾有阿里云 WAF，V2EX 在当前网络不可达，GitHub 网络不稳定；因此源A 以实习僧为主，详见站点探查报告。
-4. 源B 的研招网/多数院校分数线是图片，当前只收录可直接文本核验的国家线与 3 所院校线；更大规模的院校报录比需要 OCR 或授权数据。
-5. 实习僧页面结构可能改版；若选择器失效，只需修改 `spider.py` 中 `parse_list_page` / `parse_detail_page`。
+| 机制 | 做法 |
+|---|---|
+| **原始层只读** | 每份 raw CSV 配 `manifest.json`，记录 SHA256 |
+| **每条可溯源** | 记录含 `source_url` / `crawled_at` / `crawl_batch` / `record_hash` |
+| **请求日志** | `logs/` 记录每次请求的 URL、状态码、耗时、sleep 间隔 |
+| **抽样截屏** | `data/raw/verify_shots/` 存 10 张网页截图，文件名对应记录 ID |
+| **参数固化** | `crawl_config.json` 进 Git，两期采集参数一致 |
+| **异常留档** | `data/clean/anomaly_list.csv` 保留原值，不静默删除 |
+
+复算哈希：
+```bash
+certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
+```
 
 ---
 
-## 7. 交付物对照
+## 已知数据局限
 
-| 任务 | 交付物 | 位置 |
+| 局限 | 影响 | 应对 |
 |---|---|---|
-| 任务1 站点探查 | 站点探查报告、最小 Demo | `docs/site_survey_report.md`、`demo_probe.py`、`data/demo_sample.csv` |
-| 任务2 爬虫工程 | 采集脚本 | `spider.py` |
-| 任务3 全量采集 | 原始岗位/历史数据 | `data/raw_jobs.csv`、`data/raw_history.csv` |
-| 任务4 数据落盘 | CSV + 可选 SQLite | `data/*.csv`、`data/jobs.db` |
-| 任务5 质量校验 | 校验记录、异常清单、报告 | `qc.py`、`data/qc_*_issues.csv`、`docs/qc_report.md` |
+| 公共招聘网学历字段 98.7% 为默认值 | 学历维度不可用 | 改用实习僧数据 |
+| 公共招聘网描述字段中位仅 6 字符 | 词云不可用 | 改用实习僧描述正文 |
+| `area_` 字段语义错乱 | 地区映射不可信 | 只用 `aab301` 行政区划码 |
+| 原始翻页采集湖北占 79.6% | 地图失真 | 补做城市分层采集 |
+| 无招聘历史快照 | 无法做多年趋势 | 招聘只做双期对比，宏观用官方数据 |
+| 国考竞争人数不可获取 | 该指标删除 | 只保留招录规模 |
 
-逐项验收对照见 [docs/acceptance_checklist.md](docs/acceptance_checklist.md)。
+详见 [数据字典](docs/数据字典.md) 与 [数据局限备查](docs/数据局限备查.md)。
 
 ---
 
-## 8. 数据来源引用
+## 文档索引
 
-- 实习僧岗位列表/详情：`https://www.shixiseng.com/`
-- 国考报名统计（华图）：`https://yn.huatu.com/zt/2020gjgwyksw/gkbmrs/`
-- 2026 国考合格线（国家公务员局，北京市政府转载）：`https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/tzxx/202601/t20260116_4437053.html`
-- 2025 国考合格线（光明网）：`https://m.gmw.cn/2025-01/15/content_1303948394.htm`
-- 2024 国考合格线（光明网）：`https://m.gmw.cn/2024-01/14/content_1303630770.htm`
-- 2024 事业单位联考（腾讯新闻转载北青报/华图）：`https://news.qq.com/rain/a/20240330A040GU00`
-- 2025/2026 考研国家线公开转录：`https://github.com/Dear-jia/ai-for-unidata`
-- 北京大学 2025 复试线：`https://mtoutiao.xdf.cn/kaoyan/202503/14168080.html`
-- 清华大学 2025 复试线：`https://mtoutiao.xdf.cn/kaoyan/202503/14113280.html`
-- 浙江大学 2025 复试线：`https://mtoutiao.xdf.cn/kaoyan/202512/15062485.html`
+| 文档 | 内容 |
+|---|---|
+| [数据字典](docs/数据字典.md) | 每个字段的实测分布、可用性、失效原因 |
+| [接口契约](docs/接口契约.md) | 采集→清洗→可视化三处交接标准 |
+| [维度定义](docs/维度定义.md) | 8 个分析维度的口径与数据源 |
+| [数据存储规范](docs/数据存储规范.md) | CSV + SQLite 三层结构、表结构、Git 策略 |
+| [排期总表](docs/排期总表.md) | 六周任务分解与依赖关系 |
+| [决策记录](docs/决策记录.md) | 每个设计选择的结论与理由 |
+| [洞察假设](docs/洞察假设.md) | 9 条待验证假设与报告主线 |
+
+### 分工文件
+
+| 角色 | 文件 |
+|---|---|
+| A 项目经理 & 数据架构 | [docs/team/A_项目经理.md](docs/team/A_项目经理.md) |
+| B 数据采集工程师 | [docs/team/B_数据采集.md](docs/team/B_数据采集.md) |
+| C 清洗与分析工程师 | [docs/team/C_清洗分析.md](docs/team/C_清洗分析.md) |
+| D 可视化工程师 | [docs/team/D_可视化.md](docs/team/D_可视化.md) |
+
+---
+
+## 数据来源声明
+
+本项目数据来源于以下公开渠道，仅用于课程学习与学术分析：
+
+- 中国公共招聘网（`job.mohrss.gov.cn`）— 人力资源和社会保障部主办
+- 实习僧（`www.shixiseng.com`）— 公开实习岗位信息
+- 中国研究生招生信息网（`yz.chsi.com.cn`）— 教育部主办
+
+采集遵守合理频率限制（单线程，间隔 0.25-0.5 秒/请求），未使用代理池，未对目标站点造成压力。
+>>>>>>> 7260f0f (初始提交：项目骨架 + 8份文档 + 4份分工文件)
