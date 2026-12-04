@@ -46,3 +46,12 @@ data/raw/*.zip
 # data/agg/*.csv          进 Git
 # logs/*.log              进 Git（采集合规证据）
 # data/raw/verify_shots/  体积大，若总量 >50MB 则单独压缩提交
+
+# ===== 本次采集流水线生成物 =====
+.tools/
+.tmp/
+data/jobs.db
+data/jobs_index.json
+data/raw_jobs.jsonl
+logs/spider.log
+logs/requests.jsonl

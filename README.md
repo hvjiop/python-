@@ -174,5 +174,26 @@ certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
 - 实习僧（`www.shixiseng.com`）— 公开实习岗位信息
 - 中国研究生招生信息网（`yz.chsi.com.cn`）— 教育部主办
 
-采集遵守合理频率限制（单线程，间隔 0.25-0.5 秒/请求），未使用代理池，未对目标站点造成压力。
->>>>>>> 7260f0f (初始提交：项目骨架 + 8份文档 + 4份分工文件)
+采集遵守合理频率限制（单线程，间隔 1.0-1.8 秒/请求），未使用代理池，未对目标站点造成压力。
+
+---
+
+## 本次数据采集实现（2026-12-04）
+
+| 项目 | 结果 |
+|---|---|
+| 岗位原始数据 | [raw_jobs.csv](data/raw_jobs.csv)，1,200 条 |
+| 历史数据 | [raw_history.csv](data/raw_history.csv)，54 条 |
+| 采集脚本 | [spider.py](spider.py) |
+| 最小 Demo | [demo_probe.py](demo_probe.py)、[demo_sample.csv](data/demo_sample.csv) |
+| 质量校验 | [qc.py](qc.py)、[qc_report.md](docs/qc_report.md) |
+| 站点探查 | [site_survey_report.md](docs/site_survey_report.md) |
+| 字段字典 | [data_dictionary.md](docs/data_dictionary.md) |
+| 验收对照 | [acceptance_checklist.md](docs/acceptance_checklist.md) |
+| 详细使用说明 | [data_pipeline_readme.md](docs/data_pipeline_readme.md) |
+| SQLite | [jobs.db](data/jobs.db)（可由 `build_sqlite.py` 重建） |
+
+- 数据采集窗口：2026-12-04 18:53—19:29，单线程，1.0-1.8 秒随机延时。
+- 1,200 条岗位按“岗位名+公司+城市”去重后 1,175 条，有效 1,173 条。
+- 发布时间全部在 2026-12-02 至 2026-12-04，均在采集日前 7 天内。
+- 真实性抽查 10 条，标题+公司 10/10 匹配；1,308 次请求成功 1,301 次，0 次 403/429/验证码。
