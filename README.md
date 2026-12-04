@@ -201,6 +201,15 @@ certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
 
 口径、字段和限制见 [data/processed/README.md](data/processed/README.md)。
 
+表格格式版：
+
+- [近一年就业数据整理表.xlsx](data/processed/formatted/近一年就业数据整理表.xlsx)：7 个工作表，中文表头、A3 横向、冻结表头/筛选、月薪估算列
+- [jobs_recent_1y_formatted.csv](data/processed/formatted/jobs_recent_1y_formatted.csv)：中文表头 + 完整职位描述
+- [表格格式说明](data/processed/formatted/README.md)
+- 预览：[岗位明细](docs/preview_jobs.png)、[历史数据](docs/preview_history.png)
+
+生成脚本：[format_data_tables.py](format_data_tables.py)。
+
 ## 本次数据采集实现（2026-12-04）
 
 | 项目 | 结果 |
