@@ -1,0 +1,140 @@
+xData idx: 164078
+script len: 13976
+<script>
+        function calcYAxisRange(dataA, dataB) {
+            var allData = dataA.concat(dataB);
+            var minRaw = Math.min.apply(null, allData);
+            var maxRaw = Math.max.apply(null, allData);
+            var yMin = Math.max(0, minRaw - 10);
+            var diff = maxRaw - yMin;
+            var step = 5;
+            var candidates = [5, 10, 15, 20, 25, 30];
+            for (var i = candidates.length - 1; i >= 0; i--) {
+                var s = candidates[i];
+                var segments = Math.ceil(diff / s);
+                if (segments >= 4 && segments <= 7) {
+                    step = s;
+                    break;
+                }
+            }
+            yMin = Math.floor(yMin / step) * step;
+            var targetSpan = Math.ceil((maxRaw - yMin) / step) * step;
+            var yMax = yMin + targetSpan;
+            if (yMax - maxRaw < step * 0.6) {
+                yMax = yMax + step;
+            }
+            return { yMin: yMin, yMax: yMax, step: step };
+        }
+
+        new Vue({
+            el: '#app',
+            data: function () {
+                return {
+                    dy: dy,
+                    descList: descList,
+                    yearList: yearList,
+                    tyhxList: tyhxList,
+                    ddhxList: ddhxList,
+                    zgzcList: zgzcList,
+                    zhxList: zhxList,
+                    tabs: [
+                        { name: '按学科门类统一划线学科专业', key: 'tyhx' },
+                        { name: '单独划线学科专业', key: 'ddhx' },
+                        { name: '报考“少数民族高层次骨干人才计划”考生和享受少数民族照顾政策考生', key: 'zgzc' }
+                    ],
+                    curTab: 0,
+                    curDescIndex: 0,
+                    curTyhxIndex: 0,
+                    curDdhxIndex: 0,
+                    curZgzcIndex: 0,
+                    zhxMoreFlag: false
+                }
+            },
+            computed: {
+                // 34 所自划线高校：默认展示前 10 所，「查看更多」后展示全部
+                zhxShowList: function () {
+                    return this.zhxMoreFlag ? this.zhxList : this.zhxList.slice(0, 10);
+                }
+            },
+            methods: {
+                tabMeta: function (tabIndex) {
+                    var key = this.tabs[tabIndex].key;
+                    if (key === 'tyhx') {
+                        return { key: key, list: this.tyhxList, curIndex: this.curTyhxIndex };
+                    }
+                    if (key === 'ddhx') {
+                        return { key: key, list: this.ddhxList, curIndex: this.curDdhxIndex };
+                    }
+                    // zgzc 的「2025-2026」视图为静态表格，图表始终对应 zgzcList[0]
+                    return { key: key, list: this.zgzcList, curIndex: 0 };
+                },
+                changeTab: function (index) {
+                    if (this.curTab === index) {
+                        return;
+                    }
+                    this.curTab = index;
+                    var self = this;
+                    this.$nextTick(function () {
+                        self.renderTabCharts(index);
+                        self.checkScrollArrows();
+                    });
+                },
+                changeSubject: function (type, index) {
+                    if (type === 'tyhx') {
+                        if (this.curTyhxIndex === index) {
+                            return;
+                        }
+                        this.curTyhxIndex = index;
+                    }
+                    if (type === 'ddhx') {
+                        if (this.curDdhxIndex === index) {
+                            return;
+                        }
+                        this.curDdhxIndex = index;
+                    }
+                    if (type === 'zgzc') {
+                        if (this.curZgzcIndex === index) {
+                            return;
+                        }
+                        this.curZgzcIndex = index;
+                    }
+                    var self = this;
+                    this.$nextTick(function () {
+                        self.renderTabCharts(self.curTab);
+                        self.checkScrollArrows();
+                    });
+                },
+                renderTabCharts: function (tabIndex) {
+                    var meta = this.tabMeta(tabIndex);
+                    // 与 CSS 断点 @media (min-width: 1001px) 完全对齐；复用 mounted 缓存的 MediaQueryList
+                    var media = this._pcMedia || window.matchMedia('(min-width: 1001px)');
+                    var prefix = media.matches ? 'chart-pc-' : 'chart-wap-';
+                    this.renderChart(prefix + meta.key, meta.list, meta.curIndex);
+                },
+                renderChart: function (domId, list, index) {
+                    var dom = document.getElementById(domId);
+                    if (!dom || !list[index] || !list[index].gjx) {
+                        return;
+                    }
+                    // 隐藏容器（v-show=false，尺寸为 0）跳过，避免误初始化或把实例尺寸置 0
+                    if (!dom.offsetParent) {
+                        return;
+                    }
+                    this._charts = this._charts || {};
+                    var chart = this._charts[domId];
+                    if (!chart) {
+                        chart = echarts.init(dom);
+                        this._charts[domId] = chart;
+                    }
+                    var dataA = list[index].gjx.typea;
+                    var dataB = list[index].gjx.typeb;
+                    var range = calcYAxisRange(dataA, dataB);
+                    chart.resize();
+                    chart.setOption(this.echartOption(dataA, dataB, range.yMin, range.yMax, range.step));
+                },
+                onListScroll: function (e) {
+                    var el = e.target;
+                    var wrapper = el.closest('.scroll-wrapper');
+                    if (!wrapper) {
+                        return;
+        
