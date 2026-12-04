@@ -63,7 +63,7 @@ FULL_MAP = [
 ]
 
 HISTORY_HEADERS = [
-    "类别", "岗位/院校", "招录人数", "报名人数", "竞争比",
+    "数据类型", "类别", "岗位/院校", "招录人数", "报名人数", "竞争比",
     "分数线", "年份", "地区", "来源", "来源链接", "采集时间", "备注",
 ]
 
@@ -242,17 +242,42 @@ def full_job_rows(rows: list[dict[str, str]]) -> list[list]:
     return out
 
 
+def whole(v: str | None) -> int | None:
+    f = num(v)
+    if f is None:
+        return None
+    return int(f) if float(f).is_integer() else f
+
+
+def hist_type(row: dict[str, str]) -> str:
+    s = row.get("job_or_school", "")
+    if "国家公务员考试（全国汇总）" in s:
+        return "国考-全国汇总"
+    if "国考合格线" in s:
+        return "国考-合格线"
+    if "省考" in s:
+        return "省考-汇总"
+    if "事业单位" in s:
+        return "事业单位-联考"
+    if "考研国家线" in s:
+        return "考研-国家线"
+    if "复试线" in s:
+        return "考研-院校复试线"
+    return "其他"
+
+
 def history_rows(rows: list[dict[str, str]]) -> list[list]:
     out = []
     for r in rows:
         out.append([
+            hist_type(r),
             r.get("category", ""),
             r.get("job_or_school", ""),
-            num(r.get("recruit_num")),
-            num(r.get("apply_num")),
+            whole(r.get("recruit_num")),
+            whole(r.get("apply_num")),
             num(r.get("competition_ratio")),
             r.get("score_line", ""),
-            num(r.get("year")),
+            whole(r.get("year")),
             r.get("region", ""),
             r.get("source", ""),
             r.get("source_url", ""),
@@ -392,12 +417,12 @@ def main() -> None:
     hrows = history_rows(hist_recent)
     write_table_sheet(
         ws4, HISTORY_HEADERS, hrows,
-        [8, 32, 9, 9, 8, 9, 7, 10, 24, 40, 11, 38],
+        [14, 8, 32, 9, 9, 8, 9, 7, 10, 24, 40, 11, 38],
         "HistoryRecent",
-        hyperlink_cols={10},
-        number_formats={3: "#,##0", 4: "#,##0", 5: "0.00", 7: "0"},
+        hyperlink_cols={11},
+        number_formats={4: "#,##0", 5: "#,##0", 6: "0.00", 8: "0"},
         tab_color="548235",
-        wrap_cols={12},
+        wrap_cols={13},
         row_height=30,
         freeze="C2",
     )
@@ -406,12 +431,12 @@ def main() -> None:
     hfrows = history_rows(hist_full)
     write_table_sheet(
         ws5, HISTORY_HEADERS, hfrows,
-        [8, 32, 9, 9, 8, 9, 7, 10, 24, 40, 11, 38],
+        [14, 8, 32, 9, 9, 8, 9, 7, 10, 24, 40, 11, 38],
         "HistoryFull",
-        hyperlink_cols={10},
-        number_formats={3: "#,##0", 4: "#,##0", 5: "0.00", 7: "0"},
+        hyperlink_cols={11},
+        number_formats={4: "#,##0", 5: "#,##0", 6: "0.00", 8: "0"},
         tab_color="A9D08E",
-        wrap_cols={12},
+        wrap_cols={13},
         row_height=30,
         freeze="C2",
     )
@@ -460,7 +485,9 @@ def main() -> None:
         "5. 主表不放大段职位描述，避免行高/列宽失控；完整描述保留在中文表头 CSV 和 `data/processed/jobs_recent_1y.csv`。\n"
         "6. 页面设为 A3 横向、按宽度一页打印；屏幕缩放 80%；`岗位全字段` 工作表默认隐藏，需要时取消隐藏。\n"
         "7. 中文表头 CSV 同步输出：`jobs_recent_1y_formatted.csv`、"
-        "`jobs_recent_1y_dedup_formatted.csv`、`history_recent_1y_formatted.csv`。\n",
+        "`jobs_recent_1y_dedup_formatted.csv`、`history_recent_1y_formatted.csv`。\n"
+        "8. 历史表新增 `数据类型` 列。招录/报名人数只有“国考-全国汇总”行有值；"
+        "“国考-合格线”“考研-国家线”等行原始来源只公布分数线，所以这两列为空，不是格式转换丢失。\n",
         encoding="utf-8",
     )
 

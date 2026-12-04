@@ -13,3 +13,4 @@
 5. 主表不放大段职位描述，避免行高/列宽失控；完整描述保留在中文表头 CSV 和 `data/processed/jobs_recent_1y.csv`。
 6. 页面设为 A3 横向、按宽度一页打印；屏幕缩放 80%；`岗位全字段` 工作表默认隐藏，需要时取消隐藏。
 7. 中文表头 CSV 同步输出：`jobs_recent_1y_formatted.csv`、`jobs_recent_1y_dedup_formatted.csv`、`history_recent_1y_formatted.csv`。
+8. 历史表新增 `数据类型` 列。招录/报名人数只有“国考-全国汇总”行有值；“国考-合格线”“考研-国家线”等行原始来源只公布分数线，所以这两列为空，不是格式转换丢失。
