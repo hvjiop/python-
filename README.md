@@ -178,6 +178,29 @@ certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
 
 ---
 
+## 数据整理（一年内）
+
+脚本：[organize_recent_data.py](organize_recent_data.py)
+
+合并来源：
+
+- `_archive/prototype/data/employment.db` 中的 `clean_mohrss`（中国公共招聘网）与 `clean_shixiseng`（实习僧 2026W1）
+- `data/raw_jobs.csv`（本次实习僧采集）
+- `data/raw_history.csv`（公考/考编/考研历史）
+
+截止日：**2025-12-04**（2026-12-04 往前一年）。
+
+| 输出 | 行数 | 说明 |
+|---|---:|---|
+| [jobs_recent_1y.csv](data/processed/jobs_recent_1y.csv) | 3,981 | 全部一年内岗位，按 record_id 去重 |
+| [jobs_recent_1y_dedup.csv](data/processed/jobs_recent_1y_dedup.csv) | 3,804 | 再按岗位名+公司+城市去重 |
+| [history_recent_1y.csv](data/processed/history_recent_1y.csv) | 18 | 历史数据严格保留 2026 年 |
+| [history_full.csv](data/processed/history_full.csv) | 54 | 完整历史数据，供多年趋势使用 |
+| [excluded_older_than_1y.csv](data/processed/excluded_older_than_1y.csv) | 37 | 被剔除的 1 条岗位 + 36 条历史记录 |
+| [recent_1y.db](data/processed/recent_1y.db) | — | 上述 4 张表的 SQLite 版本 |
+
+口径、字段和限制见 [data/processed/README.md](data/processed/README.md)。
+
 ## 本次数据采集实现（2026-12-04）
 
 | 项目 | 结果 |
