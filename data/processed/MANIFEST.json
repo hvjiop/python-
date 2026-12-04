@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-04 20:40:19",
+  "cutoff": "2025-12-04",
+  "jobs_recent_1y": 3981,
+  "jobs_recent_1y_dedup": 3804,
+  "history_recent_1y": 18,
+  "history_full": 54,
+  "excluded": 37,
+  "source_counts": {
+    "shixiseng_2026-12": 1200,
+    "shixiseng_2026W1": 814,
+    "mohrss_2026W1": 1119,
+    "mohrss_2026W1_strat": 848
+  },
+  "field_completeness": {
+    "job_title": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "company": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "city": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "salary_raw": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "education": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "experience": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "collected_at": {
+      "nonempty": 3981,
+      "missing": 0,
+      "rate": 100.0
+    },
+    "publish_date": {
+      "nonempty": 3167,
+      "missing": 814,
+      "rate": 79.55
+    },
+    "industry": {
+      "nonempty": 1200,
+      "missing": 2781,
+      "rate": 30.14
+    },
+    "skills": {
+      "nonempty": 1842,
+      "missing": 2139,
+      "rate": 46.27
+    }
+  },
+  "excel_counts": {
+    "岗位明细": 3981,
+    "岗位去重": 3804,
+    "历史近一年": 18,
+    "历史完整": 54,
+    "剔除记录": 37
+  },
+  "files": {
+    "data/processed/jobs_recent_1y.csv": {
+      "bytes": 3965566,
+      "sha256": "881c3402b466c9f92217f02211a6cf7a73a5976c1605a27205615b089b0b8739"
+    },
+    "data/processed/jobs_recent_1y_dedup.csv": {
+      "bytes": 3840330,
+      "sha256": "91887aa684c5d4c0f9cb9c738661b94cbddbef7d892a36251d49ecd53965240b"
+    },
+    "data/processed/history_recent_1y.csv": {
+      "bytes": 6131,
+      "sha256": "d0b8f009545f1f00ba2c840da4b41ee6a66b7191a072b8dc72a806ff25656a5e"
+    },
+    "data/processed/history_full.csv": {
+      "bytes": 16868,
+      "sha256": "358f54c11cf54a6c9e38d4de3a9c8cb1fc5dc61d63904a9cc7935e57e1607e8f"
+    },
+    "data/processed/excluded_older_than_1y.csv": {
+      "bytes": 5566,
+      "sha256": "ba72a1b170fa459a06b257762ebfe055819d2ea50e34e0682194ee6ee2b0bf11"
+    },
+    "data/processed/recent_1y.db": {
+      "bytes": 9777152,
+      "sha256": "04d32cba383eb62406f5b294e5ce929c3ca6a0c040aa2a50991b8ffc3d2fcc42"
+    },
+    "data/processed/formatted/jobs_recent_1y_formatted.csv": {
+      "bytes": 3635504,
+      "sha256": "5ac66aaed29c048699d6befeba60abefac897441762f7c98ae86937035afe4fc"
+    },
+    "data/processed/formatted/jobs_recent_1y_dedup_formatted.csv": {
+      "bytes": 3524165,
+      "sha256": "1cf59db7926e08478b973a2cc1736c0da990b23e821c5e8bd012448aebf8c849"
+    },
+    "data/processed/formatted/history_recent_1y_formatted.csv": {
+      "bytes": 6290,
+      "sha256": "64493c6568d1d5283b3dcda3451140835a5514ab3f86932b86877793fea38090"
+    },
+    "data/processed/formatted/近一年就业数据整理表.xlsx": {
+      "bytes": 1750301,
+      "sha256": "dd74abf607efe15d950462236a140cdaf4c8b0fa163b677570a31b2ba422862a"
+    }
+  }
+}

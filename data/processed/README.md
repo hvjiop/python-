@@ -58,3 +58,13 @@
 
 - 岗位剔除：1 条（超过一年或日期缺失）。
 - 历史数据剔除：36 条（year < 2026，完整数据另存 `history_full.csv`）。
+
+## 数据完整性
+
+运行 `python verify_data_integrity.py` 可复核：
+
+- 岗位 3,981 条、去重 3,804 条、历史近一年 18 条、历史完整 54 条、剔除 37 条。
+- 核心字段（岗位名、公司、城市、薪资原文、学历、经验、采集时间）100% 非空。
+- CSV / SQLite / Excel 三处行数一致。
+- 2 条已记录的薪资异常保留不改写，记录 ID 见 `docs/data_integrity_report.md`。
+- SHA256 清单：`data/processed/MANIFEST.json`。
