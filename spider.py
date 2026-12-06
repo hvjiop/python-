@@ -15,11 +15,20 @@ spider.py — 招聘岗位 + 公考/考研历史数据采集器
   * 原始文本不改写；仅做 HTML 实体解码、PUA 图标字符剔除、空白归一。
   * 支持断点续跑：列表索引 data/jobs_index.json，明细 data/raw_jobs.jsonl。
 
-用法
+用法（命令行）
   python spider.py --source shixiseng --target 1200
   python spider.py --source shixiseng --target 1200 --resume
   python spider.py --source history
   python spider.py --source all --target 1200
+
+用法（Jupyter / notebook）
+  整段执行本单元格即可，不会自动开始采集；脚本会自动定位项目根目录
+  （先查当前目录及父级，再从当前目录向下浅层搜索 spider.py + data/）。
+  然后按需调用：
+      main(["--source", "history"])
+      main(["--source", "all", "--target", "1200", "--resume"])
+  若自动定位失败或想固定目录，用环境变量 SPIDER_ROOT 显式指定：
+      import os; os.environ["SPIDER_ROOT"] = r"C:\\Users\\24264\\Downloads\\py"
 """
 from __future__ import annotations
 
@@ -29,6 +38,7 @@ import csv
 import html as htmlmod
 import json
 import logging
+import os
 import random
 import re
 import sys
@@ -41,11 +51,88 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-ROOT = Path(__file__).resolve().parent
+
+_SKIP_DIR_NAMES = {
+    # 明显不是项目目录、且体量大的位置
+    "node_modules", "__pycache__", "site-packages", "AppData", "Application Data",
+    "Windows", "Program Files", "Program Files (x86)", "ProgramData", "$Recycle.Bin",
+}
+
+
+def _looks_like_project(path: Path) -> bool:
+    return (path / "spider.py").is_file() and (path / "data").is_dir()
+
+
+def _search_project_root(start: Path, max_depth: int = 3, max_visited: int = 1500) -> Path | None:
+    """从 start 向下做浅层 BFS，找同时含 spider.py 与 data/ 的目录。"""
+    queue: list[tuple[Path, int]] = [(start, 0)]
+    visited = 0
+    while queue:
+        current, depth = queue.pop(0)
+        if _looks_like_project(current):
+            return current
+        if depth >= max_depth:
+            continue
+        try:
+            children = sorted(p for p in current.iterdir() if p.is_dir())
+        except OSError:
+            continue
+        for child in children:
+            if child.name.startswith(".") or child.name in _SKIP_DIR_NAMES:
+                continue
+            visited += 1
+            if visited > max_visited:
+                return None
+            queue.append((child, depth + 1))
+    return None
+
+
+def _resolve_root() -> Path:
+    """定位项目根目录，兼容脚本、notebook 和任意启动目录。
+
+    优先级：环境变量 SPIDER_ROOT > 本文件所在目录 > 当前目录及其父级
+            > 当前目录向下浅层搜索（notebook 常见从用户主目录启动）。
+    """
+    env_root = os.environ.get("SPIDER_ROOT", "").strip()
+    if env_root:
+        return Path(env_root).expanduser().resolve()
+    try:
+        return Path(__file__).resolve().parent
+    except NameError:  # notebook 单元格里没有 __file__
+        pass
+
+    cwd = Path.cwd().resolve()
+    for candidate in (cwd, *cwd.parents):
+        if _looks_like_project(candidate):
+            return candidate
+
+    found = _search_project_root(cwd)
+    if found is not None:
+        print(f"[spider] 未检测到 __file__，已从 {cwd} 定位项目根：{found}")
+        return found
+
+    raise RuntimeError(
+        f"[spider] 无法定位项目根目录（当前目录：{cwd}）。\n"
+        "         请在本单元格前执行 %cd <项目根目录>，或先设置环境变量：\n"
+        '         import os; os.environ["SPIDER_ROOT"] = r"C:\\Users\\24264\\Downloads\\py"'
+    )
+
+
+def in_notebook() -> bool:
+    """True when the code is executing inside a Jupyter/IPython kernel."""
+    if "ipykernel" in sys.modules:
+        return True
+    try:
+        return get_ipython() is not None  # type: ignore[name-defined]  # noqa: F821
+    except NameError:
+        return False
+
+
+ROOT = _resolve_root()
 DATA_DIR = ROOT / "data"
 LOG_DIR = ROOT / "logs"
-DATA_DIR.mkdir(exist_ok=True)
-LOG_DIR.mkdir(exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 CST = timezone(timedelta(hours=8))
 UA = (
@@ -901,7 +988,7 @@ def collect_history(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="招聘岗位与公考/考研历史数据采集器")
     parser.add_argument("--source", choices=["shixiseng", "history", "all"], default="shixiseng")
     parser.add_argument("--target", type=int, default=1200, help="目标岗位数（默认 1200，留去重余量）")
@@ -912,9 +999,10 @@ def main() -> None:
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--resume", action="store_true", help="跳过 raw_jobs.jsonl 中已完成的 job_id")
     parser.add_argument("--keep", action="store_true", help="fresh 运行时保留旧 jsonl（默认删除）")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     LOG.info("start source=%s target=%s", args.source, args.target)
+    LOG.info("root=%s", ROOT)
     if args.source in ("shixiseng", "all"):
         collect_shixiseng(args)
     if args.source in ("history", "all"):
@@ -922,5 +1010,5 @@ def main() -> None:
     LOG.info("done")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not in_notebook():
     main()
