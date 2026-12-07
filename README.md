@@ -49,28 +49,25 @@
 
 ```
 .
-├── src/
-│   ├── spider/                 爬虫（4 个数据源）
-│   ├── storage/                SQLite 建库与导入
-│   ├── clean/                  清洗与特征工程
-│   ├── analysis/               统计分析
-│   └── dashboard/              可视化大屏
-│       ├── charts/             每个图表一个模块
-│       ├── assets/             echarts 本地化资源
-│       ├── index.html          最终大屏
-│       └── build_page.py       页面拼装
+├── spider.py                  采集：实习僧岗位 + 公考/考研历史
+├── qc.py                      质量校验与清洗（输出 clean_*.csv）
+├── build_sqlite.py            CSV → SQLite（4 张表）
+├── organize_recent_data.py    合并归档库与本次采集，按“近一年”整理
+├── format_data_tables.py      生成 Excel / 中文表头 CSV
+├── verify_data_integrity.py   24 项一致性校验 + SHA256 MANIFEST
+├── build_presentation.py      生成 6 页答辩 PPT（需要 python-pptx）
+├── demo_probe.py              最小采集 Demo（10-20 条）
+├── run_all.ps1 / run_all.cmd  一键流水线
 ├── data/
-│   ├── raw/                    原始数据（CSV + manifest）
-│   ├── clean/                  清洗后数据
-│   ├── agg/                    图表数据（8 CSV + KPI）
-│   └── db/                     SQLite 库（不进 Git）
-├── docs/                       项目文档
-│   └── team/                   四份分工文件
-├── report/                     数据分析报告
-├── ppt/                        立项与答辩 PPT
-├── demo/                       演示录屏
-├── logs/                       采集日志
-└── _archive/                   归档（过程留档，不计入交付）
+│   ├── raw_jobs.csv           岗位原始数据
+│   ├── raw_history.csv        公考/考研历史原始数据
+│   ├── clean_jobs*.csv        去重/清洗后数据
+│   ├── processed/             近一年整理数据（CSV + SQLite）
+│   └── jobs.db                SQLite 库（不进 Git）
+├── docs/                      项目文档与质检报告
+├── report/                    分析报告与 PPT
+├── logs/                      采集日志（requests.jsonl / spider.log）
+└── _archive/                  归档（过程留档，不计入交付）
 ```
 
 ---
@@ -83,29 +80,31 @@
 pip install -r requirements.txt
 ```
 
-**关键版本**：`pyecharts==1.2.1`（注意：1.2.1 没有 `Tab` 和 `DraggablePageLayout`，大屏需手写 HTML 拼装）
+核心依赖只有 `requests`、`beautifulsoup4`、`openpyxl`；生成 PPT 另需 `python-pptx`（可选）。
 
 ### 一键跑通
 
-```bash
-# 1. 采集（每源约 2-3 分钟）
-python src/spider/spider_mohrss.py
-python src/spider/spider_mohrss_stratified.py
-python src/spider/spider_shixiseng.py
-python src/spider/spider_kaoyan.py
+在项目根目录打开 PowerShell：
 
-# 2. 建库并导入
-python src/storage/load_to_db.py
+```powershell
+.\run_all.ps1              # 断点续跑采集 + 质检 + 建库 + 整理 + 格式化 + 校验
+.\run_all.ps1 -Fresh       # 先备份，再全量重采 1200 条
+.\run_all.ps1 -SkipCrawl   # 不采集，只重跑下游
+.\run_all.ps1 -History     # 只刷新公考/考研历史数据
+```
 
-# 3. 清洗
-python src/clean/clean.py
+也可以直接双击 `run_all.cmd`（结束时会暂停窗口）。
 
-# 4. 生成图表数据
-python src/clean/features.py
+### 分步执行
 
-# 5. 生成大屏
-python src/dashboard/build_page.py
-# 输出：src/dashboard/index.html（断网可直接打开）
+```powershell
+python spider.py --source all --target 1200      # 采集
+python qc.py --verify-sample 10                  # 质检，产出 clean_*.csv
+python build_sqlite.py                           # 建库 data/jobs.db
+python organize_recent_data.py --cutoff 2025-12-06   # 近一年整理
+python format_data_tables.py                     # Excel / 中文表头 CSV
+python verify_data_integrity.py                  # 校验 + MANIFEST
+python build_presentation.py                     # 可选：6 页 PPT
 ```
 
 ---
