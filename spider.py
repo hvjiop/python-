@@ -29,6 +29,12 @@ spider.py — 招聘岗位 + 公考/考研历史数据采集器
       main(["--source", "all", "--target", "1200", "--resume"])
   若自动定位失败或想固定目录，用环境变量 SPIDER_ROOT 显式指定：
       import os; os.environ["SPIDER_ROOT"] = r"C:\\Users\\24264\\Downloads\\py"
+
+输出文件（均在项目根 data/ 下）
+  raw_jobs.jsonl    详情页逐行 JSON，断点续跑的依据（不进 Git）
+  raw_jobs.csv      9 个业务字段 + 辅助字段，最终交付数据（进 Git）
+  jobs_index.json   列表页索引 uuid -> 基础字段（不进 Git）
+  raw_history.csv   公考/考研历史汇总（进 Git）
 """
 from __future__ import annotations
 
@@ -60,6 +66,7 @@ _SKIP_DIR_NAMES = {
 
 
 def _looks_like_project(path: Path) -> bool:
+    """判断目录是否为本项目根：同时存在 spider.py 和 data/ 目录。"""
     return (path / "spider.py").is_file() and (path / "data").is_dir()
 
 
@@ -160,6 +167,7 @@ HISTORY_FIELDS = [
 # logging
 # ---------------------------------------------------------------------------
 def setup_logging(verbose: bool = False) -> logging.Logger:
+    """初始化日志：DEBUG 全量写入 logs/spider.log，控制台按 verbose 决定级别。"""
     logger = logging.getLogger("spider")
     logger.setLevel(logging.DEBUG)
     logger.handlers.clear()
@@ -179,6 +187,7 @@ LOG = setup_logging()
 
 
 def now_cst() -> str:
+    """返回东八区当前时间字符串，与站点、报告的时间口径保持一致。"""
     return datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S")
 
 
@@ -197,6 +206,7 @@ def clean_text(value: Any, keep_newlines: bool = False) -> str:
 
 
 def to_int(value: Any) -> int | None:
+    """取字符串/数字里的第一个整数，例如 "1,200" -> 1200；取不到返回 None。"""
     if value is None:
         return None
     if isinstance(value, (int, float)):
@@ -210,7 +220,12 @@ def to_int(value: Any) -> int | None:
 # Nuxt SSR state parser (Shixiseng list pages)
 # ---------------------------------------------------------------------------
 class JsLiteralParser:
-    """Parse the small JS-literal subset used by Nuxt's window.__NUXT__ payload."""
+    """解析 Nuxt 注入的 JS 字面量（window.__NUXT__ 里的对象/数组）。
+
+    只覆盖本项目需要的语法子集：字符串（含 u/X 转义序列）、数字、对象、
+    数组、true/false/null/void 0，以及通过 env 还原的变量引用。
+    函数、模板字符串等语法不支持，遇到会抛异常，由调用方兜底。
+    """
 
     def __init__(self, text: str, env: dict[str, Any] | None = None, pos: int = 0):
         self.s = text
@@ -321,7 +336,12 @@ class JsLiteralParser:
 
 
 def parse_nuxt_list_jobs(page_html: str) -> list[dict[str, Any]]:
-    """Extract the list-page job array from window.__NUXT__."""
+    """从列表页的 window.__NUXT__ 里取出岗位数组。
+
+    Nuxt 会把 SSR 数据编译成 IIFE：__NUXT__=(function(a,b){...}(实参))，
+    函数体里的变量名由形参映射。因此先解析形参列表和实参建立 env，
+    再定位 interns:{data:[...] 只解析这一段，避免解析整段 JS。
+    """
     start = page_html.find("__NUXT__")
     if start < 0:
         return []
@@ -330,7 +350,7 @@ def parse_nuxt_list_jobs(page_html: str) -> list[dict[str, Any]]:
     m = re.search(r"__NUXT__=\(function\(([^)]*)\)\{", script)
     if not m:
         return []
-    params = [p.strip() for p in m.group(1).split(",")]
+    params = [p.strip() for p in m.group(1).split(",")]  # 形参名，如 a/b/c
     inv = script.rfind("}(")
     if inv < 0:
         return []
@@ -345,7 +365,8 @@ def parse_nuxt_list_jobs(page_html: str) -> list[dict[str, Any]]:
             p.i += 1
             continue
         break
-    env = dict(zip(params, args))
+    env = dict(zip(params, args))  # 形参 -> 实参，用于还原函数体里的变量引用
+    # 只解析岗位数组，跳过同一份 payload 里的其他页面数据
     marker = script.find("interns:{data:[")
     if marker < 0:
         return []
@@ -358,6 +379,13 @@ def parse_nuxt_list_jobs(page_html: str) -> list[dict[str, Any]]:
 # HTTP client with rate limiting, retry and per-request log
 # ---------------------------------------------------------------------------
 class HttpClient:
+    """带限流、重试和逐请求日志的 HTTP 客户端。
+
+    设计约束：单线程、串行请求；相邻请求至少间隔 delay_min~delay_max 秒；
+    失败按次数退避；每次请求的结果（状态码/字节数/耗时/是否被封）都写入
+    logs/requests.jsonl，作为“未高频采集”的证据。
+    """
+
     def __init__(self, delay_min: float = 1.0, delay_max: float = 1.8,
                  timeout: int = 25, retries: int = 3):
         self.session = requests.Session()
@@ -375,6 +403,7 @@ class HttpClient:
         self.reqlog = LOG_DIR / "requests.jsonl"
 
     def _throttle(self) -> None:
+        """保证相邻两次请求的“开始时间”至少间隔随机 1.0-1.8 秒。"""
         wait = random.uniform(self.delay_min, self.delay_max)
         elapsed = time.time() - self.last_request
         if elapsed < wait:
@@ -386,6 +415,11 @@ class HttpClient:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def get(self, url: str, referer: str | None = None, purpose: str = "") -> requests.Response | None:
+        """请求一个 URL；成功返回 Response，重试耗尽返回 None。
+
+        判定“被封”的三个信号：403/429、页面出现验证码或频繁访问提示、
+        响应体小于 500 字节（通常是跳转壳页）。被封时退避更久（8s × 次数）。
+        """
         last_err = ""
         for attempt in range(1, self.retries + 1):
             self._throttle()
@@ -430,6 +464,7 @@ class HttpClient:
 # Shixiseng source A
 # ---------------------------------------------------------------------------
 def shixiseng_salary_from_list(job: dict[str, Any]) -> tuple[str, int | None, int | None, str]:
+    """把列表页的 minsalary/maxsalary 拼成展示文本，并给出薪资区间。"""
     low = to_int(job.get("minsalary"))
     high = to_int(job.get("maxsalary"))
     if not low and not high:
@@ -442,6 +477,11 @@ def shixiseng_salary_from_list(job: dict[str, Any]) -> tuple[str, int | None, in
 
 
 def parse_list_page(page_html: str) -> list[dict[str, Any]]:
+    """解析列表页：优先读 __NUXT__，失败再退回解析可见卡片。
+
+    列表页只负责拿 uuid、标题、公司、城市、薪资等浅字段；
+    完整描述、经验要求由详情页补全。
+    """
     jobs = parse_nuxt_list_jobs(page_html)
     out: list[dict[str, Any]] = []
     if jobs:
@@ -496,6 +536,9 @@ def parse_list_page(page_html: str) -> list[dict[str, Any]]:
     return out
 
 
+# 技能词典：键是标准技能名，值是在职位描述里匹配它的正则。
+# 英文技能用前后断言避免误判（如 Go 命中 Google、R 命中 Redis）；
+# 中文技能直接子串匹配。抽取结果只是“弱字段”，报告里已注明来源与局限。
 SKILL_PATTERNS: dict[str, str] = {
     "Python": r"(?<![A-Za-z])Python(?![A-Za-z])",
     "Java": r"(?<![A-Za-z])Java(?![A-Za-z])",
@@ -568,6 +611,7 @@ SKILL_PATTERNS: dict[str, str] = {
 
 
 def extract_skills(text: str, base_skills: str = "") -> str:
+    """用技能词典扫描文本，并与列表页已有标签合并，返回以 | 分隔的字符串。"""
     found: list[str] = []
     for s in (base_skills or "").split("|"):
         s = clean_text(s)
@@ -581,6 +625,10 @@ def extract_skills(text: str, base_skills: str = "") -> str:
 
 
 def extract_experience(text: str) -> str:
+    """从描述里抽经验要求，按规则顺序取第一个命中的结果。
+
+    实习岗位大多不写经验，未命中时统一返回“未标注”，不臆造。
+    """
     if not text:
         return "未标注"
     patterns = [
@@ -598,6 +646,7 @@ def extract_experience(text: str) -> str:
 
 
 def parse_salary_text(text: str) -> tuple[int | None, int | None, str]:
+    """解析详情页薪资文本，返回 (下限, 上限, 单位)；面议返回 (None, None, "")。"""
     text = clean_text(text)
     if not text or "面议" in text:
         return None, None, ""
@@ -617,6 +666,11 @@ def parse_salary_text(text: str) -> tuple[int | None, int | None, str]:
 
 
 def parse_detail_page(page_html: str, base: dict[str, Any]) -> dict[str, Any]:
+    """解析详情页，并与列表页字段合并成一行完整记录。
+
+    选择器按站点当前 DOM 写死；任一字段缺失时回退到列表页的值，
+    因此列表页解析失败时仍能靠详情页补全。
+    """
     soup = BeautifulSoup(page_html, "html.parser")
 
     def text_of(selector: str) -> str:
@@ -680,6 +734,7 @@ def parse_detail_page(page_html: str, base: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_json(path: Path, default: Any) -> Any:
+    """读 JSON 文件；不存在或损坏时返回 default，断点续跑不因坏文件中断。"""
     if not path.exists():
         return default
     try:
@@ -690,6 +745,7 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def load_done_ids(jsonl_path: Path) -> set[str]:
+    """扫描 jsonl 收集已完成的 job_id；损坏行跳过，保证续跑可恢复。"""
     done: set[str] = set()
     if not jsonl_path.exists():
         return done
@@ -705,6 +761,7 @@ def load_done_ids(jsonl_path: Path) -> set[str]:
 
 
 def write_jobs_csv(jsonl_path: Path, csv_path: Path) -> int:
+    """把 jsonl 按 job_id 去重后写成 CSV（utf-8-sig，Excel 直接打开不乱码）。"""
     rows: dict[str, dict[str, Any]] = {}
     if jsonl_path.exists():
         with jsonl_path.open(encoding="utf-8") as f:
@@ -724,6 +781,11 @@ def write_jobs_csv(jsonl_path: Path, csv_path: Path) -> int:
 
 
 def collect_shixiseng(args: argparse.Namespace) -> None:
+    """两阶段采集：先翻列表页建索引，再逐条抓详情。
+
+    fresh 模式会先删除旧 jsonl/索引；--resume 则读取已有 job_id 跳过。
+    列表阶段多翻 8% 作为去重余量；连续多页无新增或连续详情失败都会主动停。
+    """
     index_path = DATA_DIR / "jobs_index.json"
     jsonl_path = DATA_DIR / "raw_jobs.jsonl"
     index: dict[str, dict[str, Any]] = load_json(index_path, {})
@@ -741,6 +803,7 @@ def collect_shixiseng(args: argparse.Namespace) -> None:
     target = args.target
     page = 1
     no_new = 0
+    # 多抓 8%：站点列表会有重复/失效岗位，留出裁剪余量
     while len(index) < int(target * 1.08) and page <= args.pages:
         url = f"https://www.shixiseng.com/interns?page={page}&type=intern"
         LOG.info("list page %s (index=%s/%s)", page, len(index), target)
@@ -770,6 +833,7 @@ def collect_shixiseng(args: argparse.Namespace) -> None:
     LOG.info("list phase done: %s unique jobs", len(index))
 
     pending = [j for j in index.values() if j["job_id"] not in done]
+    # 只补到目标条数：已完成 1200 条时不会再多抓
     pending = pending[: max(0, target - len(done))]
     LOG.info("detail phase: %s pending (already done=%s, target=%s)", len(pending), len(done), target)
     consecutive_fail = 0
@@ -793,6 +857,7 @@ def collect_shixiseng(args: argparse.Namespace) -> None:
                 LOG.warning("incomplete detail, skipped: %s", base["job_id"])
                 continue
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            # 每 10 条刷盘一次：中断最多丢 9 条，续跑代价小
             if i % 10 == 0:
                 f.flush()
                 LOG.info("detail %s/%s (job=%s) title=%s", i, len(pending), row["job_id"], row["job_title"][:30])
@@ -805,6 +870,7 @@ def collect_shixiseng(args: argparse.Namespace) -> None:
 # Source B: public history data
 # ---------------------------------------------------------------------------
 def parse_cn_number(value: str) -> int | None:
+    """解析中文计数，如 "1.2万" -> 12000、"341.6万" -> 3416000；"--" 返回 None。"""
     s = clean_text(value).replace(",", "")
     if not s or s in {"--", "—", "-"}:
         return None
@@ -950,6 +1016,7 @@ def fetch_national_lines(client: HttpClient) -> list[dict[str, Any]]:
 
 
 def load_history_seed() -> list[dict[str, Any]]:
+    """读人工核对过的种子数据，并复算竞争比（报名数 ÷ 招录数）。"""
     path = DATA_DIR / "history_seed.csv"
     if not path.exists():
         LOG.warning("history seed not found: %s", path)
@@ -972,6 +1039,7 @@ def load_history_seed() -> list[dict[str, Any]]:
 
 
 def collect_history(args: argparse.Namespace) -> None:
+    """采集历史数据：华图国考表 + 考研国家线 + 人工种子，合并写 raw_history.csv。"""
     client = HttpClient(args.delay_min, args.delay_max, args.timeout, args.retries)
     rows = fetch_huatu_national(client)
     LOG.info("history: huatu national rows=%s", len(rows))
@@ -989,6 +1057,7 @@ def collect_history(args: argparse.Namespace) -> None:
 
 # ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> None:
+    """命令行入口；argv 允许 notebook 里显式传参（如 main(["--source","history"])）。"""
     parser = argparse.ArgumentParser(description="招聘岗位与公考/考研历史数据采集器")
     parser.add_argument("--source", choices=["shixiseng", "history", "all"], default="shixiseng")
     parser.add_argument("--target", type=int, default=1200, help="目标岗位数（默认 1200，留去重余量）")
