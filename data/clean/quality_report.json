@@ -1,0 +1,191 @@
+{
+  "city": {
+    "province_only": 105,
+    "unmapped": 0,
+    "distinct_raw": 150,
+    "distinct_std": 106,
+    "province_known_rate": 100.0
+  },
+  "rows": {
+    "dropped_missing_key": 0,
+    "dropped_duplicate": 178,
+    "bad_publish_date": 0,
+    "salary_negotiable": 191,
+    "salary_unparseable": 1,
+    "salary_anomaly_rows": 2,
+    "total_in": 3981,
+    "total_out": 3803,
+    "history_in": 54
+  },
+  "dedup": {
+    "key": "job_title+company+city_std",
+    "removed_rows": 178,
+    "max_repost": 14,
+    "repost_gt1_rows": 140
+  },
+  "rule_version": "clean-v1",
+  "generated_at": "2026-12-10 21:17:37",
+  "columns": {},
+  "missing": {
+    "salary_anomaly": 99.95,
+    "city_note": 97.08,
+    "exp_years": 96.13,
+    "headcount": 68.68,
+    "headcount_num": 68.68,
+    "education_rank": 58.72,
+    "skills": 52.85,
+    "skills_raw": 52.85,
+    "job_category": 51.8,
+    "education_code": 51.54,
+    "experience_code": 51.54,
+    "industry_code": 51.54,
+    "area_code": 51.54,
+    "source_url": 48.46,
+    "days_per_week": 48.46,
+    "duration": 48.46,
+    "skills_desc": 48.33,
+    "skills_norm": 48.2,
+    "skill_categories": 48.2,
+    "publish_date": 20.64,
+    "salary_min": 5.05,
+    "salary_max": 5.05,
+    "salary_mid": 5.05,
+    "salary_month_equiv": 5.05,
+    "annual_salary": 5.05,
+    "salary_unit": 5.02,
+    "city_std": 2.92,
+    "record_id": 0.0,
+    "source": 0.0,
+    "source_name": 0.0,
+    "source_group": 0.0,
+    "job_title": 0.0,
+    "company": 0.0,
+    "city": 0.0,
+    "salary_raw": 0.0,
+    "education": 0.0,
+    "experience": 0.0,
+    "industry": 0.0,
+    "collected_at": 0.0,
+    "date_basis": 0.0,
+    "description": 0.0,
+    "batch": 0.0,
+    "is_business_duplicate": 0.0,
+    "description_clean": 0.0,
+    "province": 0.0,
+    "city_tier": 0.0,
+    "salary_type": 0.0,
+    "salary_months": 0.0,
+    "salary_parse_status": 0.0,
+    "education_std": 0.0,
+    "experience_std": 0.0,
+    "skill_count": 0.0,
+    "skill_count_desc": 0.0,
+    "is_ai_related": 0.0,
+    "publish_dt": 0.0,
+    "date_source": 0.0,
+    "year": 0.0,
+    "month": 0.0,
+    "repost_count": 0.0
+  },
+  "distributions": {
+    "education_std": {
+      "未标注": 1843,
+      "本科": 1208,
+      "不限": 390,
+      "硕士": 205,
+      "大专": 156,
+      "博士": 1
+    },
+    "experience_std": {
+      "未标注": 3403,
+      "经验优先": 243,
+      "在校/实习": 145,
+      "不限": 10,
+      "1-3年": 2
+    },
+    "city_tier": {
+      "一线": 1496,
+      "三线及以下": 937,
+      "新一线": 796,
+      "二线": 463,
+      "未知": 111
+    },
+    "salary_type": {
+      "monthly": 1843,
+      "daily": 1768,
+      "negotiable": 191,
+      "unknown": 1
+    },
+    "source_group": {
+      "shixiseng": 1960,
+      "mohrss": 1843
+    }
+  },
+  "salary": {
+    "coverage_pct": 94.95,
+    "monthly": {
+      "n": 1843,
+      "mean": 5807.23,
+      "median": 5500.0,
+      "min": 1950.0,
+      "max": 51100.0
+    },
+    "daily": {
+      "n": 1768,
+      "mean": 198.62,
+      "median": 175.0,
+      "min": 7.5,
+      "max": 1500.0
+    },
+    "month_equiv_coverage_pct": 94.95,
+    "iqr_bounds": [
+      -843.75,
+      10106.25
+    ],
+    "iqr_outlier_rows": 147,
+    "iqr_outlier_pct": 4.07
+  },
+  "skills": {
+    "distinct": 96,
+    "top30": {
+      "人工智能": 773,
+      "视频剪辑": 449,
+      "Python": 384,
+      "数据分析": 364,
+      "测试": 348,
+      "Excel": 342,
+      "英语": 276,
+      "市场营销": 249,
+      "策划": 246,
+      "大模型": 244,
+      "SQL": 209,
+      "PPT": 209,
+      "文案": 197,
+      "Java": 185,
+      "C++": 136,
+      "新媒体运营": 134,
+      "竞品分析": 129,
+      "后端": 127,
+      "Word": 125,
+      "Linux": 124,
+      "财务": 122,
+      "前端": 107,
+      "电商": 106,
+      "深度学习": 106,
+      "MySQL": 102,
+      "机器学习": 99,
+      "机械设计": 97,
+      "原型设计": 96,
+      "PyTorch": 93,
+      "人力资源": 88
+    },
+    "zero_skill_rows": 1833
+  },
+  "ai_related_pct": 22.43,
+  "dedup_key": "job_title+company+city_std（历史：category+job_or_school+year）",
+  "outputs": {
+    "clean_data": "clean_data.csv",
+    "rows": 3803,
+    "columns": 59
+  }
+}

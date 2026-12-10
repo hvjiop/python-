@@ -1,0 +1,527 @@
+{
+  "edu": [
+    {
+      "education": "大专",
+      "salary_avg": 158.57,
+      "salary_median": 150.0,
+      "sample_count": 135
+    },
+    {
+      "education": "本科",
+      "salary_avg": 197.13,
+      "salary_median": 175.0,
+      "sample_count": 1108
+    },
+    {
+      "education": "硕士",
+      "salary_avg": 259.81,
+      "salary_median": 225.0,
+      "sample_count": 183
+    },
+    {
+      "education": "不限",
+      "salary_avg": 186.29,
+      "salary_median": 165.0,
+      "sample_count": 341
+    }
+  ],
+  "edu_test": {
+    "n_a": 1108,
+    "n_b": 183,
+    "mean_a": 197.13,
+    "mean_b": 259.81,
+    "median_a": 175.0,
+    "median_b": 225.0,
+    "diff": 62.68,
+    "p_value": 0.0001
+  },
+  "edu_ratio": {
+    "未标注": 1843,
+    "本科": 1208,
+    "不限": 390,
+    "硕士": 205,
+    "大专": 156,
+    "博士": 1
+  },
+  "city_monthly_top": [
+    {
+      "city": "杭州",
+      "n": 39,
+      "mean": 7243.59,
+      "median": 7000.0
+    },
+    {
+      "city": "上海",
+      "n": 40,
+      "mean": 7996.25,
+      "median": 6900.0
+    },
+    {
+      "city": "苏州",
+      "n": 36,
+      "mean": 7440.53,
+      "median": 6875.0
+    },
+    {
+      "city": "重庆",
+      "n": 38,
+      "mean": 6252.63,
+      "median": 6500.0
+    },
+    {
+      "city": "厦门",
+      "n": 40,
+      "mean": 7390.0,
+      "median": 6500.0
+    },
+    {
+      "city": "福州",
+      "n": 40,
+      "mean": 6587.5,
+      "median": 6500.0
+    },
+    {
+      "city": "青岛",
+      "n": 21,
+      "mean": 8023.81,
+      "median": 6500.0
+    },
+    {
+      "city": "荆门",
+      "n": 14,
+      "mean": 8078.57,
+      "median": 6250.0
+    },
+    {
+      "city": "昆明",
+      "n": 22,
+      "mean": 5863.64,
+      "median": 6200.0
+    },
+    {
+      "city": "长春",
+      "n": 29,
+      "mean": 5345.52,
+      "median": 6060.0
+    }
+  ],
+  "city_daily_top": [
+    {
+      "city": "上海",
+      "n": 589,
+      "median": 175.0
+    },
+    {
+      "city": "北京",
+      "n": 470,
+      "median": 200.0
+    },
+    {
+      "city": "广州",
+      "n": 113,
+      "median": 150.0
+    },
+    {
+      "city": "深圳",
+      "n": 109,
+      "median": 200.0
+    },
+    {
+      "city": "杭州",
+      "n": 86,
+      "median": 145.0
+    },
+    {
+      "city": "成都",
+      "n": 82,
+      "median": 150.0
+    },
+    {
+      "city": "南京",
+      "n": 61,
+      "median": 165.0
+    },
+    {
+      "city": "苏州",
+      "n": 44,
+      "median": 150.0
+    },
+    {
+      "city": "武汉",
+      "n": 23,
+      "median": 135.0
+    },
+    {
+      "city": "重庆",
+      "n": 20,
+      "median": 130.0
+    }
+  ],
+  "city_tier_share": {
+    "一线": 39.34,
+    "三线及以下": 24.64,
+    "新一线": 20.93,
+    "二线": 12.17,
+    "未知": 2.92
+  },
+  "city_distinct": 105,
+  "exp": [
+    {
+      "exp": "在校/实习",
+      "n": 122,
+      "median": 165.0,
+      "mean": 201.29
+    },
+    {
+      "exp": "经验优先",
+      "n": 221,
+      "median": 175.0,
+      "mean": 196.44
+    }
+  ],
+  "exp_test": {
+    "n_a": 122,
+    "n_b": 221,
+    "mean_a": 201.29,
+    "mean_b": 196.44,
+    "median_a": 165.0,
+    "median_b": 175.0,
+    "diff": -4.85,
+    "p_value": 0.6776
+  },
+  "exp_missing_pct": 89.48,
+  "edu_missing_pct": 48.46,
+  "industry_top": [
+    {
+      "industry": "互联网/游戏/软件",
+      "n": 437,
+      "ai_share": 57.44
+    },
+    {
+      "industry": "汽车/机械/制造",
+      "n": 100,
+      "ai_share": 43.0
+    },
+    {
+      "industry": "广告/传媒/公关/展览",
+      "n": 99,
+      "ai_share": 26.26
+    },
+    {
+      "industry": "教育/培训",
+      "n": 93,
+      "ai_share": 33.33
+    },
+    {
+      "industry": "金融/经济/投资/财会",
+      "n": 93,
+      "ai_share": 30.11
+    },
+    {
+      "industry": "企业服务/咨询",
+      "n": 89,
+      "ai_share": 33.71
+    },
+    {
+      "industry": "快消/百货/批发/零售",
+      "n": 72,
+      "ai_share": 50.0
+    },
+    {
+      "industry": "电子/通信/硬件",
+      "n": 47,
+      "ai_share": 44.68
+    },
+    {
+      "industry": "医疗/健康/制药/生物",
+      "n": 43,
+      "ai_share": 18.6
+    },
+    {
+      "industry": "房产/家居/物业/建筑",
+      "n": 24,
+      "ai_share": 4.17
+    }
+  ],
+  "skill_top": [
+    {
+      "skill": "人工智能",
+      "freq": 773,
+      "ratio": 20.33
+    },
+    {
+      "skill": "视频剪辑",
+      "freq": 449,
+      "ratio": 11.81
+    },
+    {
+      "skill": "Python",
+      "freq": 384,
+      "ratio": 10.1
+    },
+    {
+      "skill": "数据分析",
+      "freq": 364,
+      "ratio": 9.57
+    },
+    {
+      "skill": "测试",
+      "freq": 348,
+      "ratio": 9.15
+    },
+    {
+      "skill": "Excel",
+      "freq": 342,
+      "ratio": 8.99
+    },
+    {
+      "skill": "英语",
+      "freq": 276,
+      "ratio": 7.26
+    },
+    {
+      "skill": "市场营销",
+      "freq": 249,
+      "ratio": 6.55
+    },
+    {
+      "skill": "策划",
+      "freq": 246,
+      "ratio": 6.47
+    },
+    {
+      "skill": "大模型",
+      "freq": 244,
+      "ratio": 6.42
+    },
+    {
+      "skill": "SQL",
+      "freq": 209,
+      "ratio": 5.5
+    },
+    {
+      "skill": "PPT",
+      "freq": 209,
+      "ratio": 5.5
+    },
+    {
+      "skill": "文案",
+      "freq": 197,
+      "ratio": 5.18
+    },
+    {
+      "skill": "Java",
+      "freq": 185,
+      "ratio": 4.86
+    },
+    {
+      "skill": "C++",
+      "freq": 136,
+      "ratio": 3.58
+    },
+    {
+      "skill": "新媒体运营",
+      "freq": 134,
+      "ratio": 3.52
+    },
+    {
+      "skill": "竞品分析",
+      "freq": 129,
+      "ratio": 3.39
+    },
+    {
+      "skill": "后端",
+      "freq": 127,
+      "ratio": 3.34
+    },
+    {
+      "skill": "Word",
+      "freq": 125,
+      "ratio": 3.29
+    },
+    {
+      "skill": "Linux",
+      "freq": 124,
+      "ratio": 3.26
+    }
+  ],
+  "skill_count_distinct": 60,
+  "kaoyan_yoy": {
+    "subjects": [
+      "交叉学科",
+      "军事学",
+      "农学",
+      "医学",
+      "历史学",
+      "哲学",
+      "工学",
+      "教育学",
+      "文学",
+      "法学",
+      "理学",
+      "管理学",
+      "经济学",
+      "艺术学"
+    ],
+    "n": 14,
+    "up": 9,
+    "down": 3,
+    "flat": 2,
+    "mean_change": 1.5,
+    "max_up": {
+      "subject": "教育学",
+      "delta": 6
+    },
+    "max_down": {
+      "subject": "农学",
+      "delta": -5
+    }
+  },
+  "kaoyan_rows": 28,
+  "kaoyan_years": [
+    2025,
+    2026
+  ],
+  "kaoyan_type_b_missing": 28,
+  "gongkao_ratio": [
+    {
+      "year": 2019,
+      "ratio": 97.08,
+      "recruit": 14537
+    },
+    {
+      "year": 2020,
+      "ratio": 53.79,
+      "recruit": 24128
+    },
+    {
+      "year": 2021,
+      "ratio": 58.46,
+      "recruit": 25726
+    },
+    {
+      "year": 2022,
+      "ratio": 64.77,
+      "recruit": 31242
+    },
+    {
+      "year": 2023,
+      "ratio": 67.45,
+      "recruit": 37100
+    },
+    {
+      "year": 2024,
+      "ratio": 71.57,
+      "recruit": 39561
+    },
+    {
+      "year": 2025,
+      "ratio": 80.47,
+      "recruit": 39721
+    },
+    {
+      "year": 2025,
+      "ratio": 31.93,
+      "recruit": 166000
+    },
+    {
+      "year": 2026,
+      "ratio": 97.54,
+      "recruit": 38119
+    }
+  ],
+  "gongkao_trend": {
+    "first_year": 2019,
+    "last_year": 2026,
+    "ratio_first": 97.08,
+    "ratio_last": 97.54
+  },
+  "kaobian": [
+    {
+      "region": "青海",
+      "plan": 1111,
+      "apply": 70000,
+      "ratio": 63.01
+    },
+    {
+      "region": "山西",
+      "plan": 2981,
+      "apply": 120000,
+      "ratio": 40.25
+    },
+    {
+      "region": "云南",
+      "plan": 13710,
+      "apply": 400000,
+      "ratio": 29.18
+    },
+    {
+      "region": "贵州",
+      "plan": 11709,
+      "apply": 250000,
+      "ratio": 21.35
+    },
+    {
+      "region": "辽宁",
+      "plan": 8490,
+      "apply": 150000,
+      "ratio": 17.67
+    }
+  ],
+  "two_wave": [
+    {
+      "metric": "岗位数",
+      "wave1_value": 785.0,
+      "wave2_value": 1175.0,
+      "change_rate": 49.68
+    },
+    {
+      "metric": "日薪均值",
+      "wave1_value": 210.19,
+      "wave2_value": 190.24,
+      "change_rate": -9.49
+    },
+    {
+      "metric": "日薪中位数",
+      "wave1_value": 175.0,
+      "wave2_value": 165.0,
+      "change_rate": -5.71
+    },
+    {
+      "metric": "AI 相关岗位占比",
+      "wave1_value": 41.66,
+      "wave2_value": 42.55,
+      "change_rate": 0.89
+    },
+    {
+      "metric": "人工智能技能占比",
+      "wave1_value": 35.8,
+      "wave2_value": 40.43,
+      "change_rate": 4.63
+    },
+    {
+      "metric": "Python 技能占比",
+      "wave1_value": 29.17,
+      "wave2_value": 13.11,
+      "change_rate": -16.06
+    },
+    {
+      "metric": "一线城市岗位占比",
+      "wave1_value": 74.27,
+      "wave2_value": 70.38,
+      "change_rate": -3.89
+    },
+    {
+      "metric": "平均技能数",
+      "wave1_value": 4.94,
+      "wave2_value": 3.55,
+      "change_rate": -28.14
+    }
+  ],
+  "wave_sizes": {
+    "shixiseng_2026-12": 1175,
+    "mohrss_2026W1": 1040,
+    "mohrss_2026W1_strat": 803,
+    "shixiseng_2026W1": 785
+  }
+}

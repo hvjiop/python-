@@ -1,0 +1,4 @@
+﻿record_id,type,field,original,action
+-,drop_duplicate_job,job_title+company+city,重复 178 行（139 组左右，保留首次出现；重复次数存入 repost_count）,删除重复行
+shixiseng:inn_g0ncd8kviimv,salary_anomaly_kept,salary_raw,100-0/天,保留原值，标记 salary_nonpositive
+shixiseng:inn_nzs1jintkvdw,salary_anomaly_kept,salary_raw,5-10/天,保留原值，标记 salary_outlier_low
