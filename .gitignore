@@ -59,3 +59,6 @@ logs/requests.jsonl
 # ===== 采集备份（本地留存，不进 Git）=====
 data/raw_jobs_*.jsonl
 data/jobs_index_*.json
+
+# ===== WorkBuddy 截图工具元数据 =====
+*.miora
