@@ -163,6 +163,59 @@ certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
 | C 清洗与分析工程师 | [docs/team/C_清洗分析.md](docs/team/C_清洗分析.md) |
 | D 可视化工程师 | [docs/team/D_可视化.md](docs/team/D_可视化.md) |
 
+### 可视化交付（角色 D · 第 4–5 周）
+
+可视化层严格只读 `data/clean/agg/` 的聚合结果与 `data/clean/clean_data.csv` 明细，不修改任何指标口径。
+
+**一、静态大屏（离线单文件）**
+
+双击 [就业市场分析大屏.html](report/就业市场分析大屏.html) 即可打开，ECharts、词云插件、中国地图全部内嵌，断网也能完整演示。含 4 张 KPI 卡片 + 9 张交互图表：
+
+| # | 图表 | 类型 | 分析维度 |
+|---|---|---|---|
+| 1 | 学历 × 薪资 | 柱状图 | 学历与月薪均值/中位数 |
+| 2 | 城市薪资分布 | 箱线图 | 各城市薪资离散度 |
+| 2b | 城市月薪中位数 | 柱状图 | 各城市月薪中位数排序 |
+| 3 | 经验 × 薪资 | 散点图 + 均值线 | 经验要求与日薪关系 |
+| 4 | 城市 × 行业岗位密度 | 热力图 | 行业分布热度 |
+| 5 | 区域岗位分布 | 地图（含南海诸岛） | 31 省级岗位量 |
+| 6 | 技能需求 | 词云 | 技能词频 |
+| 7 | 考研国家线趋势 | 折线图 | 近 5 年国家线 |
+| 8 | 双期岗位变化 | 柱状图（红涨绿跌） | W2/W4 关键指标变化率 |
+
+每图配 Tooltip / Toolbox（数据视图、下载、还原）；折线图带 DataZoom，热力图与地图带 VisualMap。核心单图在 [report/charts/](report/charts/)，截图在 [report/screenshots/](report/screenshots/)。
+
+**二、程序版联动看板（FastAPI）**
+
+运行时直接调用仓库脚本（`charts.build_all()` / `data_loader` / `filter_engine`），非静态数据：
+
+```bash
+pip install -r requirements.txt
+python -m uvicorn src.dashboard.app:app --host 127.0.0.1 --port 8000
+# 浏览器打开 http://127.0.0.1:8000/
+```
+
+- 筛选联动：城市 / 学历 / 岗位类别 / AI 开关，500ms 节流 + `setOption()` 增量更新
+- WebSocket 实时监控：每秒推送聚合结果（岗位数、AI 占比、平均技能数、日薪/月薪中位数、城市 Top5）
+- 交互式 API 文档：启动后访问 `/docs`
+
+Windows 用户可直接双击根目录 [启动可视化大屏.bat](启动可视化大屏.bat)（或桌面同名文件），自动启动服务并打开浏览器。
+
+**三、源码与文档**
+
+| 文件 | 说明 |
+|---|---|
+| [src/dashboard/theme.py](src/dashboard/theme.py) | 深色商务配色与统一交互组件 |
+| [src/dashboard/data_loader.py](src/dashboard/data_loader.py) | 聚合数据加载 |
+| [src/dashboard/charts.py](src/dashboard/charts.py) | 9 张图表构建 |
+| [src/dashboard/build_dashboard.py](src/dashboard/build_dashboard.py) | 单文件离线大屏生成 |
+| [src/dashboard/filter_engine.py](src/dashboard/filter_engine.py) | 筛选实时聚合引擎 |
+| [src/dashboard/app.py](src/dashboard/app.py) | FastAPI 后端 |
+| [src/dashboard/static/index.html](src/dashboard/static/index.html) | 联动前端页面 |
+| [第4周交付说明](report/第4周交付说明_可视化.md) / [程序版使用说明](report/程序版使用说明.md) | 详细交付与使用说明 |
+
+地图使用含完整疆域（台湾省、南海诸岛）的标准中国地图，数据仅落在 31 个省级区域，无境外地图源。
+
 ---
 
 ## 数据来源声明
