@@ -12,6 +12,16 @@ openpyxl>=3.1.0
 pandas>=2.0.0
 numpy>=1.24.0
 
+# 可视化大屏（角色 D：可视化与前端）
+# 注：ECharts / 词云插件 / 中国地图已内嵌到 src/dashboard/assets/，无需联网加载
+pyecharts>=2.1.0
+
+# 程序版可视化（FastAPI 后端 + WebSocket 实时监控）
+# 注意：WebSocket 需要 websockets 库，否则升级请求会返回 404
+fastapi>=0.110.0
+uvicorn>=0.27.0
+websockets>=12.0
+
 # 可选：仅 build_presentation.py 需要（python-pptx 依赖 lxml）
 python-pptx>=0.6.23
 lxml>=5.0.0

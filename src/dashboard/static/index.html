@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>就业市场可视化大屏 · 程序版（联动 + 实时监控）</title>
+<script src="/api/assets/echarts.js"></script>
+<script src="/api/assets/wordcloud.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#0A1628; --card:#11223B; --panel:#0E1B30; --border:rgba(90,160,230,.16);
+    --accent:#22D3EE; --accent2:#3B82F6; --text:#E6EDF7; --sub:#9FB3CC; --muted:#6B829E;
+    --up:#F05A7E; --down:#34D399;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    background:radial-gradient(1200px 600px at 15% -10%,rgba(34,211,238,.10),transparent 60%),
+               radial-gradient(1000px 500px at 90% 0%,rgba(59,130,246,.10),transparent 55%),var(--bg);
+    color:var(--text);min-height:100vh;padding:14px 18px 26px;
+  }
+  .topbar{position:relative;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 20px;border:1px solid var(--border);border-radius:10px;
+    background:linear-gradient(90deg,rgba(16,40,72,.95),rgba(10,22,40,.85));overflow:hidden;}
+  .topbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));}
+  .topbar h1{font-size:21px;letter-spacing:2px;
+    background:linear-gradient(90deg,#E6EDF7,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .topbar .sub{margin-top:3px;font-size:11px;color:var(--muted);}
+  .topbar .badge{display:inline-block;padding:4px 10px;border:1px solid var(--accent);
+    border-radius:20px;color:var(--accent);font-size:11px;margin-left:10px;}
+  .topbar .meta{text-align:right;font-size:11px;color:var(--sub);line-height:1.7;}
+  .topbar .meta b{color:var(--accent);}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--down);
+    margin-right:6px;box-shadow:0 0 8px var(--down);}
+
+  /* 筛选器 */
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0;
+    padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:rgba(17,34,59,.8);}
+  .filters .title{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:1px;margin-right:4px;}
+  .filters label{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px;}
+  .filters select{background:var(--panel);color:var(--text);border:1px solid var(--border);
+    border-radius:6px;padding:6px 10px;font-size:12px;font-family:inherit;outline:none;min-width:110px;}
+  .filters select:focus{border-color:var(--accent);}
+  .filters .status{margin-left:auto;font-size:11px;color:var(--muted);}
+  .filters .status b{color:var(--accent2);}
+  .btn{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid var(--accent);
+    border-radius:6px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;}
+  .btn:hover{background:rgba(34,211,238,.22);}
+
+  /* KPI */
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
+  .kpi-card{padding:12px 15px;border:1px solid var(--border);border-radius:10px;
+    background:linear-gradient(160deg,rgba(20,42,72,.9),rgba(14,27,48,.9));position:relative;overflow:hidden;}
+  .kpi-card::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;
+    border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.14),transparent 70%);}
+  .kpi-card .label{font-size:11px;color:var(--sub);}
+  .kpi-card .value{margin-top:4px;font-size:26px;font-weight:700;color:var(--accent);}
+  .kpi-card .value .unit{font-size:12px;color:var(--sub);margin-left:3px;font-weight:500;}
+  .kpi-card .note{margin-top:5px;font-size:9px;color:var(--muted);}
+  .kpi-card:nth-child(2) .value{color:#A78BFA;}
+  .kpi-card:nth-child(3) .value{color:#F5A524;}
+  .kpi-card:nth-child(4) .value{color:var(--down);}
+
+  .section{margin:14px 2px 8px;font-size:13px;color:var(--sub);letter-spacing:1px;
+    display:flex;align-items:center;gap:9px;}
+  .section::after{content:"";flex:1;height:1px;background:var(--border);}
+  .section .bar{width:3px;height:13px;background:var(--accent);border-radius:2px;}
+
+  /* 联动区 */
+  .linked-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .card{border:1px solid var(--border);border-radius:10px;background:linear-gradient(160deg,rgba(17,34,59,.92),rgba(11,23,42,.92));
+    position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.25);}
+  .card::before{content:"";position:absolute;left:0;top:0;width:42px;height:2px;background:var(--accent);opacity:.7;}
+  .card .chart{width:100%;height:260px;}
+  .card .tag{position:absolute;top:8px;left:10px;font-size:9px;color:var(--accent);z-index:2;opacity:.85;}
+
+  /* 实时监控专区 */
+  .realtime{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;}
+  .rt-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;}
+  .rt-num{text-align:center;padding:14px 6px;border:1px solid var(--border);border-radius:8px;background:rgba(14,27,48,.7);}
+  .rt-num .k{font-size:10px;color:var(--sub);}
+  .rt-num .v{font-size:24px;font-weight:700;color:var(--accent);margin-top:6px;transition:color .3s;}
+  .rt-num .u{font-size:10px;color:var(--muted);}
+  .rt-conn{grid-column:1/-1;font-size:10px;color:var(--muted);padding:0 14px 10px;}
+  .rt-conn .on{color:var(--down);} .rt-conn .off{color:var(--up);}
+
+  .footer{margin-top:16px;padding-top:10px;border-top:1px solid var(--border);
+    text-align:center;font-size:10px;color:var(--muted);line-height:1.8;}
+  .footer b{color:var(--sub);font-weight:500;}
+  @media(max-width:1100px){.linked-grid{grid-template-columns:1fr;}.realtime{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <h1>就业市场可视化大屏 <span class="badge">程序版 · 实时联动</span></h1>
+      <div class="sub">FastAPI 直接调用仓库脚本 · 筛选无刷新联动 · WebSocket 实时监控</div>
+    </div>
+    <div class="meta">
+      <div><span class="dot"></span>后端：FastAPI · 前端：ECharts + WebSocket</div>
+      <div>状态 <b id="apiStatus">连接中…</b> · 命中 <b id="matchCount">—</b> 条</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="title">筛选器</span>
+    <label>城市 <select id="fCity"><option value="">全部城市</option></select></label>
+    <label>学历 <select id="fEdu"></select></label>
+    <label>类别 <select id="fCat"></select></label>
+    <label>AI <select id="fAi"></select></label>
+    <button class="btn" id="btnReset">重置筛选</button>
+    <span class="status">最近更新 <b id="lastUpdate">—</b></span>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="section"><span class="bar"></span>筛选联动分析区（选中条件后自动重算）</div>
+  <div class="linked-grid">
+    <div class="card"><span class="tag">学历 × 日薪 · 联动</span><div id="linkEdu" class="chart"></div></div>
+    <div class="card"><span class="tag">城市岗位数 Top12 · 联动</span><div id="linkCity" class="chart"></div></div>
+    <div class="card"><span class="tag">高频技能 Top15 · 联动</span><div id="linkSkill" class="chart"></div></div>
+    <div class="card"><span class="tag">各来源薪资中位数 · 联动</span><div id="linkTrend" class="chart"></div></div>
+  </div>
+
+  <div class="section"><span class="bar"></span>实时监控专区（WebSocket 推送聚合结果 · 1s 节流）</div>
+  <div class="realtime">
+    <div class="card">
+      <div class="rt-nums">
+        <div class="rt-num"><div class="k">实时岗位数</div><div class="v" id="rtJobs">—</div><div class="u">条</div></div>
+        <div class="rt-num"><div class="k">AI 岗位占比</div><div class="v" id="rtAi">—</div><div class="u">%</div></div>
+        <div class="rt-num"><div class="k">平均技能数</div><div class="v" id="rtSkill">—</div><div class="u">项</div></div>
+      </div>
+      <div class="rt-conn">连接状态：<span id="wsState" class="off">未连接</span> · 推送时间 <span id="rtTs">—</span></div>
+    </div>
+    <div class="card"><span class="tag">实时城市分布 Top5（聚合）</span><div id="rtCityChart" class="chart" style="height:220px;"></div></div>
+  </div>
+
+  <div class="footer">
+    数据来自队友清洗脚本 <b>data/clean/clean_data.csv</b>；可视化层仅做筛选与聚合呈现，未改指标口径。<br />
+    默认 9 张大图的 option 由后端调用 <b>charts.build_all()</b> 生成；筛选区由 <b>filter_engine</b> 实时重算。<br />
+    提示：本页需通过 <b>python -m src.dashboard.app</b> 启动服务后访问 http://localhost:8000
+  </div>
+
+<script>
+// ---------- 全局 ----------
+const API = '';
+const COLOR = ['#22D3EE','#3B82F6','#A78BFA','#F5A524','#34D399','#F472B6'];
+const FONT = '"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+let charts = {};
+function init(id){ const el=document.getElementById(id); if(!el) return null;
+  const c=echarts.init(el,null,{renderer:'canvas'}); charts[id]=c; return c; }
+function baseOpt(title){ return {
+  backgroundColor:'transparent',
+  title:{text:title,left:'center',top:2,textStyle:{color:'#E6EDF7',fontSize:13,fontFamily:FONT}},
+  tooltip:{trigger:'axis',backgroundColor:'#0E1B30',borderColor:'#22D3EE',textStyle:{color:'#E6EDF7',fontFamily:FONT}},
+  grid:{left:'12%',right:'8%',top:'22%',bottom:'14%',containLabel:true},
+  xAxis:{axisLabel:{color:'#9FB3CC',fontSize:9,fontFamily:FONT,interval:0,rotate:30},axisLine:{lineStyle:{color:'rgba(90,160,230,.16)'}}},
+  yAxis:{axisLabel:{color:'#9FB3CC',fontSize:9,fontFamily:FONT},splitLine:{lineStyle:{color:'rgba(120,160,210,.10)'}}},
+}; }
+
+// ---------- 初始化图表实例 ----------
+init('linkEdu'); init('linkCity'); init('linkSkill'); init('linkTrend'); init('rtCityChart');
+
+// ---------- 载入筛选器选项 ----------
+async function loadFilters(){
+  const r = await fetch(API+'/api/filters').then(r=>r.json());
+  const city=document.getElementById('fCity');
+  r.cities.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;city.appendChild(o);});
+  fillSelect('fEdu', r.educations.map(x=>({value:x,label:x})));
+  fillSelect('fCat', r.categories);
+  fillSelect('fAi', r.ai_options);
+}
+function fillSelect(id, items){
+  const el=document.getElementById(id); el.innerHTML='';
+  items.forEach(x=>{const o=document.createElement('option');o.value=x.value;o.textContent=x.label;el.appendChild(o);});
+}
+
+// ---------- KPI 渲染 ----------
+function renderKpi(kpis){
+  const row=document.getElementById('kpiRow'); row.innerHTML='';
+  kpis.forEach(k=>{
+    let v=k.value; v=(Number.isInteger(v))?v.toLocaleString():Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+    const d=document.createElement('div'); d.className='kpi-card';
+    d.innerHTML=`<div class="label">${k.metric_name}</div><div class="value">${v}<span class="unit">${k.unit}</span></div><div class="note">${k.note}</div>`;
+    row.appendChild(d);
+  });
+}
+
+// ---------- 联动图表渲染 ----------
+function renderLinked(data){
+  // 学历 × 日薪
+  const e=charts['linkEdu']; const oe=baseOpt('学历 × 实习日薪（元/天）');
+  const ed=data.edu_salary;
+  oe.xAxis.data=ed.categories;
+  oe.series=[{name:'日薪均值',type:'bar',data:ed.avg,itemStyle:{color:COLOR[0]},
+              label:{show:true,position:'top',color:'#9FB3CC',fontSize:9}}];
+  oe.legend={data:['日薪均值'],top:22,textStyle:{color:'#9FB3CC'}};
+  e.setOption(oe,true);
+
+  // 城市 Top12
+  const c=charts['linkCity']; const oc=baseOpt('城市岗位数 Top12');
+  const ct=data.city_count;
+  oc.xAxis.data=ct.cities; oc.series=[{name:'岗位数',type:'bar',data:ct.counts,
+    itemStyle:{color:COLOR[1]},label:{show:true,position:'top',color:'#9FB3CC',fontSize:9}}];
+  c.setOption(oc,true);
+
+  // 技能 Top15（横向）
+  const s=charts['linkSkill']; const os=baseOpt('高频技能 Top15');
+  const sk=data.skill_top;
+  os.grid={left:'22%',right:'10%',top:'20%',bottom:'10%'};
+  os.xAxis={axisLabel:{color:'#9FB3CC',fontSize:9},splitLine:{lineStyle:{color:'rgba(120,160,210,.10)'}}};
+  os.yAxis={type:'category',data:sk.skills.slice().reverse(),axisLabel:{color:'#9FB3CC',fontSize:9}};
+  os.series=[{name:'频次',type:'bar',data:sk.freqs.slice().reverse(),itemStyle:{color:COLOR[2]}}];
+  s.setOption(os,true);
+
+  // 各来源薪资中位数（双系列）
+  const t=charts['linkTrend']; const ot=baseOpt('各来源薪资中位数');
+  const tr=data.salary_trend;
+  ot.xAxis.data=tr.rows.map(r=>r.label);
+  ot.legend={data:['日薪中位(元/天)','月薪中位(元/月)'],top:22,textStyle:{color:'#9FB3CC'}};
+  ot.series=[
+    {name:'日薪中位(元/天)',type:'bar',data:tr.rows.map(r=>r.daily_median),itemStyle:{color:COLOR[0]}},
+    {name:'月薪中位(元/月)',type:'bar',data:tr.rows.map(r=>r.monthly_median),itemStyle:{color:COLOR[3]}},
+  ];
+  ot.yAxis={type:'value',axisLabel:{color:'#9FB3CC',fontSize:9},splitLine:{lineStyle:{color:'rgba(120,160,210,.10)'}}};
+  t.setOption(ot,true);
+}
+
+// ---------- 节流：500ms ----------
+let timer=null;
+function throttledFetch(){
+  if(timer) return;
+  timer=setTimeout(async()=>{ timer=null; await doFilter(); },500);
+}
+
+async function doFilter(){
+  const q=new URLSearchParams({
+    city:document.getElementById('fCity').value,
+    education:document.getElementById('fEdu').value,
+    category:document.getElementById('fCat').value,
+    ai:document.getElementById('fAi').value,
+  });
+  const data=await fetch(API+'/api/filter?'+q).then(r=>r.json());
+  renderKpi(data.kpi);
+  renderLinked(data);
+  document.getElementById('matchCount').textContent=data.matched;
+  document.getElementById('lastUpdate').textContent=new Date().toLocaleTimeString();
+}
+
+// 绑定筛选事件（节流）
+['fCity','fEdu','fCat','fAi'].forEach(id=>document.getElementById(id).addEventListener('change',throttledFetch));
+document.getElementById('btnReset').addEventListener('click',()=>{
+  document.getElementById('fCity').value='';
+  document.getElementById('fEdu').value='全部';
+  document.getElementById('fCat').value='all';
+  document.getElementById('fAi').value='all';
+  doFilter();
+});
+
+// ---------- WebSocket 实时监控 ----------
+let lastRender=0;
+function connectWS(){
+  const proto=location.protocol==='https:'?'wss':'ws';
+  const ws=new WebSocket(`${proto}://${location.host}/ws/realtime`);
+  const st=document.getElementById('wsState');
+  ws.onopen=()=>{st.textContent='已连接';st.className='on';};
+  ws.onclose=()=>{st.textContent='断开';st.className='off';setTimeout(connectWS,3000);};
+  ws.onmessage=(ev)=>{
+    const now=Date.now();
+    if(now-lastRender<500) return;  // 500ms 节流
+    lastRender=now;
+    const d=JSON.parse(ev.data);
+    document.getElementById('rtJobs').textContent=d.total_jobs.toLocaleString();
+    document.getElementById('rtAi').textContent=d.ai_share;
+    document.getElementById('rtSkill').textContent=d.avg_skills;
+    document.getElementById('rtTs').textContent=d.ts;
+    // 城市分布图 setOption 增量更新（notMerge:false）
+    const rt=charts['rtCityChart'];
+    const opt={
+      backgroundColor:'transparent',
+      title:{text:'实时城市分布 Top5',left:'center',top:2,textStyle:{color:'#E6EDF7',fontSize:12,fontFamily:FONT}},
+      tooltip:{trigger:'axis',backgroundColor:'#0E1B30',borderColor:'#22D3EE',textStyle:{color:'#E6EDF7'}},
+      grid:{left:'14%',right:'8%',top:'22%',bottom:'10%'},
+      xAxis:{type:'category',data:d.city_top.map(x=>x.city),axisLabel:{color:'#9FB3CC',fontSize:9}},
+      yAxis:{axisLabel:{color:'#9FB3CC',fontSize:9},splitLine:{lineStyle:{color:'rgba(120,160,210,.10)'}}},
+      series:[{name:'岗位数',type:'bar',data:d.city_top.map(x=>x.count),itemStyle:{color:'#22D3EE'},
+               animationDurationUpdate:400,animationEasingUpdate:'cubicOut'}],
+    };
+    rt.setOption(opt,{notMerge:false});
+  };
+}
+
+// ---------- 启动 ----------
+(async function(){
+  try{
+    const h=await fetch(API+'/api/health').then(r=>r.json());
+    document.getElementById('apiStatus').textContent='正常';
+  }catch(e){ document.getElementById('apiStatus').textContent='不可用'; }
+  await loadFilters();
+  await doFilter();
+  connectWS();
+})();
+</script>
+</body>
+</html>

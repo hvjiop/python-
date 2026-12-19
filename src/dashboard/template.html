@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>就业市场数据分析与可视化大屏</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-deep: #0A1628;
+    --bg-card: #11223B;
+    --bg-panel: #0E1B30;
+    --border: rgba(90,160,230,0.16);
+    --accent: #22D3EE;
+    --accent2: #3B82F6;
+    --text-main: #E6EDF7;
+    --text-sub: #9FB3CC;
+    --text-muted: #6B829E;
+    --up: #F05A7E;
+    --down: #34D399;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,0.10), transparent 60%),
+      radial-gradient(1000px 500px at 90% 0%, rgba(59,130,246,0.10), transparent 55%),
+      var(--bg-deep);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 16px 20px 28px;
+  }
+
+  /* ---------- 顶部标题栏 ---------- */
+  .topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(16,40,72,0.95), rgba(10,22,40,0.85));
+    box-shadow: inset 0 0 30px rgba(34,211,238,0.05), 0 4px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+  .topbar::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .topbar h1 {
+    font-size: 24px; letter-spacing: 2px; font-weight: 700;
+    background: linear-gradient(90deg, #E6EDF7, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .topbar .sub { margin-top: 4px; font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+  .topbar .meta { text-align: right; font-size: 12px; color: var(--text-sub); line-height: 1.8; }
+  .topbar .meta b { color: var(--accent); font-weight: 600; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+         background: var(--down); margin-right: 6px; box-shadow: 0 0 8px var(--down); }
+
+  /* ---------- KPI 卡片区 ---------- */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 14px 0;
+  }
+  .kpi-card {
+    position: relative; padding: 16px 18px; border: 1px solid var(--border);
+    border-radius: 10px; background: linear-gradient(160deg, rgba(20,42,72,0.9), rgba(14,27,48,0.9));
+    overflow: hidden;
+  }
+  .kpi-card::after {
+    content: ""; position: absolute; right: -20px; top: -20px; width: 90px; height: 90px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,0.14), transparent 70%);
+  }
+  .kpi-card .label { font-size: 12px; color: var(--text-sub); letter-spacing: 1px; }
+  .kpi-card .value { margin-top: 6px; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .kpi-card .value .unit { font-size: 14px; font-weight: 500; color: var(--text-sub); margin-left: 4px; }
+  .kpi-card .note { margin-top: 8px; font-size: 10px; color: var(--text-muted); line-height: 1.5; }
+  .kpi-card:nth-child(2) .value { color: #A78BFA; }
+  .kpi-card:nth-child(3) .value { color: #F5A524; }
+  .kpi-card:nth-child(4) .value { color: #34D399; }
+
+  /* ---------- 图表网格区 ---------- */
+  .section-title {
+    display: flex; align-items: center; gap: 10px; margin: 18px 2px 10px;
+    font-size: 14px; color: var(--text-sub); letter-spacing: 1px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .section-title .bar { width: 3px; height: 14px; background: var(--accent); border-radius: 2px; }
+
+  .chart-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .chart-card {
+    position: relative; height: 340px; border: 1px solid var(--border);
+    border-radius: 10px; background: linear-gradient(160deg, rgba(17,34,59,0.92), rgba(11,23,42,0.92));
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  .chart-card::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px;
+    background: var(--accent); opacity: 0.7;
+  }
+  .chart-card.wide { grid-column: span 1; }
+  .chart { width: 100%; height: 100%; }
+
+  .footer {
+    margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);
+    text-align: center; font-size: 11px; color: var(--text-muted); line-height: 1.8;
+  }
+  .footer b { color: var(--text-sub); font-weight: 500; }
+
+  /* 响应式：窄屏降为 2 列 / 1 列 */
+  @media (max-width: 1400px) { .chart-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px)  { .chart-grid { grid-template-columns: 1fr; } .kpi-row { grid-template-columns: repeat(2,1fr); } }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <h1>就业市场数据分析与可视化大屏</h1>
+      <div class="sub">区域就业市场与薪资竞争力分析 · 《Python 数据分析与可视化》课程大作业</div>
+    </div>
+    <div class="meta">
+      <div><span class="dot"></span>数据源：中国公共招聘网 / 实习僧 / 研招网</div>
+      <div>岗位 <b>3,981</b> 条 · 覆盖城市 <b>105</b> 座 · 历史 <b>54</b> 条</div>
+      <div>口径：日薪与月薪不混算 · 生成时间 __GENERATED_AT__</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    __KPI_CARDS__
+  </div>
+
+  <div class="section-title"><span class="bar"></span>六大分析维度 · 交互图表</div>
+  <div class="chart-grid">
+    __CHART_GRID__
+  </div>
+
+  <div class="footer">
+    数据由清洗分析工程师产出（<b>data/clean/agg/</b>），可视化工程师仅负责呈现与交互，未改动指标口径。<br />
+    交互提示：悬停查看明细 · 右上角工具箱可切换数据视图 / 下载图片 / 还原 · 折线图支持区域缩放。<br />
+    本地化离线版本：ECharts、词云插件与中国地图均已内嵌，断网亦可完整演示。
+  </div>
+
+<script>__ECHARTS_JS__</script>
+<script>__WORDCLOUD_JS__</script>
+<script>
+  // 注册中国地图（含完整疆域，符合国家标准）；简称与数据对齐
+  var chinaGeo = __CHINA_GEO__;
+  if (typeof echarts.registerMap === 'function') {
+    echarts.registerMap('china', chinaGeo);
+  }
+  // 各图表 option
+  var CHART_OPTIONS = __CHART_OPTIONS__;
+  var instances = [];
+  Object.keys(CHART_OPTIONS).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var inst = echarts.init(el, null, { renderer: 'canvas' });
+    inst.setOption(CHART_OPTIONS[id]);
+    instances.push(inst);
+  });
+  window.addEventListener('resize', function () {
+    instances.forEach(function (c) { c.resize(); });
+  });
+</script>
+</body>
+</html>
