@@ -1,0 +1,6 @@
+2026-12-27 17:40:22 INFO offline fixture run start fixtures=C:\Users\24264\Downloads\py\tests\fixtures config=b-opt-2026-12-27-v1.0
+2026-12-27 17:40:22 INFO stage=shixiseng_list records=20 elapsed_ms=106.73
+2026-12-27 17:40:22 INFO stage=shixiseng_detail records=1 elapsed_ms=9.28
+2026-12-27 17:40:22 INFO stage=mohrss records=2 elapsed_ms=0.72
+2026-12-27 17:40:22 INFO stage=kaoyan records=69 elapsed_ms=0.85
+2026-12-27 17:40:22 INFO offline fixture run done counts={'shixiseng_list': 20, 'shixiseng_detail': 1, 'mohrss': 2, 'kaoyan': 69} expected_issues=[]

@@ -1,0 +1,87 @@
+{
+  "manifest_schema_version": "fixture_run_manifest_v1",
+  "mode": "offline_fixture",
+  "provenance": "fixture_only_not_production",
+  "generated_at": "2026-12-27 17:40:22",
+  "generated_by": "src/spider/cli.py",
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "fixtures_dir": "tests\\fixtures",
+  "limited": null,
+  "counts": {
+    "shixiseng_list": 20,
+    "shixiseng_detail": 1,
+    "mohrss": 2,
+    "kaoyan": 69
+  },
+  "expected": {
+    "shixiseng_list": 20,
+    "shixiseng_detail": 1,
+    "mohrss": 2,
+    "kaoyan": 69,
+    "kaoyan_subjects": 14,
+    "kaoyan_total_a_philosophy_2022_2026": [
+      314,
+      323,
+      333,
+      321,
+      326
+    ]
+  },
+  "expected_issues": [],
+  "expected_match": true,
+  "files": [
+    {
+      "file": "shixiseng_list.json",
+      "bytes": 8981,
+      "sha256": "9079f6cb2f7f4644d032ae3eb430d2495b15ac537e8e21267e3ab8894eba9de5",
+      "records": 20
+    },
+    {
+      "file": "shixiseng_detail.json",
+      "bytes": 1461,
+      "sha256": "6bf70f602d06e2d49a75501f9eeed3e5524a109008189e2ad166677cf9843bd1",
+      "records": 1
+    },
+    {
+      "file": "mohrss.json",
+      "bytes": 5430,
+      "sha256": "9b10d7275f221a227c3f594ed5f0c51d9257a018a37d1ec6ddfc0911daa76b26",
+      "records": 2
+    },
+    {
+      "file": "kaoyan.json",
+      "bytes": 13188,
+      "sha256": "5fe523620dd44835ccafa31039d959a3519b0bc944b7f45462bfae13ea8353df",
+      "records": 69
+    }
+  ],
+  "salary_cases": [
+    [
+      150,
+      200,
+      "元/天"
+    ],
+    [
+      5,
+      8,
+      "K/月"
+    ],
+    [
+      5000,
+      8000,
+      "元/月"
+    ],
+    [
+      null,
+      null,
+      ""
+    ],
+    [
+      null,
+      null,
+      ""
+    ]
+  ],
+  "notice": "离线 fixture 解析演示，不是真实采集交付；不得计入 raw 记录数/来源分布。"
+}

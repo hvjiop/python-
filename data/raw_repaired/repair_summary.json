@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-27 18:07:10",
+  "repair_schema": "raw_repaired_v2",
+  "scope": "仅 data/raw/mohrss_*.csv 的文本字段；不覆盖 raw 原始件；下游只读 raw_repaired，避免双重修复",
+  "raw_mohrss_rows_scanned": 2095,
+  "records_with_corruption": 43,
+  "fields_repaired": 43,
+  "tokens_replaced_total": 421,
+  "tokens_replaced_by_type": {
+    "x5c_newline_tab": 176,
+    "hex4": 240,
+    "named_entity": 2,
+    "hex2": 3
+  },
+  "residual_after_repair": {
+    "hex_escape": 0,
+    "named_entity_residue": 0,
+    "replacement_char": 0,
+    "html_entity": 0,
+    "literal_backslash_escape": 0,
+    "control_char": 0
+  },
+  "files": [
+    {
+      "file": "mohrss_2026W1_repaired.csv",
+      "rows": 1200,
+      "repaired_records": 2,
+      "repaired_fields": 2
+    },
+    {
+      "file": "mohrss_2026W1_strat_repaired.csv",
+      "rows": 895,
+      "repaired_records": 41,
+      "repaired_fields": 41
+    }
+  ],
+  "repair_log": "data/raw_repaired/repair_log.csv",
+  "note": "审计任务书写的 46 行为近似值；按本仓库实物可复算为 raw 43 行、canonical processed 42 行（40 strat + 2 W1）。以脚本输出为准。"
+}

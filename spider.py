@@ -142,7 +142,24 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 CST = timezone(timedelta(hours=8))
-UA = (
+
+
+def load_runtime_config() -> dict[str, Any]:
+    """读取冻结的 crawl_config.json（B-04：UA/延时/超时/重试/目标量不再是写死的默认值）。"""
+    p = ROOT / "crawl_config.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+RUNTIME_CONFIG = load_runtime_config()
+REQUEST_CONFIG = RUNTIME_CONFIG.get("request", {})
+SHIXI_CONFIG = RUNTIME_CONFIG.get("sources", {}).get("shixiseng", {})
+_INTERVAL_CFG = REQUEST_CONFIG.get("interval_sec") or {}
+UA = REQUEST_CONFIG.get("user_agent") or (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
@@ -386,8 +403,13 @@ class HttpClient:
     logs/requests.jsonl，作为“未高频采集”的证据。
     """
 
-    def __init__(self, delay_min: float = 1.0, delay_max: float = 1.8,
-                 timeout: int = 25, retries: int = 3):
+    def __init__(self, delay_min: float | None = None, delay_max: float | None = None,
+                 timeout: int | None = None, retries: int | None = None):
+        # 未显式传参时全部来自 crawl_config.json（与 verify_crawl_config.py 对照）
+        delay_min = float(_INTERVAL_CFG.get("min", 1.0)) if delay_min is None else delay_min
+        delay_max = float(_INTERVAL_CFG.get("max", 1.8)) if delay_max is None else delay_max
+        timeout = int(REQUEST_CONFIG.get("timeout_sec", 25)) if timeout is None else timeout
+        retries = int(REQUEST_CONFIG.get("retries", 3)) if retries is None else retries
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": UA,
@@ -805,7 +827,8 @@ def collect_shixiseng(args: argparse.Namespace) -> None:
     no_new = 0
     # 多抓 8%：站点列表会有重复/失效岗位，留出裁剪余量
     while len(index) < int(target * 1.08) and page <= args.pages:
-        url = f"https://www.shixiseng.com/interns?page={page}&type=intern"
+        list_template = SHIXI_CONFIG.get("list_url_template", "https://www.shixiseng.com/interns?page={page}&type=intern")
+        url = list_template.format(page=page)
         LOG.info("list page %s (index=%s/%s)", page, len(index), target)
         resp = client.get(url, referer="https://www.shixiseng.com/", purpose=f"list_p{page}")
         if resp is None:
@@ -1056,18 +1079,24 @@ def collect_history(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------
-def main(argv: list[str] | None = None) -> None:
-    """命令行入口；argv 允许 notebook 里显式传参（如 main(["--source","history"])）。"""
+def build_arg_parser() -> argparse.ArgumentParser:
+    """构建参数解析器（独立函数便于 verify_crawl_config.py 对照默认值而不触发采集）。"""
     parser = argparse.ArgumentParser(description="招聘岗位与公考/考研历史数据采集器")
     parser.add_argument("--source", choices=["shixiseng", "history", "all"], default="shixiseng")
-    parser.add_argument("--target", type=int, default=1200, help="目标岗位数（默认 1200，留去重余量）")
-    parser.add_argument("--pages", type=int, default=80, help="列表页最大翻页数")
-    parser.add_argument("--delay-min", type=float, default=1.0)
-    parser.add_argument("--delay-max", type=float, default=1.8)
-    parser.add_argument("--timeout", type=int, default=25)
-    parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--target", type=int, default=int(SHIXI_CONFIG.get("target_records", 1200)), help="目标岗位数（默认来自 crawl_config.json）")
+    parser.add_argument("--pages", type=int, default=int(SHIXI_CONFIG.get("max_pages", 80)), help="列表页最大翻页数（默认来自 crawl_config.json）")
+    parser.add_argument("--delay-min", type=float, default=float(_INTERVAL_CFG.get("min", 1.0)))
+    parser.add_argument("--delay-max", type=float, default=float(_INTERVAL_CFG.get("max", 1.8)))
+    parser.add_argument("--timeout", type=int, default=int(REQUEST_CONFIG.get("timeout_sec", 25)))
+    parser.add_argument("--retries", type=int, default=int(REQUEST_CONFIG.get("retries", 3)))
     parser.add_argument("--resume", action="store_true", help="跳过 raw_jobs.jsonl 中已完成的 job_id")
     parser.add_argument("--keep", action="store_true", help="fresh 运行时保留旧 jsonl（默认删除）")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    """命令行入口；argv 允许 notebook 里显式传参（如 main(["--source","history"])）。"""
+    parser = build_arg_parser()
     args = parser.parse_args(argv)
 
     LOG.info("start source=%s target=%s", args.source, args.target)

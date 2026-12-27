@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-27 18:07:13",
+  "generated_by": "build_evidence.py",
+  "kind": "request_log_evidence",
+  "source_file": "logs/requests.jsonl",
+  "raw_copy": {
+    "file": "data/raw/evidence/requests_raw_20261207.jsonl",
+    "bytes": 410731,
+    "sha256": "e2b021a3a70f84fa34a1cd3d17c52c53bfdfa1c2d2b423f7325c8f54366e37d7",
+    "note": "原样字节拷贝，未改任何字段/行"
+  },
+  "normalized": {
+    "file": "data/raw/evidence/requests_log.jsonl",
+    "rows": 1851,
+    "bytes": 943908,
+    "sha256": "ada03f55261c4c472136c5874c2c8996d6074530c7bc21c8f31acd68ef34edfa",
+    "required_fields": [
+      "timestamp",
+      "url",
+      "status",
+      "elapsed",
+      "interval_s"
+    ],
+    "missing_required": 0,
+    "added_fields": [
+      "line_no",
+      "timestamp",
+      "elapsed",
+      "interval_s",
+      "interval",
+      "interval_basis",
+      "batch_label",
+      "attached_manifest",
+      "included_in_canonical_raw"
+    ]
+  },
+  "spider_log": {
+    "file": "data/raw/evidence/spider_run_20261207.log",
+    "bytes": 40212,
+    "sha256": "77dce27b8a0bb019a44d5b12dcf1a9f5e8f902a94080d4e62ea68db1498fa24c"
+  },
+  "interval_definition": "interval_s = 本行 timestamp − 上一行 timestamp（开始到开始，秒；原始 ts 秒级精度故为整数/0）。首行 interval_s=0.0 且 interval_basis 标明无前一行。",
+  "sensitive_info": "归一化只保留原始11字段+新增字段；不含 Cookie/Token/Authorization，未补造；URL仅公开页面/接口。",
+  "batch_counts": {
+    "shixiseng_2026-12": 1276,
+    "history_preattempt_2026-12-04_not_in_archive": 10,
+    "demo_probe_after_capture_2026-12-04_not_in_raw": 22,
+    "history_2026-12": 2,
+    "shixiseng_rerun_2026-12-06_not_in_canonical_raw": 331,
+    "shixiseng_rerun_2026-12-07_not_in_canonical_raw": 210
+  },
+  "included_summary": {
+    "total": 1851,
+    "included_in_canonical_raw": 1278,
+    "included_ok": 1271,
+    "included_failed": 7,
+    "included_blocked": 0,
+    "included_status": {
+      "200": 1271,
+      "None": 7
+    },
+    "included_batch": {
+      "shixiseng_2026-12": 1276,
+      "history_2026-12": 2
+    },
+    "included_retry_attempts": 7
+  },
+  "not_included_note": "2026-12-06 23:03 之后与 2026-12-07 的补跑/演示日志真实存在并完整保留，但不属于交付的 2026-12-04 raw 批次，不混入其成功/失败页统计。"
+}

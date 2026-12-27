@@ -1,158 +1,109 @@
-# 采集质量校验报告（任务 5）
+# 数据质量报告（B-02 / B-03 整改后 canonical 口径）
 
-- 生成时间：2026-12-04 19:31:25
-- 原始岗位：`data/raw_jobs.csv`，1200 条
-- 原始历史：`data/raw_history.csv`，54 条
-- 去重后岗位：1175 条；去重且无阻断性问题：1173 条
-- 去重后历史：54 条
+- 生成时间：2026-12-27 18:07:35；脚本：`qc.py`；机器可读：`data/processed/qc_report.json`。
+- 输入：`jobs_recent_1y.csv` 3,981 行（一年内全集）；`jobs_recent_1y_dedup.csv` 3,803 行（canonical 分析主表）。
+- **总体结论：PASS，fatal=0，失败规则=0，已知薪资异常保留标记 2 条。**
 
-## 1. 岗位字段完整性
+## 1. 编码修复（raw 原始件不改，raw_repaired 单独留痕）
 
-| 字段 | 非空 | 缺失 | 缺失率 |
-| --- | --- | --- | --- |
-| job_title | 1200 | 0 | 0.0% |
-| company | 1200 | 0 | 0.0% |
-| salary_raw | 1200 | 0 | 0.0% |
-| education | 1200 | 0 | 0.0% |
-| experience | 1200 | 0 | 0.0% |
-| city | 1200 | 0 | 0.0% |
-| skills | 952 | 248 | 20.67% |
-| industry | 1200 | 0 | 0.0% |
-| publish_date | 1200 | 0 | 0.0% |
+- 归档 mohrss 原始件扫描 2095 行：命中 43 条记录、421 个转义 token（x5c;n 换行 176、4 位 hex 240、2 位 hex 3、ldquo;/rdquo; 2）。
+- 修复规则：`x5c;n`→真实换行；`xHHHH;`→Unicode 字符；`xHH;`→Latin-1 字符；`ldquo;`/`rdquo;` 等→对应标点；真实 HTML 实体→html.unescape。不改写其他文本。
+- 修复前 canonical processed（dedup 口径）含污染 42 行（mohrss W1 2 行 + 分层 40 行），修复后 `processed_after_polluted_records=0`，`processed_after_hits={'hex_escape': 0, 'named_entity_residue': 0, 'replacement_char': 0, 'html_entity': 0, 'literal_backslash_escape': 0, 'control_char': 0}`。
+- raw_repaired 扫描 2095 行，残留 {'hex_escape': 0, 'named_entity_residue': 0, 'replacement_char': 0, 'html_entity': 0, 'literal_backslash_escape': 0, 'control_char': 0}；原始 raw 仍保留污染供审计，修复件与日志见 `data/raw_repaired/repair_log.csv`、`repair_diff.md`。
+- 说明：任务书写的“46 行”与仓库实物不一致。按本仓库脚本可复算：raw mohrss 43 条、canonical processed 42 条；另一个 46 恰好是归档 `SALARY_ZERO` fatal 剔除行数，不能把两个口径混用。
 
-说明：`salary_raw` 中的“薪资面议”视为已填写；`skills` 允许为空（岗位描述未提技能）。
+## 2. 时间标准化与缺失 fallback
 
-## 2. 去重与有效性
+- `collected_at`：3,803 / 3,803 匹配 `YYYY-MM-DD HH:MM:SS`，无效 0 条，含 T 的 0 条；规范化前含 T 2,781 条已统一为空格格式。
+- `publish_date`：缺失 785 / 3,803 = 20.64%；全部来自实习僧 2026W1 归档。`publish_date_missing=1` 与缺失完全一致（mismatch=0），`date_basis=collected_at`（mismatch=0）。
+- fallback 规则：有 publish_date 用发布日期；缺失时不编造，用 collected_at 的日期部分做一年内过滤并显式打标。
 
-- 去重键：岗位名 + 公司 + 城市（去除空白、标点、大小写差异）。
-- 重复记录：25 条。
-- 阻断性问题（无岗位名/公司/城市、标题过短、重复）：27 条。
-- 去重后写入 `data/clean_jobs.csv`，无阻断性问题写入 `data/clean_jobs_valid.csv`。
+## 3. 字段缺失率（canonical dedup 3,803 行；全字段逐条见 qc_missing_values.csv）
 
-重复最多的键（Top 20）：
+| 字段 | 非空 | 缺失 | 缺失率 | 是否核心必填 |
+|---|---:|---:|---:|---|
+| `record_id` | 3,803 | 0 | 0.00% | 是 |
+| `source` | 3,803 | 0 | 0.00% | 是 |
+| `job_title` | 3,803 | 0 | 0.00% | 是 |
+| `company` | 3,803 | 0 | 0.00% | 是 |
+| `city` | 3,803 | 0 | 0.00% | 是 |
+| `salary_raw` | 3,803 | 0 | 0.00% | 是 |
+| `salary_min` | 3,612 | 191 | 5.02% | 否 |
+| `salary_max` | 3,612 | 191 | 5.02% | 否 |
+| `salary_unit` | 3,612 | 191 | 5.02% | 否 |
+| `education` | 3,803 | 0 | 0.00% | 是 |
+| `experience` | 3,803 | 0 | 0.00% | 是 |
+| `industry` | 1,175 | 2,628 | 69.10% | 否 |
+| `skills` | 1,793 | 2,010 | 52.85% | 否 |
+| `publish_date` | 3,018 | 785 | 20.64% | 否 |
+| `collected_at` | 3,803 | 0 | 0.00% | 是 |
+| `description` | 3,803 | 0 | 0.00% | 否 |
+| `headcount` | 1,191 | 2,612 | 68.68% | 否 |
+| `job_category` | 1,833 | 1,970 | 51.80% | 否 |
+| `source_url` | 1,960 | 1,843 | 48.46% | 否 |
+| `days_per_week` | 1,960 | 1,843 | 48.46% | 否 |
+| `duration` | 1,960 | 1,843 | 48.46% | 否 |
+| `provenance_level` | 3,803 | 0 | 0.00% | 是 |
+| `record_hash` | 3,803 | 0 | 0.00% | 是 |
 
-| 去重键（截断） | 出现次数 |
-| --- | --- |
-| 商家bd万葭灯火抖音生活服务旗下品牌27届 / 字节跳动 / 苏州 | 3 |
-| 全球优才寒假实践生新一代信息技术产业集群组 / 珠海横琴2027年全球知名高校优秀青年 / 珠海 | 2 |
-| 全球优才寒假实践生人工智能组 / 珠海横琴2027年全球知名高校优秀青年 / 珠海 | 2 |
-| 全球优才寒假实践生 / 珠海横琴2027年全球知名高校优秀青年 / 珠海 | 2 |
-| 全球优才寒假实践生生物医药与健康产业集群组 / 珠海横琴2027年全球知名高校优秀青年 / 珠海 | 2 |
-| 全球优才寒假实践生集成电路产业组 / 珠海横琴2027年全球知名高校优秀青年 / 珠海 | 2 |
-| zcc品牌传播实习生出海方向 / 爱德曼公关 / 北京 | 2 |
-| 小学英语教研实习生 / 好未来 / 北京 | 2 |
-| 网易元气星匣项目・新媒体运营ip孵化体验官线上远程实习 / 网易文娱 / 杭州 | 2 |
-| 网易远程新媒体运营游戏ip内容方向 / 网易文娱 / 杭州 | 2 |
-| 蔚来学院培训运营实习生a78413 / nio蔚来 / 上海 | 2 |
-| 环保实验室elv试验实习技师a80425 / nio蔚来 / 上海 | 2 |
-| 线下转化运营mj049854 / 好未来 / 北京 | 2 |
-| 督学师mj049853 / 好未来 / 北京 | 2 |
-| 网易实习新媒体运营远程线上 / 网易元气 / 杭州 | 2 |
-| 商家bd武汉万葭灯火抖音生活服务旗下品牌 / 字节跳动 / 武汉 | 2 |
-| 新媒体运营 / 美呗 / 成都 | 2 |
-| aiagent策略运营实习生tiktok / 字节跳动 / 上海 | 2 |
-| 商家bd万葭灯火抖音生活服务旗下品牌27届 / 字节跳动 / 无锡 | 2 |
-| 电商运营实习生 / 上海家化 / 上海 | 2 |
+说明：`education`/`experience` 非空率 100% 包含 mohrss 与 W1 的占位值“未标注”，不等于真实可用率；其余缺失均按上表原样保留，不静默补值。
 
-## 3. 数值合理性
+## 4. 薪资校验（保留原值并标记，不静默删除）
 
-- 薪资可解析：1045 条；面议：155 条；无法解析：0 条。
-- 月薪换算中位数：3.26K；最小：0.11K；最大：10.88K。
-- 合理区间：1K-100K；超出区间或 min>max 的记录已写入异常清单。
+- 全量 3,981：可解析 3,782；薪资面议 199；无法解析 0。
+- 异常 2 条（与旧校验口径一致，均在 dedup 主表保留）：
 
-异常类型统计：
+| record_id | salary_raw | 解析 | 月薪估算（元） | 异常类型 | 处置 |
+|---|---|---|---|---|---|
+| `shixiseng:inn_g0ncd8kviimv` | `100-0/天` | 100–0 元/天 | 2175.0–0.0 | salary_min_gt_max | 保留原值、标记 warn，不参与薪资统计 |
+| `shixiseng:inn_nzs1jintkvdw` | `5-10/天` | 5–10 元/天 | 108.75–217.5 | salary_monthly_out_of_1k_100k | 保留原值、标记 warn，不参与薪资统计 |
 
-| issue_type | 数量 |
-| --- | --- |
-| missing | 248 |
-| duplicate | 25 |
-| salary_out_of_range | 1 |
-| salary_min_gt_max | 1 |
+合理区间：月薪估算 1,000–100,000 元；`元/天 × 21.75`，`元/月 ×1`，`K/月 ×1000`；面议不判异常。
 
-完整异常清单：`data/qc_jobs_issues.csv`（275 行，含每条记录的问题类型与原始字段）。
+## 5. 去重与主键
 
-## 4. 真实性抽查
+- 全集 3,981 行 record_id 唯一；去重主表 3,803 行唯一。业务重复 178 条标记 `is_business_duplicate=1`，分布在 140 组；3981 − 178 = 3803。
+- 统一业务键（城市去“市”后缀）只新增剔除 `mohrss:81850947`；逐条 ID 与保留代表见 `docs/对账与去重口径.md`、`data/processed/dedup_removed.csv`。
 
-抽查 10 条，标题+公司同时匹配 10 条。逐条结果见 `data/authenticity_sample.csv`。
+## 6. provenance 与 URL
 
-| job_id | 库内标题 | 线上标题 | 标题匹配 | 公司匹配 | 薪资匹配 | 错误 |
-| --- | --- | --- | --- | --- | --- | --- |
-| inn_41me2r9jbwgl | 咨询实习生 | 咨询实习生 | True | True | True |  |
-| inn_zrzzyppbpyak | 【网易实习】AI产品运营实习生-远程线上 | 【网易实习】AI产品运营实习生-远程线上 | True | True | True |  |
-| inn_l0gmtitzsw1v | 欧莱雅 - R&I - Data Intern | 欧莱雅 - R&I - Data Intern | True | True | True |  |
-| inn_54y0volfyoon | 行政助理 | 行政助理 | True | True | True |  |
-| inn_ipquy92pgmki | 信息流广告推荐算法实习生 | 信息流广告推荐算法实习生 | True | True | True |  |
-| inn_hzw6gls9ncux | 媒介增长营销实习生 - TikTok直播 | 媒介增长营销实习生 - TikTok直播 | True | True | True |  |
-| inn_wu5hxmss0myr | 新媒体运营专员（远程实习） | 新媒体运营专员（远程实习） | True | True | True |  |
-| inn_o5mnhytkc75r | 人力资源部实习生（培训） | 人力资源部实习生（培训） | True | True | True |  |
-| inn_wtselndzrkbc | 设计助理 | 设计助理 | True | True | True |  |
-| inn_vh59cwlf2naa | 算法实习生（多模态Agent） | 算法实习生（多模态Agent） | True | True | True |  |
+- provenance 计数：`{'live_capture': 1175, 'legacy_archive': 2628}`。URL 合法 1,960 / 3,803 = 51.54%。
+- 非空 URL 全部合法（invalid=0）；`live_capture` 缺 URL 0 条；`legacy_archive` 缺 URL 1,843 条（mohrss 全部），保持空值并显式标注，不宣称可逐条回访。
 
-## 5. 历史数据校验
+## 7. 规则与阈值（逐项 PASS/FAIL）
 
-| 字段 | 非空 | 缺失 | 缺失率 |
-| --- | --- | --- | --- |
-| category | 54 | 0 | 0.0% |
-| job_or_school | 54 | 0 | 0.0% |
-| recruit_num | 14 | 40 | 74.07% |
-| apply_num | 14 | 40 | 74.07% |
-| competition_ratio | 14 | 40 | 74.07% |
-| score_line | 40 | 14 | 25.93% |
-| year | 54 | 0 | 0.0% |
+| 规则 | 检查项 | 观测 | 阈值 / 口径 | 结果 |
+|---|---|---|---|---|
+| R01 | 核心字段 100% 非空 | 缺失核心字段=[] | 所有 required 字段 missing=0 | **PASS** |
+| R02 | 编码转义残留 = 0（After repair） | processed hits={'hex_escape': 0, 'named_entity_residue': 0, 'replacement_char': 0, 'html_entity': 0, 'literal_backslash_escape': 0, 'control_char': 0}; processed polluted records=0 | hex/named residue/replacement char/literal escape/control char 全部 = 0 | **PASS** |
+| R03 | HTML 实体未解码命中已处置 | processed html_entity_hits=0 | html_entity_hits=0；若命中必须记录处置 | **PASS** |
+| R04 | collected_at 单一时间格式且可解析 | invalid=0; 含T=0; 总数=3803 | 100% 匹配 ^20\d{2}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$，可解析率 100% | **PASS** |
+| R05 | publish_date 缺失 fallback 与标志一致 | missing=785; flag_mismatch=0; basis_mismatch=0; invalid=0 | publish_date_missing 与缺失一致；缺失者 date_basis=collected_at；无效日期=0 | **PASS** |
+| R06 | 时间可解析率 100% | collected_at_invalid=0; publish_invalid=0 | 全部可解析 | **PASS** |
+| R07 | URL 合法性与 provenance 一致 | invalid_nonempty=0; flag_mismatch=0; live_missing=0; valid_url=1960/3803 | 非空 URL 100% 合法；live_capture source_url 100% 非空合法；legacy 允许空值并显式标注 | **PASS** |
+| R08 | record_id 唯一 | full 3981/3981; dedup 3803/3803 | full 与 dedup 的 record_id 均唯一 | **PASS** |
+| R09 | 业务去重守恒与 dedup 集合一致 | full=3981; dedup=3803; flagged_dup=178; removed=178; groups=140; dedup_keys_unique=True | 3981 − 178 = 3803；dedup = full 中 is_business_duplicate=0 的集合；dedup 内业务键唯一 | **PASS** |
+| R10 | 薪资可解析（面议除外） | parsed=3782; negotiable=199; unparseable=0 | unparseable=0；面议保留空金额、不计异常 | **PASS** |
+| R11 | 薪资上下限/合理区间异常已标记 | anomaly_records=2; types={'salary_min_gt_max': 1, 'salary_monthly_out_of_1k_100k': 1}; ids=['shixiseng:inn_g0ncd8kviimv', 'shixiseng:inn_nzs1jintkvdw'] | 保留并标记已知 2 条：min>max 1 条；月薪<1K 1 条；不做静默删除/改写 | **PASS** |
+| R12 | 异常长度/空描述 | short_title=0; long_title=0; long_desc>20000=0; empty_desc=0 | 岗位名 2–100 字符；描述 1–20,000 字符；阈值写入报告 | **PASS** |
+| R13 | provenance_level 显式且合法 | counts={'live_capture': 1175, 'legacy_archive': 2628}; invalid=0 | 每条记录属于 live_capture / legacy_archive / curated_public_source 之一 | **PASS** |
+| R14 | record_hash 为 64 位十六进制 SHA256 | invalid=0 | invalid=0 | **PASS** |
 
-- 类别分布：{'考公': 18, '考编': 5, '考研': 31}。
-- 重复记录：0 条。
-- 异常统计：{}。
-- 完整异常清单：`data/qc_history_issues.csv`。
+## 8. 异常清单与处置
 
-说明：历史数据中 `recruit_num`/`apply_num` 为空表示公开来源未披露；`competition_ratio` 在两者均有值时按“报名÷招录”复算，偏差超过 2% 标记 `ratio_mismatch`。
+- `data/processed/qc_issues.csv`：2,808 行，按规则：{'R11': 2, 'R09': 178, 'R05': 785, 'R07': 1843}。含薪资 warn 2 条、业务重复 info 178 条、publish_date 缺失 info 785 条、legacy 无 URL info 1,843 条（同一记录可多行）。
+- `data/processed/qc_missing_values.csv`：23,947 行逐条缺失留痕（record_id + 字段 + 原值空 + 处置动作），不静默补值。
+- 每条异常/缺失都带 record_id，可回查 `jobs_recent_1y.csv` / `jobs_recent_1y_dedup.csv` 原记录与 `data/raw_repaired` 修复件。
 
-## 6. 数据概览
+## 9. 复跑
 
-- 发布时间范围：2026-12-02 至 2026-12-04（跨度 2 天）。
+```powershell
+python organize_recent_data.py --cutoff 2025-12-04
+python qc.py            # 离线；fatal=0 退出码 0
+pytest -q tests/test_qc_rules.py tests/test_qc_pipeline.py
+```
 
-### 城市 Top 10
+## 10. 结论与边界
 
-| 城市 | 岗位数 |
-| --- | --- |
-| 上海 | 416 |
-| 北京 | 288 |
-| 杭州 | 78 |
-| 广州 | 74 |
-| 深圳 | 57 |
-| 成都 | 46 |
-| 苏州 | 38 |
-| 南京 | 32 |
-| 武汉 | 18 |
-| 长沙 | 14 |
-
-### 学历分布
-
-| 学历 | 岗位数 |
-| --- | --- |
-| 本科 | 723 |
-| 不限 | 265 |
-| 大专 | 107 |
-| 硕士 | 105 |
-
-### 技能 Top 10
-
-| 技能 | 出现次数 |
-| --- | --- |
-| Excel | 229 |
-| 人工智能 | 226 |
-| 数据分析 | 204 |
-| 策划 | 179 |
-| PPT | 164 |
-| 文案 | 157 |
-| Python | 156 |
-| 英语 | 141 |
-| 新媒体运营 | 107 |
-| SQL | 100 |
-
-## 7. 结论与限制
-
-1. 岗位数据来自实习僧 SSR 页面，详情页标题可修复列表页字体反爬造成的缺字；字段完整率见上表。
-2. 实习岗位普遍不标注“经验要求”，因此 `experience` 大量为“未标注”，未做推断填充。
-3. 历史数据覆盖 2019-2026 国考全国汇总、2025 省考 23 省联考汇总、2024-2026 国考合格线、2024 事业单位联考部分省份、2025-2026 考研国家线及 3 所院校 2025 复试线；未披露的报名/录取字段保持为空。
-4. 所有采集均在 2026-12-04 18:53—19:29 完成，满足“一周内完成数值采集”的时间要求；原始文本未做篡改。
+- 编码残留、时间格式、核心字段、URL、去重守恒、provenance、record_hash 硬规则全部 PASS，fatal=0。
+- 2 条薪资异常保留并逐条标记；mohrss 无 URL、实习僧 W1 无发布日期属于已披露的源数据/归档限制，不通过删改数据“做干净”。

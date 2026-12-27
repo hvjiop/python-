@@ -1,0 +1,584 @@
+{
+  "generated_at": "2026-12-27 18:07:36",
+  "script": "verify_raw_archive.py",
+  "status": "PASS",
+  "checks_total": 115,
+  "fatal": 0,
+  "checks": [
+    {
+      "name": "manifest schema version",
+      "ok": true,
+      "detail": "raw_manifest_v2"
+    },
+    {
+      "name": "config sha matches master",
+      "ok": true,
+      "detail": "b-opt-2026-12-27-v1.0"
+    },
+    {
+      "name": "manifest exists: shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "data/raw/shixiseng_2026W1_raw.manifest.json"
+    },
+    {
+      "name": "sha256 shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "b5e7c98ae582c8a5"
+    },
+    {
+      "name": "bytes shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "2471693"
+    },
+    {
+      "name": "encoding utf-8-sig shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "832 vs 832"
+    },
+    {
+      "name": "manifest list sha shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope columns shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "record_id,source,crawl_batch,provenance_level,source_url,source_url_origin,crawled_at,crawled_at_origin,record_hash,schema_version"
+    },
+    {
+      "name": "envelope non-empty shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "crawled_at format shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "provenance levels shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema version shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "raw_v2"
+    },
+    {
+      "name": "record_id unique in source file shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "832 vs 832"
+    },
+    {
+      "name": "provenance counts shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "{'legacy_archive': 832}"
+    },
+    {
+      "name": "record_hash recompute shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "source_url counts shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "nonempty=832 valid=832"
+    },
+    {
+      "name": "missing URL only legacy shixiseng_2026W1_raw.csv",
+      "ok": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "manifest exists: shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "data/raw/shixiseng_2026-12_raw.manifest.json"
+    },
+    {
+      "name": "sha256 shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "00fab9ffb5910593"
+    },
+    {
+      "name": "bytes shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "2082154"
+    },
+    {
+      "name": "encoding utf-8-sig shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "1200 vs 1200"
+    },
+    {
+      "name": "manifest list sha shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope columns shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "record_id,source,crawl_batch,provenance_level,source_url,source_url_origin,crawled_at,crawled_at_origin,record_hash,schema_version"
+    },
+    {
+      "name": "envelope non-empty shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "crawled_at format shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "provenance levels shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema version shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "raw_v2"
+    },
+    {
+      "name": "record_id unique in source file shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "1200 vs 1200"
+    },
+    {
+      "name": "provenance counts shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "{'live_capture': 1200}"
+    },
+    {
+      "name": "record_hash recompute shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "source_url counts shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "nonempty=1200 valid=1200"
+    },
+    {
+      "name": "missing URL only legacy shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "live_capture URL 100% valid shixiseng_2026-12_raw.csv",
+      "ok": true,
+      "detail": "1200/1200"
+    },
+    {
+      "name": "manifest exists: mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "data/raw/mohrss_2026W1_raw.manifest.json"
+    },
+    {
+      "name": "sha256 mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "59a27554236ac753"
+    },
+    {
+      "name": "bytes mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "3261671"
+    },
+    {
+      "name": "encoding utf-8-sig mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "1200 vs 1200"
+    },
+    {
+      "name": "manifest list sha mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope columns mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "record_id,source,crawl_batch,provenance_level,source_url,source_url_origin,crawled_at,crawled_at_origin,record_hash,schema_version"
+    },
+    {
+      "name": "envelope non-empty mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "crawled_at format mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "provenance levels mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema version mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "raw_v2"
+    },
+    {
+      "name": "record_id unique in source file mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "1200 vs 1200"
+    },
+    {
+      "name": "provenance counts mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "{'legacy_archive': 1200}"
+    },
+    {
+      "name": "record_hash recompute mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "source_url counts mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "nonempty=0 valid=0"
+    },
+    {
+      "name": "missing URL only legacy mohrss_2026W1_raw.csv",
+      "ok": true,
+      "detail": "missing=1200"
+    },
+    {
+      "name": "manifest exists: mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "data/raw/mohrss_2026W1_strat_raw.manifest.json"
+    },
+    {
+      "name": "sha256 mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "041f2700927c4c96"
+    },
+    {
+      "name": "bytes mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "2924599"
+    },
+    {
+      "name": "encoding utf-8-sig mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "895 vs 895"
+    },
+    {
+      "name": "manifest list sha mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope columns mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "record_id,source,crawl_batch,provenance_level,source_url,source_url_origin,crawled_at,crawled_at_origin,record_hash,schema_version"
+    },
+    {
+      "name": "envelope non-empty mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "crawled_at format mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "provenance levels mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema version mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "raw_v2"
+    },
+    {
+      "name": "record_id unique in source file mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "895 vs 895"
+    },
+    {
+      "name": "provenance counts mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "{'legacy_archive': 895}"
+    },
+    {
+      "name": "record_hash recompute mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "source_url counts mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "nonempty=0 valid=0"
+    },
+    {
+      "name": "missing URL only legacy mohrss_2026W1_strat_raw.csv",
+      "ok": true,
+      "detail": "missing=895"
+    },
+    {
+      "name": "manifest exists: history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "data/raw/history_2026-12_raw.manifest.json"
+    },
+    {
+      "name": "sha256 history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "f32175495971f573"
+    },
+    {
+      "name": "bytes history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "34011"
+    },
+    {
+      "name": "encoding utf-8-sig history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha history_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "54 vs 54"
+    },
+    {
+      "name": "manifest list sha history_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "envelope columns history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "record_id,source,crawl_batch,provenance_level,source_url,source_url_origin,crawled_at,crawled_at_origin,record_hash,schema_version"
+    },
+    {
+      "name": "envelope non-empty history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "crawled_at format history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "provenance levels history_2026-12_raw.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema version history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "raw_v2"
+    },
+    {
+      "name": "record_id unique in source file history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "54 vs 54"
+    },
+    {
+      "name": "provenance counts history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "{'curated_public_source': 54}"
+    },
+    {
+      "name": "record_hash recompute history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "source_url counts history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "nonempty=54 valid=54"
+    },
+    {
+      "name": "missing URL only legacy history_2026-12_raw.csv",
+      "ok": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "manifest exists: raw_data.csv",
+      "ok": true,
+      "detail": "data/raw/raw_data.manifest.json"
+    },
+    {
+      "name": "sha256 raw_data.csv",
+      "ok": true,
+      "detail": "aa713eb3f191eb44"
+    },
+    {
+      "name": "bytes raw_data.csv",
+      "ok": true,
+      "detail": "4405105"
+    },
+    {
+      "name": "encoding utf-8-sig raw_data.csv",
+      "ok": true,
+      "detail": "utf-8-sig"
+    },
+    {
+      "name": "config sha raw_data.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record_count raw_data.csv",
+      "ok": true,
+      "detail": "4127 vs 4127"
+    },
+    {
+      "name": "manifest list sha raw_data.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "merged record_count",
+      "ok": true,
+      "detail": "4127"
+    },
+    {
+      "name": "merged hashes == union of job source canonical files",
+      "ok": true,
+      "detail": "merged=4127 source=4127"
+    },
+    {
+      "name": "merged field record_hash nonempty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "merged crawl_batch nonempty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "merged record_id nonempty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "merged provenance counts",
+      "ok": true,
+      "detail": "{'legacy_archive': 2927, 'live_capture': 1200}"
+    },
+    {
+      "name": "merged record_type=job",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repaired sha mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": "cb3a3ab76aeb5277"
+    },
+    {
+      "name": "repaired rows mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": "1200"
+    },
+    {
+      "name": "repaired record_hash recompute mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repaired links source raw mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "repaired counts mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "repaired residual zero mohrss_2026W1_repaired.csv",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "repaired sha mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": "c1cb9caebb1c2b22"
+    },
+    {
+      "name": "repaired rows mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": "895"
+    },
+    {
+      "name": "repaired record_hash recompute mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repaired links source raw mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "repaired counts mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": "41 vs 41"
+    },
+    {
+      "name": "repaired residual zero mohrss_2026W1_strat_repaired.csv",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "raw stays untouched (still contains original pollution)",
+      "ok": true,
+      "detail": "raw polluted records=43"
+    }
+  ]
+}

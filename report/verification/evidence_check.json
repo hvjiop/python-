@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-27 18:07:14",
+  "script": "verify_evidence.py",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "raw request log copy sha",
+      "ok": true,
+      "detail": "e2b021a3a70f84fa"
+    },
+    {
+      "name": "raw request log copy bytes",
+      "ok": true,
+      "detail": "410731"
+    },
+    {
+      "name": "normalized log sha",
+      "ok": true,
+      "detail": "ada03f55261c4c47"
+    },
+    {
+      "name": "normalized rows count",
+      "ok": true,
+      "detail": "1851"
+    },
+    {
+      "name": "required fields present all rows",
+      "ok": true,
+      "detail": "bad=0"
+    },
+    {
+      "name": "timestamp/url/status present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "interval numeric nonnegative",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "first interval=0 with basis",
+      "ok": true,
+      "detail": "first_request_no_previous"
+    },
+    {
+      "name": "no sensitive fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "included counts match manifest",
+      "ok": true,
+      "detail": "1278"
+    },
+    {
+      "name": "included ok=failed sum",
+      "ok": true,
+      "detail": "{'total': 1851, 'included_in_canonical_raw': 1278, 'included_ok': 1271, 'included_failed': 7, 'included_blocked': 0, 'included_status': {'200': 1271, 'None': 7}, 'included_batch': {'shixiseng_2026-12': 1276, 'history_2026-12': 2}, 'included_retry_attempts': 7}"
+    },
+    {
+      "name": "included failures 7",
+      "ok": true,
+      "detail": "{'total': 1851, 'included_in_canonical_raw': 1278, 'included_ok': 1271, 'included_failed': 7, 'included_blocked': 0, 'included_status': {'200': 1271, 'None': 7}, 'included_batch': {'shixiseng_2026-12': 1276, 'history_2026-12': 2}, 'included_retry_attempts': 7}"
+    },
+    {
+      "name": "included status has non-null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "spider.log archive sha",
+      "ok": true,
+      "detail": "77dce27b8a0bb019"
+    },
+    {
+      "name": "included_ok == W2 ok + history ok",
+      "ok": true,
+      "detail": "1271 vs 1269+2"
+    },
+    {
+      "name": "W2 request_stats.requests_ok == 1269",
+      "ok": true,
+      "detail": "1269"
+    },
+    {
+      "name": "history request_stats.requests_ok == 2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "screenshots >= 10",
+      "ok": true,
+      "detail": "png=10"
+    },
+    {
+      "name": "manifest count == index == png count",
+      "ok": true,
+      "detail": "10/10/10"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_cja6frvqgmdw",
+      "ok": true,
+      "detail": "销售实习生 69571 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_hpykefrxpbqz",
+      "ok": true,
+      "detail": "猎头实习生 88770 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_jlaflvmvli4i",
+      "ok": true,
+      "detail": "法务风控实习生 85319 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_kfieyyrrvtpd",
+      "ok": true,
+      "detail": "全球优才寒假实践生—人工智能组 83362 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_ongeezloaecw",
+      "ok": true,
+      "detail": "视频剪辑实习生 91362 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_t5d4szfl9grv",
+      "ok": true,
+      "detail": "远程新媒体运营实习生 121241 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_uctbwpsv6shz",
+      "ok": true,
+      "detail": "产品运营实习生 - 西瓜视频 100846 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_ure04wpoqmgo",
+      "ok": true,
+      "detail": "开发实习生 97689 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_vbgztvpoi1oi",
+      "ok": true,
+      "detail": "线上内容编辑 89484 bytes"
+    },
+    {
+      "name": "screenshot record shixiseng:inn_ytjvvinf8yzk",
+      "ok": true,
+      "detail": "运营实习生（体育方向）-【主站】（北京） 97509 bytes"
+    },
+    {
+      "name": "screenshot all links valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all title/company match raw",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closed marker disclosed",
+      "ok": true,
+      "detail": "4"
+    }
+  ],
+  "fatal": 0,
+  "screenshot_count": 10,
+  "screenshot_records": [
+    "shixiseng:inn_cja6frvqgmdw",
+    "shixiseng:inn_hpykefrxpbqz",
+    "shixiseng:inn_jlaflvmvli4i",
+    "shixiseng:inn_kfieyyrrvtpd",
+    "shixiseng:inn_ongeezloaecw",
+    "shixiseng:inn_t5d4szfl9grv",
+    "shixiseng:inn_uctbwpsv6shz",
+    "shixiseng:inn_ure04wpoqmgo",
+    "shixiseng:inn_vbgztvpoi1oi",
+    "shixiseng:inn_ytjvvinf8yzk"
+  ],
+  "closed_marker_present_count": 4
+}

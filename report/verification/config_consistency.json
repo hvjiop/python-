@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-27 18:07:14",
+  "script": "verify_crawl_config.py",
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "status": "PASS",
+  "config_consistent": true,
+  "checks_total": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "spider.RUNTIME_CONFIG == crawl_config.json",
+      "ok": true,
+      "expected": "loaded",
+      "actual": "loaded"
+    },
+    {
+      "name": "spider.UA == request.user_agent",
+      "ok": true,
+      "expected": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "actual": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    },
+    {
+      "name": "HttpClient.delay_min == request.interval_sec.min",
+      "ok": true,
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "name": "HttpClient.delay_max == request.interval_sec.max",
+      "ok": true,
+      "expected": 1.8,
+      "actual": 1.8
+    },
+    {
+      "name": "HttpClient.timeout == request.timeout_sec",
+      "ok": true,
+      "expected": 25,
+      "actual": 25
+    },
+    {
+      "name": "HttpClient.retries == request.retries",
+      "ok": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "HttpClient session UA uses config",
+      "ok": true,
+      "expected": "config UA",
+      "actual": "session UA"
+    },
+    {
+      "name": "concurrency=1 / single_threaded",
+      "ok": true,
+      "expected": "1/true",
+      "actual": "1/True"
+    },
+    {
+      "name": "proxy disabled",
+      "ok": true,
+      "expected": "false",
+      "actual": "false"
+    },
+    {
+      "name": "cli --target default == sources.shixiseng.target_records",
+      "ok": true,
+      "expected": 1200,
+      "actual": 1200
+    },
+    {
+      "name": "cli --pages default == sources.shixiseng.max_pages",
+      "ok": true,
+      "expected": 80,
+      "actual": 80
+    },
+    {
+      "name": "cli --delay-min default == interval.min",
+      "ok": true,
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "name": "cli --delay-max default == interval.max",
+      "ok": true,
+      "expected": 1.8,
+      "actual": 1.8
+    },
+    {
+      "name": "cli --timeout default == timeout_sec",
+      "ok": true,
+      "expected": 25,
+      "actual": 25
+    },
+    {
+      "name": "cli --retries default == retries",
+      "ok": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "config_version present",
+      "ok": true,
+      "expected": "nonempty",
+      "actual": "b-opt-2026-12-27-v1.0"
+    },
+    {
+      "name": "master manifest config_sha256 == actual crawl_config.json",
+      "ok": true,
+      "expected": "27982a1d64fc9cfb",
+      "actual": "27982a1d64fc9cfb"
+    },
+    {
+      "name": "all raw file manifests config_sha256 == actual",
+      "ok": true,
+      "expected": "all equal",
+      "actual": "all equal"
+    },
+    {
+      "name": "config version consistent across manifests",
+      "ok": true,
+      "expected": "b-opt-2026-12-27-v1.0",
+      "actual": "same"
+    },
+    {
+      "name": "src.spider.cli --config default exists",
+      "ok": true,
+      "expected": "C:\\Users\\24264\\Downloads\\py\\crawl_config.json",
+      "actual": "C:\\Users\\24264\\Downloads\\py\\crawl_config.json"
+    }
+  ]
+}

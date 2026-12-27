@@ -1,0 +1,11 @@
+{
+  "fetched_at": "2026-12-27 17:39:00 +08:00",
+  "fetched_from": {
+    "shixiseng_list_nuxt.html": "https://www.shixiseng.com/interns?page=1&type=intern",
+    "shixiseng_detail_excerpt.html": "https://www.shixiseng.com/intern/inn_kfieyyrrvtpd",
+    "kaoyan_lnfsx_excerpt.js": "https://yz.chsi.com.cn/kyzx/zt/lnfsx.shtml",
+    "mohrss_page1_excerpt.html": "http://job.mohrss.gov.cn/cjobs/jobinfolist/listJobinfolist?pageNo=1"
+  },
+  "trimming": "仅保留解析需要的真实节点/JS变量；手机号/邮箱已脱敏",
+  "note": "shixiseng list only NUXT script; detail only selected DOM nodes; kaoyan only yearList+tyhxList; mohrss only first 2 records+totalcount/totalpages."
+}

@@ -1,0 +1,692 @@
+[
+  {
+    "subject": "哲学",
+    "year": 2022,
+    "total_a": 314,
+    "total_b": 304,
+    "typeaone": "45",
+    "typeatwo": "68",
+    "typebone": "42",
+    "typebtwo": "63"
+  },
+  {
+    "subject": "哲学",
+    "year": 2023,
+    "total_a": 323,
+    "total_b": 313,
+    "typeaone": "45",
+    "typeatwo": "68",
+    "typebone": "42",
+    "typebtwo": "63"
+  },
+  {
+    "subject": "哲学",
+    "year": 2024,
+    "total_a": 333,
+    "total_b": 323,
+    "typeaone": "47",
+    "typeatwo": "71",
+    "typebone": "44",
+    "typebtwo": "66"
+  },
+  {
+    "subject": "哲学",
+    "year": 2025,
+    "total_a": 321,
+    "total_b": 311,
+    "typeaone": "39",
+    "typeatwo": "59",
+    "typebone": "36",
+    "typebtwo": "54"
+  },
+  {
+    "subject": "哲学",
+    "year": 2026,
+    "total_a": 326,
+    "total_b": 316,
+    "typeaone": "41",
+    "typeatwo": "62",
+    "typebone": "38",
+    "typebtwo": "57"
+  },
+  {
+    "subject": "经济学",
+    "year": 2022,
+    "total_a": 360,
+    "total_b": 350,
+    "typeaone": "52",
+    "typeatwo": "78",
+    "typebone": "49",
+    "typebtwo": "74"
+  },
+  {
+    "subject": "经济学",
+    "year": 2023,
+    "total_a": 346,
+    "total_b": 336,
+    "typeaone": "48",
+    "typeatwo": "72",
+    "typebone": "45",
+    "typebtwo": "68"
+  },
+  {
+    "subject": "经济学",
+    "year": 2024,
+    "total_a": 338,
+    "total_b": 328,
+    "typeaone": "47",
+    "typeatwo": "71",
+    "typebone": "44",
+    "typebtwo": "66"
+  },
+  {
+    "subject": "经济学",
+    "year": 2025,
+    "total_a": 323,
+    "total_b": 313,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "经济学",
+    "year": 2026,
+    "total_a": 324,
+    "total_b": 314,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "法学",
+    "year": 2022,
+    "total_a": 335,
+    "total_b": 325,
+    "typeaone": "46",
+    "typeatwo": "69",
+    "typebone": "43",
+    "typebtwo": "65"
+  },
+  {
+    "subject": "法学",
+    "year": 2023,
+    "total_a": 326,
+    "total_b": 316,
+    "typeaone": "45",
+    "typeatwo": "68",
+    "typebone": "42",
+    "typebtwo": "63"
+  },
+  {
+    "subject": "法学",
+    "year": 2024,
+    "total_a": 331,
+    "total_b": 321,
+    "typeaone": "47",
+    "typeatwo": "71",
+    "typebone": "44",
+    "typebtwo": "66"
+  },
+  {
+    "subject": "法学",
+    "year": 2025,
+    "total_a": 323,
+    "total_b": 313,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "法学",
+    "year": 2026,
+    "total_a": 321,
+    "total_b": 311,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "教育学",
+    "year": 2022,
+    "total_a": 351,
+    "total_b": 341,
+    "typeaone": "51",
+    "typeatwo": "153",
+    "typebone": "48",
+    "typebtwo": "144"
+  },
+  {
+    "subject": "教育学",
+    "year": 2023,
+    "total_a": 350,
+    "total_b": 340,
+    "typeaone": "51",
+    "typeatwo": "153",
+    "typebone": "48",
+    "typebtwo": "144"
+  },
+  {
+    "subject": "教育学",
+    "year": 2024,
+    "total_a": 350,
+    "total_b": 340,
+    "typeaone": "51",
+    "typeatwo": "153",
+    "typebone": "48",
+    "typebtwo": "144"
+  },
+  {
+    "subject": "教育学",
+    "year": 2025,
+    "total_a": 341,
+    "total_b": 331,
+    "typeaone": "45",
+    "typeatwo": "135",
+    "typebone": "42",
+    "typebtwo": "126"
+  },
+  {
+    "subject": "教育学",
+    "year": 2026,
+    "total_a": 347,
+    "total_b": 337,
+    "typeaone": "48",
+    "typeatwo": "144",
+    "typebone": "45",
+    "typebtwo": "135"
+  },
+  {
+    "subject": "文学",
+    "year": 2022,
+    "total_a": 367,
+    "total_b": 357,
+    "typeaone": "56",
+    "typeatwo": "84",
+    "typebone": "53",
+    "typebtwo": "80"
+  },
+  {
+    "subject": "文学",
+    "year": 2023,
+    "total_a": 363,
+    "total_b": 353,
+    "typeaone": "54",
+    "typeatwo": "81",
+    "typebone": "51",
+    "typebtwo": "77"
+  },
+  {
+    "subject": "文学",
+    "year": 2024,
+    "total_a": 365,
+    "total_b": 355,
+    "typeaone": "55",
+    "typeatwo": "83",
+    "typebone": "52",
+    "typebtwo": "78"
+  },
+  {
+    "subject": "文学",
+    "year": 2025,
+    "total_a": 351,
+    "total_b": 341,
+    "typeaone": "47",
+    "typeatwo": "71",
+    "typebone": "44",
+    "typebtwo": "66"
+  },
+  {
+    "subject": "文学",
+    "year": 2026,
+    "total_a": 354,
+    "total_b": 344,
+    "typeaone": "48",
+    "typeatwo": "72",
+    "typebone": "45",
+    "typebtwo": "68"
+  },
+  {
+    "subject": "历史学",
+    "year": 2022,
+    "total_a": 336,
+    "total_b": 326,
+    "typeaone": "46",
+    "typeatwo": "138",
+    "typebone": "43",
+    "typebtwo": "129"
+  },
+  {
+    "subject": "历史学",
+    "year": 2023,
+    "total_a": 336,
+    "total_b": 326,
+    "typeaone": "46",
+    "typeatwo": "138",
+    "typebone": "43",
+    "typebtwo": "129"
+  },
+  {
+    "subject": "历史学",
+    "year": 2024,
+    "total_a": 345,
+    "total_b": 335,
+    "typeaone": "49",
+    "typeatwo": "147",
+    "typebone": "46",
+    "typebtwo": "138"
+  },
+  {
+    "subject": "历史学",
+    "year": 2025,
+    "total_a": 336,
+    "total_b": 326,
+    "typeaone": "43",
+    "typeatwo": "129",
+    "typebone": "40",
+    "typebtwo": "120"
+  },
+  {
+    "subject": "历史学",
+    "year": 2026,
+    "total_a": 341,
+    "total_b": 331,
+    "typeaone": "45",
+    "typeatwo": "135",
+    "typebone": "42",
+    "typebtwo": "126"
+  },
+  {
+    "subject": "理学",
+    "year": 2022,
+    "total_a": 290,
+    "total_b": 280,
+    "typeaone": "39",
+    "typeatwo": "59",
+    "typebone": "36",
+    "typebtwo": "54"
+  },
+  {
+    "subject": "理学",
+    "year": 2023,
+    "total_a": 279,
+    "total_b": 269,
+    "typeaone": "38",
+    "typeatwo": "57",
+    "typebone": "35",
+    "typebtwo": "53"
+  },
+  {
+    "subject": "理学",
+    "year": 2024,
+    "total_a": 288,
+    "total_b": 278,
+    "typeaone": "41",
+    "typeatwo": "62",
+    "typebone": "38",
+    "typebtwo": "57"
+  },
+  {
+    "subject": "理学",
+    "year": 2025,
+    "total_a": 274,
+    "total_b": 264,
+    "typeaone": "34",
+    "typeatwo": "51",
+    "typebone": "31",
+    "typebtwo": "47"
+  },
+  {
+    "subject": "理学",
+    "year": 2026,
+    "total_a": 275,
+    "total_b": 265,
+    "typeaone": "35",
+    "typeatwo": "53",
+    "typebone": "32",
+    "typebtwo": "48"
+  },
+  {
+    "subject": "工学",
+    "year": 2022,
+    "total_a": 273,
+    "total_b": 263,
+    "typeaone": "38",
+    "typeatwo": "57",
+    "typebone": "35",
+    "typebtwo": "53"
+  },
+  {
+    "subject": "工学",
+    "year": 2023,
+    "total_a": 273,
+    "total_b": 263,
+    "typeaone": "38",
+    "typeatwo": "57",
+    "typebone": "35",
+    "typebtwo": "53"
+  },
+  {
+    "subject": "工学",
+    "year": 2024,
+    "total_a": 273,
+    "total_b": 263,
+    "typeaone": "37",
+    "typeatwo": "56",
+    "typebone": "34",
+    "typebtwo": "51"
+  },
+  {
+    "subject": "工学",
+    "year": 2025,
+    "total_a": 260,
+    "total_b": 250,
+    "typeaone": "34",
+    "typeatwo": "51",
+    "typebone": "31",
+    "typebtwo": "47"
+  },
+  {
+    "subject": "工学",
+    "year": 2026,
+    "total_a": 264,
+    "total_b": 254,
+    "typeaone": "35",
+    "typeatwo": "53",
+    "typebone": "32",
+    "typebtwo": "48"
+  },
+  {
+    "subject": "农学",
+    "year": 2022,
+    "total_a": 252,
+    "total_b": 242,
+    "typeaone": "33",
+    "typeatwo": "50",
+    "typebone": "30",
+    "typebtwo": "45"
+  },
+  {
+    "subject": "农学",
+    "year": 2023,
+    "total_a": 251,
+    "total_b": 241,
+    "typeaone": "33",
+    "typeatwo": "50",
+    "typebone": "30",
+    "typebtwo": "45"
+  },
+  {
+    "subject": "农学",
+    "year": 2024,
+    "total_a": 251,
+    "total_b": 241,
+    "typeaone": "33",
+    "typeatwo": "50",
+    "typebone": "30",
+    "typebtwo": "45"
+  },
+  {
+    "subject": "农学",
+    "year": 2025,
+    "total_a": 245,
+    "total_b": 235,
+    "typeaone": "33",
+    "typeatwo": "50",
+    "typebone": "30",
+    "typebtwo": "45"
+  },
+  {
+    "subject": "农学",
+    "year": 2026,
+    "total_a": 240,
+    "total_b": 230,
+    "typeaone": "33",
+    "typeatwo": "50",
+    "typebone": "30",
+    "typebtwo": "45"
+  },
+  {
+    "subject": "医学",
+    "year": 2022,
+    "total_a": 309,
+    "total_b": 299,
+    "typeaone": "43",
+    "typeatwo": "129",
+    "typebone": "40",
+    "typebtwo": "120"
+  },
+  {
+    "subject": "医学",
+    "year": 2023,
+    "total_a": 296,
+    "total_b": 286,
+    "typeaone": "39",
+    "typeatwo": "117",
+    "typebone": "36",
+    "typebtwo": "108"
+  },
+  {
+    "subject": "医学",
+    "year": 2024,
+    "total_a": 304,
+    "total_b": 294,
+    "typeaone": "42",
+    "typeatwo": "126",
+    "typebone": "39",
+    "typebtwo": "117"
+  },
+  {
+    "subject": "医学",
+    "year": 2025,
+    "total_a": 293,
+    "total_b": 283,
+    "typeaone": "36",
+    "typeatwo": "108",
+    "typebone": "33",
+    "typebtwo": "99"
+  },
+  {
+    "subject": "医学",
+    "year": 2026,
+    "total_a": 294,
+    "total_b": 284,
+    "typeaone": "36",
+    "typeatwo": "108",
+    "typebone": "33",
+    "typebtwo": "99"
+  },
+  {
+    "subject": "军事学",
+    "year": 2022,
+    "total_a": 265,
+    "total_b": 255,
+    "typeaone": "37",
+    "typeatwo": "56",
+    "typebone": "34",
+    "typebtwo": "51"
+  },
+  {
+    "subject": "军事学",
+    "year": 2023,
+    "total_a": 260,
+    "total_b": 250,
+    "typeaone": "35",
+    "typeatwo": "53",
+    "typebone": "32",
+    "typebtwo": "48"
+  },
+  {
+    "subject": "军事学",
+    "year": 2024,
+    "total_a": 260,
+    "total_b": 250,
+    "typeaone": "35",
+    "typeatwo": "53",
+    "typebone": "32",
+    "typebtwo": "48"
+  },
+  {
+    "subject": "军事学",
+    "year": 2025,
+    "total_a": 260,
+    "total_b": 250,
+    "typeaone": "34",
+    "typeatwo": "51",
+    "typebone": "31",
+    "typebtwo": "47"
+  },
+  {
+    "subject": "军事学",
+    "year": 2026,
+    "total_a": 260,
+    "total_b": 250,
+    "typeaone": "34",
+    "typeatwo": "51",
+    "typebone": "31",
+    "typebtwo": "47"
+  },
+  {
+    "subject": "管理学",
+    "year": 2022,
+    "total_a": 353,
+    "total_b": 343,
+    "typeaone": "51",
+    "typeatwo": "77",
+    "typebone": "48",
+    "typebtwo": "72"
+  },
+  {
+    "subject": "管理学",
+    "year": 2023,
+    "total_a": 340,
+    "total_b": 330,
+    "typeaone": "47",
+    "typeatwo": "71",
+    "typebone": "44",
+    "typebtwo": "66"
+  },
+  {
+    "subject": "管理学",
+    "year": 2024,
+    "total_a": 347,
+    "total_b": 337,
+    "typeaone": "49",
+    "typeatwo": "74",
+    "typebone": "46",
+    "typebtwo": "69"
+  },
+  {
+    "subject": "管理学",
+    "year": 2025,
+    "total_a": 333,
+    "total_b": 323,
+    "typeaone": "41",
+    "typeatwo": "62",
+    "typebone": "38",
+    "typebtwo": "57"
+  },
+  {
+    "subject": "管理学",
+    "year": 2026,
+    "total_a": 332,
+    "total_b": 322,
+    "typeaone": "41",
+    "typeatwo": "62",
+    "typebone": "38",
+    "typebtwo": "57"
+  },
+  {
+    "subject": "艺术学",
+    "year": 2022,
+    "total_a": 361,
+    "total_b": 351,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "艺术学",
+    "year": 2023,
+    "total_a": 362,
+    "total_b": 352,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "艺术学",
+    "year": 2024,
+    "total_a": 362,
+    "total_b": 352,
+    "typeaone": "40",
+    "typeatwo": "60",
+    "typebone": "37",
+    "typebtwo": "56"
+  },
+  {
+    "subject": "艺术学",
+    "year": 2025,
+    "total_a": 351,
+    "total_b": 341,
+    "typeaone": "37",
+    "typeatwo": "56",
+    "typebone": "34",
+    "typebtwo": "51"
+  },
+  {
+    "subject": "艺术学",
+    "year": 2026,
+    "total_a": 354,
+    "total_b": 344,
+    "typeaone": "38",
+    "typeatwo": "57",
+    "typebone": "35",
+    "typebtwo": "53"
+  },
+  {
+    "subject": "交叉学科",
+    "year": 2023,
+    "total_a": 265,
+    "total_b": 255,
+    "typeaone": "36",
+    "typeatwo": "54",
+    "typebone": "33",
+    "typebtwo": "50"
+  },
+  {
+    "subject": "交叉学科",
+    "year": 2024,
+    "total_a": 275,
+    "total_b": 265,
+    "typeaone": "39",
+    "typeatwo": "59",
+    "typebone": "36",
+    "typebtwo": "54"
+  },
+  {
+    "subject": "交叉学科",
+    "year": 2025,
+    "total_a": 266,
+    "total_b": 256,
+    "typeaone": "34",
+    "typeatwo": "51",
+    "typebone": "31",
+    "typebtwo": "47"
+  },
+  {
+    "subject": "交叉学科",
+    "year": 2026,
+    "total_a": 266,
+    "total_b": 256,
+    "typeaone": "35",
+    "typeatwo": "53",
+    "typebone": "32",
+    "typebtwo": "48"
+  }
+]

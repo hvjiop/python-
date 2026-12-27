@@ -1,0 +1,193 @@
+{
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "frozen_at": "2026-12-27",
+  "scope": "B 角色整改（OPT-B-2026-12 / v1.0）；W2/历史采集参数为代码与日志可核验口径，W1 为 legacy 归档，不宣称两期参数完全一致",
+  "timezone": "Asia/Shanghai",
+  "paths": {
+    "raw_dir": "data/raw",
+    "raw_repaired_dir": "data/raw_repaired",
+    "processed_dir": "data/processed",
+    "log_dir": "logs",
+    "evidence_dir": "data/raw/evidence",
+    "verify_shots_dir": "data/raw/verify_shots",
+    "archive_originals_dir": "_archive/prototype/data"
+  },
+  "request": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "accept_language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "interval_sec": {
+      "min": 1.0,
+      "max": 1.8
+    },
+    "timeout_sec": 25,
+    "retries": 3,
+    "backoff_sec": 2.0,
+    "blocked_backoff_sec": 8.0,
+    "blocked_status_codes": [
+      403,
+      429
+    ],
+    "min_response_bytes": 500,
+    "concurrency": 1,
+    "single_threaded": true,
+    "proxy_enabled": false,
+    "respect_robots": true,
+    "max_consecutive_detail_failures": 8
+  },
+  "sources": {
+    "shixiseng": {
+      "provider": "实习僧（shixiseng.com）",
+      "base_url": "https://www.shixiseng.com",
+      "list_url_template": "https://www.shixiseng.com/interns?page={page}&type=intern",
+      "detail_url_template": "https://www.shixiseng.com/intern/{job_id}",
+      "job_id_regex": "^inn_[a-z0-9]+$",
+      "target_records": 1200,
+      "max_pages": 80,
+      "list_dedupe_margin": 0.08,
+      "selectors": {
+        "detail_title": ".new_job_name",
+        "detail_company": ".com-name",
+        "detail_salary": ".job_money",
+        "detail_city": ".job_position",
+        "detail_education": ".job_academic",
+        "detail_date": ".job_date .cutom_font",
+        "detail_week": ".job_week",
+        "detail_duration": ".job_time",
+        "detail_description": ".con-job"
+      },
+      "batches": {
+        "2026W1": {
+          "role": "legacy_archive",
+          "records": 832,
+          "captured_on": "2026-11-30",
+          "parameters_status": "not_fully_reconstructable",
+          "note": "原归档仅有 JSON/DB 与 loaded_at；原请求日志、截屏与 UA/延时逐次取值缺失，不得补造。source_url 由 uuid 按站点详情 URL 规则重建，provenance_level=legacy_archive。"
+        },
+        "2026-12": {
+          "role": "live_capture",
+          "records": 1200,
+          "capture_start": "2026-12-04 18:53:25",
+          "capture_end": "2026-12-04 19:28:50",
+          "parameters_status": "observed_from_code_and_logs",
+          "note": "参数由 spider.py 与 logs/requests.jsonl 当时记录支持；包含 18:53:10–18:53:16 的 8 条 demo 记录，正式批次续跑补齐其余 1192 条。"
+        }
+      }
+    },
+    "mohrss": {
+      "provider": "中国公共招聘网（job.mohrss.gov.cn）",
+      "base_url": "http://job.mohrss.gov.cn/cjobs/jobinfolist/listJobinfolist",
+      "request_method": "GET",
+      "page_param": "pageNo",
+      "area_param": "AREA",
+      "pages_per_listing": 60,
+      "per_city_limit": 40,
+      "city_pool": {
+        "北京": "110100",
+        "上海": "310100",
+        "广州": "440100",
+        "深圳": "440300",
+        "杭州": "330100",
+        "南京": "320100",
+        "成都": "510100",
+        "武汉": "420100",
+        "西安": "610100",
+        "重庆": "500100",
+        "天津": "120100",
+        "苏州": "320500",
+        "宁波": "330200",
+        "合肥": "340100",
+        "长沙": "430100",
+        "郑州": "410100",
+        "青岛": "370200",
+        "济南": "370100",
+        "福州": "350100",
+        "厦门": "350200",
+        "沈阳": "210100",
+        "大连": "210200",
+        "哈尔滨": "230100",
+        "昆明": "530100",
+        "长春": "220100",
+        "石家庄": "130100",
+        "太原": "140100",
+        "南昌": "360100",
+        "贵阳": "520100",
+        "南宁": "450100",
+        "兰州": "620100",
+        "乌鲁木齐": "650100",
+        "呼和浩特": "150100",
+        "银川": "640100",
+        "西宁": "630100",
+        "海口": "460100"
+      },
+      "batches": {
+        "2026W1": {
+          "role": "legacy_archive",
+          "records": 1200,
+          "captured_on": "2026-11-30",
+          "archive_delay_range_sec": [
+            0.6,
+            1.4
+          ],
+          "archive_code": "_archive/prototype/spider/spider_mohrss.py",
+          "parameters_status": "declared_in_archived_code_only"
+        },
+        "2026W1_strat": {
+          "role": "legacy_archive",
+          "records": 895,
+          "cities_with_rows": 33,
+          "per_city_target_rows": 40,
+          "archive_delay_range_sec": [
+            0.6,
+            1.3
+          ],
+          "archive_code": "_archive/prototype/spider/spider_mohrss_stratified.py",
+          "parameters_status": "declared_in_archived_code_only"
+        }
+      }
+    },
+    "history": {
+      "provider": "公开历史数据（华图国考汇总、考研国家线公开转录、人工带 URL 种子）",
+      "huatu_url": "https://yn.huatu.com/zt/2020gjgwyksw/gkbmrs/",
+      "national_line_repo": "Dear-jia/ai-for-unidata",
+      "national_line_path": "backend/src/main/resources/national-lines.csv",
+      "national_line_years": [
+        2025,
+        2026
+      ],
+      "seed_file": "data/history_seed.csv",
+      "batches": {
+        "2026-12": {
+          "role": "curated_public_source",
+          "records": 54,
+          "captured_on": "2026-12-06",
+          "parameters_status": "declared_in_code_only"
+        }
+      }
+    },
+    "kaoyan": {
+      "provider": "中国研究生招生信息网（yz.chsi.com.cn）",
+      "url": "https://yz.chsi.com.cn/kyzx/zt/lnfsx.shtml",
+      "years": [
+        2022,
+        2026
+      ],
+      "total_score_order": "ascending_by_year",
+      "subject_score_order": "descending_by_year",
+      "alignment_key": "year",
+      "status": "parser_and_fixture_only_not_included_in_final_raw_data",
+      "note": "仓库无历史 kaoyan_line.json 采集交付；本次只补离线解析器与真实片段 fixture，不把 fixture 当实际采集数据。"
+    }
+  },
+  "provenance_levels": {
+    "live_capture": "本次仓库内爬虫实际请求并经请求日志佐证的记录",
+    "legacy_archive": "来自 _archive 的历史归档，原始请求日志/截屏不可得；缺失 source_url 不补造",
+    "curated_public_source": "人工核对或公开转录的历史数据，逐条带公开来源 URL"
+  },
+  "schema": {
+    "raw_schema_version": "raw_v2",
+    "manifest_schema_version": "raw_manifest_v2",
+    "time_format": "%Y-%m-%d %H:%M:%S",
+    "date_format": "%Y-%m-%d",
+    "encoding": "utf-8-sig"
+  }
+}

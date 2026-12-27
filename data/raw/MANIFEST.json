@@ -1,0 +1,107 @@
+{
+  "manifest_schema_version": "raw_manifest_v2",
+  "schema_version": "raw_v2",
+  "generated_at": "2026-12-27 18:07:09",
+  "generated_by": "build_raw_archive.py",
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "raw_files": [
+    {
+      "file": "shixiseng_2026W1_raw.csv",
+      "record_count": 832,
+      "sha256": "b5e7c98ae582c8a5ac86005d925d656871c68cdf1e6b84d0a4f45c6ad7741fbc",
+      "manifest": "data/raw/shixiseng_2026W1_raw.manifest.json"
+    },
+    {
+      "file": "shixiseng_2026-12_raw.csv",
+      "record_count": 1200,
+      "sha256": "00fab9ffb5910593d47197c9bcbcdb742cacde713e00e689a080092abc34ed1b",
+      "manifest": "data/raw/shixiseng_2026-12_raw.manifest.json"
+    },
+    {
+      "file": "mohrss_2026W1_raw.csv",
+      "record_count": 1200,
+      "sha256": "59a27554236ac7530c3599c6ea1db3afdac715c3249d0ff8b7950217694bac99",
+      "manifest": "data/raw/mohrss_2026W1_raw.manifest.json"
+    },
+    {
+      "file": "mohrss_2026W1_strat_raw.csv",
+      "record_count": 895,
+      "sha256": "041f2700927c4c968435eadb7b4210d9ca7ad6451f6ea7ecb57930b9454a6c64",
+      "manifest": "data/raw/mohrss_2026W1_strat_raw.manifest.json"
+    },
+    {
+      "file": "history_2026-12_raw.csv",
+      "record_count": 54,
+      "sha256": "f32175495971f5737020443146f386b2d57fce8b8e862fab920399886ec4c32a",
+      "manifest": "data/raw/history_2026-12_raw.manifest.json"
+    },
+    {
+      "file": "raw_data.csv",
+      "record_count": 4127,
+      "sha256": "aa713eb3f191eb4498922d431f6d5aaa5a252e751f2f9610abbace3800ec79df",
+      "manifest": "data/raw/raw_data.manifest.json"
+    }
+  ],
+  "totals": {
+    "job_raw_rows": 4127,
+    "history_raw_rows": 54,
+    "all_raw_rows": 4181,
+    "by_source": {
+      "shixiseng": 2032,
+      "mohrss": 2095
+    }
+  },
+  "provenance_counts": {
+    "legacy_archive": 2927,
+    "live_capture": 1200
+  },
+  "originals_readonly": [
+    {
+      "label": "archive_db",
+      "path": "_archive/prototype/data/employment.db",
+      "bytes": 23425024,
+      "sha256": "154c5be89c73860b57b62cf412e77c180214033122b9062410dae07f55de64a3"
+    },
+    {
+      "label": "mohrss_2026W1.json",
+      "path": "_archive/prototype/data/mohrss_2026W1.json",
+      "bytes": 2693592,
+      "sha256": "7ebbbd24d15d2e3fc71ec75f005e7c531fac386e867cc75c2f202abba7a77aeb"
+    },
+    {
+      "label": "mohrss_stratified.json",
+      "path": "_archive/prototype/data/mohrss_stratified.json",
+      "bytes": 2265054,
+      "sha256": "b578df078f342c2bf2df60ac885a0911b74d3c8a1c99cd80d3af0a9794225f5b"
+    },
+    {
+      "label": "shixiseng_2026W1.json",
+      "path": "_archive/prototype/data/shixiseng_2026W1.json",
+      "bytes": 1238013,
+      "sha256": "6bac32b5e9b280557d1b0952ba69698f3f2972f54089d1ef334c737aa3f34619"
+    },
+    {
+      "label": "city_total.json",
+      "path": "_archive/prototype/data/mohrss_stratified.json.city_total.json",
+      "bytes": 564,
+      "sha256": "b325333e8de67c8c13640e2fd4b80c86ebbb55dba4a669b5d107c266feaab984"
+    },
+    {
+      "label": "raw_jobs_w2_legacy_input",
+      "path": "data/raw_jobs.csv",
+      "bytes": 1815623,
+      "sha256": "f9a9bb348f4eecedfe812bf6be950cedd217d0d30c065a60920d2420d43d5e12"
+    },
+    {
+      "label": "raw_history_legacy_input",
+      "path": "data/raw_history.csv",
+      "bytes": 16868,
+      "sha256": "4a3efc34fe3263a4cb34f13b7b7ee39634f73e082c7747bfcf8c1ca72144f27a"
+    }
+  ],
+  "encoding_repair": {
+    "layer": "data/raw_repaired",
+    "state_at_archive_build": "未修改 raw；修复件另存，见 raw_repaired/repair_log.csv"
+  }
+}

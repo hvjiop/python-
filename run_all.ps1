@@ -1,10 +1,12 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    一键跑完就业市场数据流水线：采集 → 建库 → 质检 → 整理 → 格式化 → 完整性校验。
+    一键跑完整改后的 canonical 数据流水线：采集（可选）→ raw 归档 → 编码修复 → 分析主表 → 对账 → QC → 证据/配置校验 → 交接聚合 → 建库/格式化 → 完整性校验 → 测试。
 
 .DESCRIPTION
     所有步骤默认串行执行，任一步失败立即停止并返回非 0 退出码。
+    默认 -SkipCrawl 之外的联网采集行为保持原样（root spider.py）；离线复测建议：
+    .\run_all.ps1 -SkipCrawl -Cutoff 2025-12-04 -Python D:\py\python.exe
     输出会同时写入 logs\run_all_<时间戳>.log。
 
 .PARAMETER Fresh
@@ -177,7 +179,8 @@ try {
         throw "Python 依赖缺失，请先执行：`"$script:Py`" -m pip install -r requirements.txt"
     }
 
-    $CutoffValue = if ($Cutoff) { $Cutoff } else { (Get-Date).AddYears(-1).ToString('yyyy-MM-dd') }
+    # 整改后固化截止日，保证 3,981/3,803 口径可复算；旧版默认取“今天往前一年”会漂移
+    $CutoffValue = if ($Cutoff) { $Cutoff } else { '2025-12-04' }
     $TodayValue = Get-Date -Format 'yyyy-MM-dd'
 
     $steps = @()
@@ -190,16 +193,29 @@ try {
             $steps += @{ Name = '采集 · 断点续跑'; Args = @('spider.py', '--source', 'all', '--target', "$Target", '--resume') }
         }
     }
-    $steps += @{ Name = '质检 · 字段/去重/真实性'; Args = @('qc.py', '--verify-sample', '10', '--collected-window', $TodayValue) }
-    $steps += @{ Name = '建库 · SQLite'; Args = @('build_sqlite.py') }
-    $steps += @{ Name = '整理 · 近一年数据'; Args = @('organize_recent_data.py', '--cutoff', $CutoffValue) }
-    $steps += @{ Name = '格式化 · Excel 表'; Args = @('format_data_tables.py') }
-    $steps += @{ Name = '校验 · SHA256/MANIFEST'; Args = @('verify_data_integrity.py') }
+    $steps += @{ Name = '归档 · canonical raw + manifest'; Args = @('build_raw_archive.py') }
+    $steps += @{ Name = '修复 · raw_repaired 编码（保留 raw）'; Args = @('repair_raw.py') }
+    $steps += @{ Name = '整理 · 近一年 canonical 分析视图'; Args = @('organize_recent_data.py', '--cutoff', $CutoffValue) }
+    $steps += @{ Name = '对账 · 去重/城市总量/跨源跨期'; Args = @('build_reconciliation.py') }
+    $steps += @{ Name = '质检 · 编码/时间/URL/薪资/去重（离线）'; Args = @('qc.py') }
+    if (Test-Path -LiteralPath (Join-Path $Root 'logs\requests.jsonl')) {
+        $steps += @{ Name = '证据 · 真实请求日志归一化/归档'; Args = @('build_evidence.py') }
+    }
+    $steps += @{ Name = '校验 · raw manifest/record_hash'; Args = @('verify_raw_archive.py') }
+    $steps += @{ Name = '校验 · crawl_config 与代码一致'; Args = @('verify_crawl_config.py') }
+    $steps += @{ Name = '校验 · 日志与截屏证据链'; Args = @('verify_evidence.py') }
+    $steps += @{ Name = '交接 · D 图表数据 c4/c5/c6'; Args = @('build_handoff.py') }
+    $steps += @{ Name = '文档 · 行业映射'; Args = @('build_industry_mapping.py') }
+    $steps += @{ Name = '文档 · 源可行性/20 条样本'; Args = @('build_source_docs.py') }
+    $steps += @{ Name = '建库 · data/jobs.db'; Args = @('build_sqlite.py') }
+    $steps += @{ Name = '格式化 · Excel/CSV'; Args = @('format_data_tables.py') }
+    $steps += @{ Name = '校验 · 完整性/SHA256/MANIFEST'; Args = @('verify_data_integrity.py') }
+    $steps += @{ Name = '测试 · pytest 回归'; Args = @('-m', 'pytest', '-q', 'tests') }
     $script:StepTotal = $steps.Count
 
     foreach ($s in $steps) {
         foreach ($f in @($s.Args[0])) {
-            if (-not (Test-Path -LiteralPath (Join-Path $Root $f))) {
+            if ($f -like '*.py' -and -not (Test-Path -LiteralPath (Join-Path $Root $f))) {
                 throw "缺少脚本：$f"
             }
         }

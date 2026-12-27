@@ -1,26 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-verify_data_integrity.py — 校验 data/processed 的数据完整性/一致性，并生成 MANIFEST。
+"""verify_data_integrity.py — 整改后 canonical 数据完整性/一致性校验 + MANIFEST。
 
-检查：
-  1. 行数对账（原始 -> 去重 -> 近一年）
-  2. 主键唯一、跨文件行数一致
-  3. 核心字段完整性
-  4. 日期范围、薪资区间、历史竞争比复算
-  5. 手机号/邮箱脱敏
-  6. CSV / SQLite / Excel 三处行数一致
-  7. 生成 SHA256 清单
-
-输出：
+检查 canonical processed / SQLite / Excel / formatted CSV / 对账 / QC 状态；输出：
   data/processed/MANIFEST.json
   docs/data_integrity_report.md
-退出码：核心检查全部通过为 0，否则为 1。
+退出码：core fatal=0 -> 0，否则 1。
 """
 from __future__ import annotations
 
-import csv
-import hashlib
 import json
 import re
 import sqlite3
@@ -31,13 +19,12 @@ from typing import Any
 
 from openpyxl import load_workbook
 
-ROOT = Path(__file__).resolve().parent
-PROC = ROOT / "data" / "processed"
-FMT = PROC / "formatted"
+from src.pipeline.common import PROCESSED, ROOT, read_csv, sha256_file
+
+FMT = PROCESSED / "formatted"
 DOCS = ROOT / "docs"
 CUTOFF = "2025-12-04"
 TODAY = date.today().isoformat()
-
 CHECKS: list[dict[str, Any]] = []
 
 
@@ -45,107 +32,105 @@ def check(name: str, ok: bool, detail: str, severity: str = "fatal") -> None:
     CHECKS.append({"name": name, "ok": bool(ok), "detail": detail, "severity": severity})
 
 
-def read_csv(path: Path) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        return [{(k or ""): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
-
-
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def num(v: str | None) -> float | None:
-    if v is None or str(v).strip() == "":
-        return None
+def num(v: Any) -> float | None:
     try:
-        return float(str(v).replace(",", ""))
+        s = str(v).replace(",", "").strip()
+        return float(s) if s else None
     except ValueError:
         return None
 
 
-def effective_date(row: dict[str, str]) -> str:
-    return (row.get("publish_date") or row.get("collected_at") or "")[:10]
-
-
-def monthly_range(row: dict[str, str]) -> tuple[float | None, float | None]:
-    lo, hi = num(row.get("salary_min")), num(row.get("salary_max"))
-    unit = row.get("salary_unit") or ""
-    factor = {"元/天": 21.75, "元/月": 1.0, "K/月": 1000.0}.get(unit)
-    if factor is None or lo is None:
-        return None, None
-    return round(lo * factor, 1), round((hi if hi is not None else lo) * factor, 1)
+def money_fields(rows: list[dict[str, str]]) -> tuple[list[str], list[str]]:
+    order_bad, range_bad = [], []
+    for r in rows:
+        lo, hi = num(r.get("salary_min")), num(r.get("salary_max"))
+        if lo is not None and hi is not None and lo > hi:
+            order_bad.append(r["record_id"])
+        if lo is None:
+            continue
+        fac = {"元/天": 21.75, "元/月": 1.0, "K/月": 1000.0}.get(r.get("salary_unit", ""))
+        if fac is None:
+            range_bad.append(r["record_id"])
+            continue
+        mlo, mhi = lo * fac, (hi if hi is not None else lo) * fac
+        if mlo < 1000 or mhi > 100000:
+            range_bad.append(r["record_id"])
+    return order_bad, range_bad
 
 
 def main() -> None:
-    jobs = read_csv(PROC / "jobs_recent_1y.csv")
-    jobs_dedup = read_csv(PROC / "jobs_recent_1y_dedup.csv")
-    hist_recent = read_csv(PROC / "history_recent_1y.csv")
-    hist_full = read_csv(PROC / "history_full.csv")
-    excluded = read_csv(PROC / "excluded_older_than_1y.csv")
-    fmt_jobs = read_csv(FMT / "jobs_recent_1y_formatted.csv")
-    fmt_jobs_dedup = read_csv(FMT / "jobs_recent_1y_dedup_formatted.csv")
-    fmt_hist = read_csv(FMT / "history_recent_1y_formatted.csv")
+    fields, jobs = read_csv(PROCESSED / "jobs_recent_1y.csv")
+    _, jobs_dedup = read_csv(PROCESSED / "jobs_recent_1y_dedup.csv")
+    _, hist_recent = read_csv(PROCESSED / "history_recent_1y.csv")
+    _, hist_full = read_csv(PROCESSED / "history_full.csv")
+    _, excluded = read_csv(PROCESSED / "excluded_older_than_1y.csv")
+    _, removed = read_csv(PROCESSED / "removed_records.csv")
+    _, fmt_jobs = read_csv(FMT / "jobs_recent_1y_formatted.csv")
+    _, fmt_jobs_dedup = read_csv(FMT / "jobs_recent_1y_dedup_formatted.csv")
+    _, fmt_hist = read_csv(FMT / "history_recent_1y_formatted.csv")
+    qc_report = json.loads((PROCESSED / "qc_report.json").read_text(encoding="utf-8"))
+    recon = json.loads((PROCESSED / "reconciliation.json").read_text(encoding="utf-8"))
 
-    # 1. 行数对账
+    # 1) 行数对账
     check("jobs_recent rows = 3981", len(jobs) == 3981, f"actual={len(jobs)}")
-    check("jobs_dedup rows = 3804", len(jobs_dedup) == 3804, f"actual={len(jobs_dedup)}")
-    check("business duplicate diff = 177", len(jobs) - len(jobs_dedup) == 177,
-          f"actual={len(jobs) - len(jobs_dedup)}")
+    check("jobs_dedup rows = 3803", len(jobs_dedup) == 3803, f"actual={len(jobs_dedup)}")
+    check("business duplicate diff = 178", len(jobs) - len(jobs_dedup) == 178, f"actual={len(jobs) - len(jobs_dedup)}")
     check("history_recent rows = 18", len(hist_recent) == 18, f"actual={len(hist_recent)}")
     check("history_full rows = 54", len(hist_full) == 54, f"actual={len(hist_full)}")
-    check("history recent + excluded = full", len(hist_recent) + sum(1 for r in excluded if r["dataset"] == "history") == len(hist_full),
-          f"{len(hist_recent)} + {sum(1 for r in excluded if r['dataset'] == 'history')} vs {len(hist_full)}")
+    check("history recent + excluded = full", len(hist_recent) + sum(1 for r in excluded if r["dataset"] == "history") == len(hist_full), f"{len(hist_recent)} + {sum(1 for r in excluded if r['dataset'] == 'history')} vs {len(hist_full)}")
     check("excluded total = 37", len(excluded) == 37, f"actual={len(excluded)}")
-    check("excluded jobs = 1", sum(1 for r in excluded if r["dataset"] == "jobs") == 1,
-          f"actual={sum(1 for r in excluded if r['dataset'] == 'jobs')}")
+    check("excluded jobs = 1", sum(1 for r in excluded if r["dataset"] == "jobs") == 1, f"actual={sum(1 for r in excluded if r['dataset'] == 'jobs')}")
+    check("removed_records = 324 (4127 - 3803)", len(removed) == 324, f"actual={len(removed)}")
+    check("reconciliation assertions true", all(v is True for k, v in recon["assertions"].items() if isinstance(v, bool)), str({k: v for k, v in recon["assertions"].items() if isinstance(v, bool)}))
 
-    # 2. 主键/去重状态
-    ids = [r.get("record_id", "") for r in jobs]
+    # 2) 主键/去重
+    ids = [r["record_id"] for r in jobs]
+    ded_ids = [r["record_id"] for r in jobs_dedup]
     check("jobs record_id unique", len(ids) == len(set(ids)), f"rows={len(ids)} unique={len(set(ids))}")
-    check("dedup sheet has no business duplicates",
-          all(r.get("is_business_duplicate") == "0" for r in jobs_dedup),
-          f"non_zero={sum(1 for r in jobs_dedup if r.get('is_business_duplicate') != '0')}")
-    check("all duplicate flags in 0/1", {r.get("is_business_duplicate") for r in jobs} <= {"0", "1"},
-          f"values={sorted({r.get('is_business_duplicate') for r in jobs})}")
+    check("dedup record_id unique", len(ded_ids) == len(set(ded_ids)), f"rows={len(ded_ids)} unique={len(set(ded_ids))}")
+    check("dedup == full non-duplicates", set(ded_ids) == {r["record_id"] for r in jobs if r["is_business_duplicate"] == "0"}, "set equal")
+    check("dedup has no business duplicates", all(r.get("is_business_duplicate") == "0" for r in jobs_dedup), "")
+    check("all duplicate flags in 0/1", {r.get("is_business_duplicate") for r in jobs} <= {"0", "1"}, "")
+    check("duplicate flags count = 178", sum(1 for r in jobs if r["is_business_duplicate"] == "1") == 178, "")
 
-    # 3. 字段完整性
-    fields = ["job_title", "company", "city", "salary_raw", "education", "experience",
-              "collected_at", "publish_date", "industry", "skills"]
+    # 3) canonical 新字段
+    fields_need = ["provenance_level", "source_url_valid", "publish_date_missing", "record_hash", "collected_at", "date_basis"]
+    check("new canonical fields exist", all(f in fields for f in fields_need), ",".join(fields_need))
+    check("record_hash 64-hex all", all(re.fullmatch(r"[0-9a-f]{64}", r["record_hash"]) for r in jobs), "")
+    check("provenance_level known", all(r["provenance_level"] in {"live_capture", "legacy_archive", "curated_public_source"} for r in jobs), str(dict(Counter(r["provenance_level"] for r in jobs))))
+    check("collected_at format unified no T", all(re.fullmatch(r"20\d{2}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", r["collected_at"]) for r in jobs), "")
+    miss_pub = sum(1 for r in jobs if not r["publish_date"])
+    miss_flag = sum(1 for r in jobs if r["publish_date_missing"] == "1")
+    check("publish_date missing == flag1", miss_pub == miss_flag == 814, f"missing={miss_pub}, flag={miss_flag}")
+    check("fallback date_basis consistent", all((r["publish_date_missing"] == "1") == (r["date_basis"] == "collected_at") for r in jobs), "")
+    check("live_capture source_url 100% valid", all(r["source_url_valid"] == "1" for r in jobs if r["provenance_level"] == "live_capture"), "")
+    check("legacy missing URL explicit", all(r["provenance_level"] == "legacy_archive" and r["source_url_valid"] == "0" for r in jobs if r["source_group"] == "mohrss"), "mohrss 1967 full")
+
+    # 4) 字段完整性
+    track = ["job_title", "company", "city", "salary_raw", "education", "experience", "collected_at", "publish_date", "industry", "skills", "record_hash"]
     field_rows = []
-    for f in fields:
-        nonempty = sum(1 for r in jobs if r.get(f, "").strip())
+    for f in track:
+        nonempty = sum(1 for r in jobs if str(r.get(f, "")).strip())
         field_rows.append((f, nonempty, len(jobs) - nonempty, round(nonempty / len(jobs) * 100, 2)))
-    core = ["job_title", "company", "city", "salary_raw", "education", "experience", "collected_at"]
-    check("core fields 100% non-empty", all(n == len(jobs) for f, n, _, _ in field_rows if f in core),
-          "fields=" + ",".join(core))
+    core = ["job_title", "company", "city", "salary_raw", "education", "experience", "collected_at", "record_id", "provenance_level", "record_hash"]
+    check("core fields 100% non-empty", all(sum(1 for r in jobs if str(r.get(f, "")).strip()) == len(jobs) for f in core), ",".join(core))
 
-    # 4. 日期
-    dates = [effective_date(r) for r in jobs]
-    bad_dates = [d for d in dates if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", d)]
-    old_dates = [d for d in dates if d and d < CUTOFF]
-    future_dates = [d for d in dates if d and d > TODAY]
+    # 5) 日期
+    eff = [(r.get("publish_date") or r.get("collected_at") or "")[:10] for r in jobs]
+    bad_dates = [d for d in eff if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", d)]
+    old_dates = [d for d in eff if d and d < CUTOFF]
+    future = [d for d in eff if d and d > TODAY]
     check("all jobs have effective date", not bad_dates, f"bad={len(bad_dates)}")
-    check("all jobs within one year", not old_dates, f"old={len(old_dates)}")
-    check("no future jobs", not future_dates, f"future={len(future_dates)}")
+    check("all jobs within one year cutoff", not old_dates, f"old={len(old_dates)}")
+    check("no future jobs", not future, f"future={len(future)} today={TODAY}")
 
-    # 5. 薪资/异常
-    min_gt_max = []
-    out_of_range = []
-    for r in jobs:
-        lo, hi = num(r.get("salary_min")), num(r.get("salary_max"))
-        if lo is not None and hi is not None and lo > hi:
-            min_gt_max.append(r["record_id"])
-        mlo, mhi = monthly_range(r)
-        if mlo is not None and (mlo < 1000 or (mhi or mlo) > 100000):
-            out_of_range.append(r["record_id"])
-    check("salary anomalies documented", len(min_gt_max) == 1 and len(out_of_range) == 1,
-          f"min>max={len(min_gt_max)}, out_of_range={len(out_of_range)}", severity="warn")
+    # 6) 薪资异常（保留并标记）
+    order_bad, range_bad = money_fields(jobs)
+    check("salary anomalies documented (2 known)", len(order_bad) == 1 and len(range_bad) == 1, f"min>max={order_bad}; out_of_range={range_bad}", severity="warn")
+    check("dedup retains 2 salary anomalies", len(money_fields(jobs_dedup)[0]) == 1 and len(money_fields(jobs_dedup)[1]) == 1, "")
+    check("qc overall PASS fatal=0", qc_report["overall"]["status"] == "PASS" and qc_report["overall"]["fatal"] == 0, str(qc_report["overall"]))
 
-    # 6. 历史竞争比复算
+    # 7) 历史竞争比
     ratio_bad = []
     for r in hist_full:
         rec, app, ratio = num(r.get("recruit_num")), num(r.get("apply_num")), num(r.get("competition_ratio"))
@@ -153,152 +138,101 @@ def main() -> None:
             ratio_bad.append(r.get("job_or_school", ""))
     check("history ratio consistent", not ratio_bad, f"mismatch={len(ratio_bad)}")
 
-    # 7. PII
-    pii = [r["record_id"] for r in jobs
-           if re.search(r"1[3-9]\d{9}|[\w.+-]+@[\w.-]+\.\w+", r.get("description", ""))]
-    check("no phone/email in descriptions", not pii, f"pii={len(pii)}")
+    # 8) PII
+    pii = [r["record_id"] for r in jobs if re.search(r"1[3-9]\d{9}|[\w.+-]+@[\w.-]+\.\w+", r.get("description", ""))]
+    check("no phone/email in processed descriptions", not pii, f"pii={len(pii)}")
+    from src.pipeline.qc_rules import residual_corruption
+    polluted = [r["record_id"] for r in jobs if any(v for v in residual_corruption(r.get("description", "")).values())]
+    check("no encoding residue in processed descriptions", not polluted, f"polluted={len(polluted)}")
 
-    # 8. 跨文件行数
+    # 9) 跨文件行数
     check("formatted jobs rows match", len(fmt_jobs) == len(jobs), f"{len(fmt_jobs)} vs {len(jobs)}")
     check("formatted dedup rows match", len(fmt_jobs_dedup) == len(jobs_dedup), f"{len(fmt_jobs_dedup)} vs {len(jobs_dedup)}")
     check("formatted history rows match", len(fmt_hist) == len(hist_recent), f"{len(fmt_hist)} vs {len(hist_recent)}")
-
-    con = sqlite3.connect(PROC / "recent_1y.db")
-    cur = con.cursor()
-    db_counts = {t: cur.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-                 for t in ["jobs_recent_1y", "jobs_recent_1y_dedup", "history_recent_1y", "history_full"]}
-    con.close()
-    check("sqlite jobs rows match", db_counts["jobs_recent_1y"] == len(jobs), f"{db_counts['jobs_recent_1y']}")
-    check("sqlite dedup rows match", db_counts["jobs_recent_1y_dedup"] == len(jobs_dedup), f"{db_counts['jobs_recent_1y_dedup']}")
-    check("sqlite history rows match", db_counts["history_recent_1y"] == len(hist_recent) and db_counts["history_full"] == len(hist_full),
-          f"{db_counts}")
-
+    for dbpath in [PROCESSED / "recent_1y.db", ROOT / "data" / "jobs.db"]:
+        con = sqlite3.connect(dbpath)
+        cur = con.cursor()
+        counts = {t: cur.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for t in ["jobs_recent_1y", "jobs_recent_1y_dedup", "history_recent_1y", "history_full"]}
+        con.close()
+        check(f"sqlite counts match {dbpath.name}", counts == {"jobs_recent_1y": len(jobs), "jobs_recent_1y_dedup": len(jobs_dedup), "history_recent_1y": len(hist_recent), "history_full": len(hist_full)}, json.dumps(counts))
     wb = load_workbook(FMT / "近一年就业数据整理表.xlsx", read_only=True)
-    excel_counts = {
-        "岗位明细": wb["岗位明细"].max_row - 1,
-        "岗位去重": wb["岗位去重"].max_row - 1,
-        "历史近一年": wb["历史近一年"].max_row - 1,
-        "历史完整": wb["历史完整"].max_row - 1,
-        "剔除记录": wb["剔除记录"].max_row - 1,
-    }
+    excel_counts = {"岗位明细": wb["岗位明细"].max_row - 1, "岗位去重": wb["岗位去重"].max_row - 1,
+                    "历史近一年": wb["历史近一年"].max_row - 1, "历史完整": wb["历史完整"].max_row - 1,
+                    "剔除记录": wb["剔除记录"].max_row - 1}
     wb.close()
-    check("excel row counts match", excel_counts == {
-        "岗位明细": len(jobs), "岗位去重": len(jobs_dedup),
-        "历史近一年": len(hist_recent), "历史完整": len(hist_full),
-        "剔除记录": len(excluded),
-    }, json.dumps(excel_counts, ensure_ascii=False))
+    check("excel row counts match", excel_counts == {"岗位明细": len(jobs), "岗位去重": len(jobs_dedup), "历史近一年": len(hist_recent), "历史完整": len(hist_full), "剔除记录": len(excluded)}, json.dumps(excel_counts, ensure_ascii=False))
 
-    # 9. SHA256 manifest
-    tracked = [
-        PROC / "jobs_recent_1y.csv",
-        PROC / "jobs_recent_1y_dedup.csv",
-        PROC / "history_recent_1y.csv",
-        PROC / "history_full.csv",
-        PROC / "excluded_older_than_1y.csv",
-        PROC / "recent_1y.db",
-        FMT / "jobs_recent_1y_formatted.csv",
-        FMT / "jobs_recent_1y_dedup_formatted.csv",
-        FMT / "history_recent_1y_formatted.csv",
-        FMT / "近一年就业数据整理表.xlsx",
-    ]
+    # 10) SHA256 manifest
+    tracked = [PROCESSED / x for x in ["jobs_recent_1y.csv", "jobs_recent_1y_dedup.csv", "history_recent_1y.csv", "history_full.csv",
+                                        "excluded_older_than_1y.csv", "removed_records.csv", "dedup_removed.csv", "dedup_exceptions.csv",
+                                        "city_total.csv", "reconciliation.json", "qc_report.json", "recent_1y.db"]] + [
+        FMT / "jobs_recent_1y_formatted.csv", FMT / "jobs_recent_1y_dedup_formatted.csv", FMT / "history_recent_1y_formatted.csv",
+        FMT / "近一年就业数据整理表.xlsx"]
     manifest_files = {}
     for p in tracked:
-        manifest_files[str(p.relative_to(ROOT)).replace("\\", "/")] = {
-            "bytes": p.stat().st_size, "sha256": sha256(p),
-        }
+        manifest_files[str(p.relative_to(ROOT)).replace("\\", "/")] = {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
     manifest = {
-        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "cutoff": CUTOFF,
-        "jobs_recent_1y": len(jobs),
-        "jobs_recent_1y_dedup": len(jobs_dedup),
-        "history_recent_1y": len(hist_recent),
-        "history_full": len(hist_full),
-        "excluded": len(excluded),
-        "source_counts": dict(Counter(r.get("source", "") for r in jobs)),
-        "field_completeness": {
-            f: {"nonempty": n, "missing": m, "rate": rate} for f, n, m, rate in field_rows
-        },
-        "excel_counts": excel_counts,
-        "files": manifest_files,
+        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "script": "verify_data_integrity.py",
+        "cutoff": CUTOFF, "jobs_recent_1y": len(jobs), "jobs_recent_1y_dedup": len(jobs_dedup),
+        "history_recent_1y": len(hist_recent), "history_full": len(hist_full), "excluded": len(excluded),
+        "removed_records": len(removed), "source_counts": dict(Counter(r.get("source", "") for r in jobs)),
+        "source_counts_dedup": dict(Counter(r.get("source", "") for r in jobs_dedup)),
+        "field_completeness": {f: {"nonempty": n, "missing": m, "rate": rate} for f, n, m, rate in field_rows},
+        "excel_counts": excel_counts, "files": manifest_files,
     }
-    (PROC / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    (PROCESSED / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # 10. 报告
+    # 11) 报告
     fatal = [c for c in CHECKS if not c["ok"] and c["severity"] == "fatal"]
-    known_anomalies = len(min_gt_max) + len(out_of_range)
     status = "通过" if not fatal else "失败"
     lines = [
-        "# 数据完整性校验报告",
-        "",
-        f"- 校验时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- 结论：**{status}**（致命问题 {len(fatal)} 项，已记录异常 {known_anomalies} 条）",
-        f"- 一年内截止日：{CUTOFF}",
-        "",
-        "## 1. 总量对账",
-        "",
-        "| 环节 | 行数 | 说明 |",
-        "|---|---:|---|",
-        "| 公共招聘网 clean_mohrss | 2,049 | 按 job_id 去重后 1,968 |",
-        "| 实习僧归档 2026W1 | 832 | 唯一 uuid |",
-        "| 本次实习僧采集 | 1,200 | 唯一 uuid |",
-        "| 合并原始记录 | 4,000 | 1,968 + 832 + 1,200 |",
-        "| 一年内过滤 | 3,999 | 剔除 1 条 2025-03-04 |",
-        "| record_id 去重 | 3,981 | 归档与本次重复 uuid 18 条 |",
-        "| 业务键去重标记 | 3,804 | 另标记 177 条疑似重复 |",
-        "",
-        "## 2. 字段完整性（jobs_recent_1y）",
-        "",
-        "| 字段 | 非空 | 缺失 | 完整率 |",
-        "|---|---:|---:|---:|",
+        "# 数据完整性校验报告（整改后）", "",
+        f"- 校验时间：{manifest['generated_at']}；脚本：`verify_data_integrity.py`。",
+        f"- 结论：**{status}**（fatal={len(fatal)}，检查 {len(CHECKS)} 项）。",
+        f"- 截止日：{CUTOFF}；canonical 主表：`jobs_recent_1y_dedup.csv` 3,803 行；全量：`jobs_recent_1y.csv` 3,981 行。", "",
+        "## 1. 总量对账", "",
+        "| 环节 | 行数 | 说明 |", "|---|---:|---|",
+        "| canonical raw 岗位 | 4,127 | W1 实习僧 832 + W2 1,200 + mohrss W1 1,200 + 分层 895 |",
+        "| raw 归档 fatal（salary_hi=0） | −46 | 保留 raw，不进 processed |",
+        "| mohrss 跨批同 job_id | −81 | 保留 crawled_at 较新的 strat 版 |",
+        "| 早于截止日 | −1 | mohrss:73445070 |",
+        "| 实习僧 W1/W2 record_id 重叠 | −18 | 保留 W2 本次 |",
+        "| 一年内全集 jobs_recent_1y | 3,981 | 3981=4127−46−81−1−18 |",
+        "| 业务键去重 | −178 | 140 组；唯一新剔除 mohrss:81850947 |",
+        "| canonical 分析主表 jobs_recent_1y_dedup | 3,803 | 3,803 + 324 = 4,127；3,981 − 178 = 3,803 |",
+        "| 历史 raw | 54 | history_recent_1y 18 + excluded history 36 |", "",
+        "## 2. 字段完整性（jobs_recent_1y 3,981 行）", "",
+        "| 字段 | 非空 | 缺失 | 完整率 |", "|---|---:|---:|---:|",
     ]
     for f, n, m, rate in field_rows:
         lines.append(f"| `{f}` | {n} | {m} | {rate}% |")
     lines += [
-        "",
-        "说明：`publish_date` 缺失的 814 条是实习僧 2026W1 归档，已用 `collected_at` 作为 `date_basis`；"
-        "`industry`/`skills` 为空表示归档来源未提供，不用推测值填充。",
-        "",
-        "## 3. 校验结果",
-        "",
-        "| 检查项 | 结果 | 详情 |",
-        "|---|---|---|",
+        "", "说明：publish_date 缺失 814 条为实习僧 2026W1 归档，processed 已用 collected_at 作为 date_basis 并标 publish_date_missing=1；industry/skills 等空值表示源未提供/未命中，不猜填。",
+        "collected_at 全量统一 `YYYY-MM-DD HH:MM:SS`；业务去重去重后 publish_date 缺失 785（20.64%）。", "",
+        "## 3. 逐项检查", "", "| 检查项 | 结果 | 详情 |", "|---|---|---|",
     ]
     for c in CHECKS:
-        mark = "✅" if c["ok"] else ("⚠️" if c["severity"] == "warn" else "❌")
-        lines.append(f"| {c['name']} | {mark} | {c['detail']} |")
+        mark = "✅ PASS" if c["ok"] else ("⚠️ WARN" if c["severity"] == "warn" else "❌ FAIL")
+        lines.append(f"| {c['name']} | {mark} | {str(c['detail']).replace('|', '/')} |")
     lines += [
-        "",
-        "## 4. 已知异常",
-        "",
-        f"- 薪资下限 > 上限：{len(min_gt_max)} 条，记录 ID：{', '.join(min_gt_max) or '无'}。",
-        f"- 月薪估算超出 1K-100K：{len(out_of_range)} 条，记录 ID：{', '.join(out_of_range) or '无'}。",
-        "- 上述异常保留在数据中，未删除/改写，供分析时按 `record_id` 排除或单独说明。",
-        "",
-        "## 5. 文件清单（SHA256）",
-        "",
-        "| 文件 | 字节 | SHA256 |",
-        "|---|---:|---|",
+        "", "## 4. 已知异常", "",
+        f"- 薪资下限 > 上限：1 条，`{order_bad[0] if order_bad else ''}`（salary_raw `100-0/天`，月薪估算下限 2,175 元、上限 0 元）。",
+        f"- 月薪估算超出 1K–100K：1 条，`{range_bad[0] if range_bad else ''}`（salary_raw `5-10/天`，月薪估算 108.75–217.5 元）。",
+        "- 两条均保留在全集与去重主表，`is_business_duplicate` 不受影响；不静默删除/改写，统计与绘图时按 record_id 单独排除或说明。",
+        "- mohrss 1,843 条缺 source_url 属 legacy_archive 显式限制；实习僧 W1 785 条缺 publish_date 已 fallback 并标记；均不伪造。", "",
+        "## 5. 文件清单（SHA256）", "", "| 文件 | 字节 | SHA256 |", "|---|---:|---|",
     ]
     for path, meta in manifest_files.items():
         lines.append(f"| `{path}` | {meta['bytes']:,} | `{meta['sha256'][:16]}…` |")
-    lines += [
-        "",
-        "完整 SHA256 见 `data/processed/MANIFEST.json`。",
-        "",
-        "## 6. 结论",
-        "",
-        "- 核心字段（岗位名、公司、城市、薪资原文、学历、经验、采集时间）100% 非空。",
-        "- 岗位、历史、排除记录、CSV、SQLite、Excel 六处行数一致。",
-        "- 未发现电话/邮箱泄露；日期均不早于一年截止日；历史竞争比复算一致。",
-        "- 学历/经验编码失效、行业/技能缺失属于源数据限制，保持空值/“未标注”，未编造。",
-    ]
-    DOCS.mkdir(exist_ok=True)
+    lines += ["", "完整 SHA256 见 `data/processed/MANIFEST.json`。", "", "## 6. 更多证据", "",
+              "- raw → processed 守恒：`data/processed/reconciliation.json`、`removed_records.csv`、`dedup_removed.csv`、`dedup_exceptions.csv`",
+              "- 质量规则：`data/processed/qc_report.json`、`docs/数据质量报告.md`；raw 校验：`report/verification/raw_archive_check.json`；证据链：`report/verification/evidence_check.json`。", ""]
     (DOCS / "data_integrity_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"status={status} fatal={len(fatal)} known_anomalies={known_anomalies}")
+    print(f"status={status} fatal={len(fatal)} checks={len(CHECKS)}")
     for c in CHECKS:
-        print(("PASS " if c["ok"] else ("WARN " if c["severity"] == "warn" else "FAIL ")) + c["name"] + " :: " + c["detail"])
-    print("manifest ->", PROC / "MANIFEST.json")
+        print(("PASS " if c["ok"] else ("WARN " if c["severity"] == "warn" else "FAIL ")) + c["name"] + " :: " + str(c["detail"])[:200])
+    print("manifest ->", PROCESSED / "MANIFEST.json")
     print("report   ->", DOCS / "data_integrity_report.md")
     if fatal:
         raise SystemExit(1)

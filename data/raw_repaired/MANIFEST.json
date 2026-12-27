@@ -1,0 +1,134 @@
+{
+  "manifest_schema_version": "raw_manifest_v2",
+  "schema_version": "raw_repaired_v2",
+  "generated_at": "2026-12-27 18:07:10",
+  "generated_by": "repair_raw.py",
+  "files": [
+    {
+      "file": "mohrss_2026W1_repaired.csv",
+      "path": "data/raw_repaired/mohrss_2026W1_repaired.csv",
+      "sha256": "cb3a3ab76aeb5277e2dd9fda5a46ebd3b41bb2006a21362b442eb60137926f2f",
+      "bytes": 3364804,
+      "record_count": 1200,
+      "source_file": "mohrss_2026W1_raw.csv",
+      "source_sha256": "59a27554236ac7530c3599c6ea1db3afdac715c3249d0ff8b7950217694bac99",
+      "records_repaired": 2,
+      "fields_repaired": 2,
+      "provenance_counts": {
+        "legacy_archive": 1200
+      },
+      "record_hash_spec": {
+        "algorithm": "sha256",
+        "fields": [
+          "job_id",
+          "company",
+          "job_title",
+          "job_category",
+          "salary_lo",
+          "salary_hi",
+          "edu_code",
+          "exp_code",
+          "emp_type",
+          "industry_code",
+          "area_code",
+          "area_county",
+          "area_raw",
+          "addr_raw",
+          "desc_raw",
+          "headcount",
+          "publish_date",
+          "query_city",
+          "query_code",
+          "batch",
+          "payload",
+          "loaded_at"
+        ]
+      }
+    },
+    {
+      "file": "mohrss_2026W1_strat_repaired.csv",
+      "path": "data/raw_repaired/mohrss_2026W1_strat_repaired.csv",
+      "sha256": "c1cb9caebb1c2b22b686aaca3bf79e66838aa02baf46d36cc9aa181aaed3494e",
+      "bytes": 3001471,
+      "record_count": 895,
+      "source_file": "mohrss_2026W1_strat_raw.csv",
+      "source_sha256": "041f2700927c4c968435eadb7b4210d9ca7ad6451f6ea7ecb57930b9454a6c64",
+      "records_repaired": 41,
+      "fields_repaired": 41,
+      "provenance_counts": {
+        "legacy_archive": 895
+      },
+      "record_hash_spec": {
+        "algorithm": "sha256",
+        "fields": [
+          "job_id",
+          "company",
+          "job_title",
+          "job_category",
+          "salary_lo",
+          "salary_hi",
+          "edu_code",
+          "exp_code",
+          "emp_type",
+          "industry_code",
+          "area_code",
+          "area_county",
+          "area_raw",
+          "addr_raw",
+          "desc_raw",
+          "headcount",
+          "publish_date",
+          "query_city",
+          "query_code",
+          "batch",
+          "payload",
+          "loaded_at"
+        ]
+      }
+    }
+  ],
+  "repair_log": {
+    "file": "repair_log.csv",
+    "sha256": "a23696d932af8452be39678e254585cf72c8d039c0dab81ecdf4ef7a4b84a141",
+    "rows": 43
+  },
+  "summary": {
+    "generated_at": "2026-12-27 18:07:10",
+    "repair_schema": "raw_repaired_v2",
+    "scope": "仅 data/raw/mohrss_*.csv 的文本字段；不覆盖 raw 原始件；下游只读 raw_repaired，避免双重修复",
+    "raw_mohrss_rows_scanned": 2095,
+    "records_with_corruption": 43,
+    "fields_repaired": 43,
+    "tokens_replaced_total": 421,
+    "tokens_replaced_by_type": {
+      "x5c_newline_tab": 176,
+      "hex4": 240,
+      "named_entity": 2,
+      "hex2": 3
+    },
+    "residual_after_repair": {
+      "hex_escape": 0,
+      "named_entity_residue": 0,
+      "replacement_char": 0,
+      "html_entity": 0,
+      "literal_backslash_escape": 0,
+      "control_char": 0
+    },
+    "files": [
+      {
+        "file": "mohrss_2026W1_repaired.csv",
+        "rows": 1200,
+        "repaired_records": 2,
+        "repaired_fields": 2
+      },
+      {
+        "file": "mohrss_2026W1_strat_repaired.csv",
+        "rows": 895,
+        "repaired_records": 41,
+        "repaired_fields": 41
+      }
+    ],
+    "repair_log": "data/raw_repaired/repair_log.csv",
+    "note": "审计任务书写的 46 行为近似值；按本仓库实物可复算为 raw 43 行、canonical processed 42 行（40 strat + 2 W1）。以脚本输出为准。"
+  }
+}

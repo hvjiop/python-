@@ -1,0 +1,79 @@
+{
+  "sha256": "f32175495971f5737020443146f386b2d57fce8b8e862fab920399886ec4c32a",
+  "record_count": 54,
+  "crawl_start": "2026-12-06 22:59:23",
+  "crawl_end": "2026-12-06 22:59:28",
+  "pages_fetched": 2,
+  "pages_failed": 0,
+  "request_interval_sec": {
+    "min": 5.0,
+    "median": 5.0,
+    "max": 5.0,
+    "n": 1
+  },
+  "request_stats": {
+    "available": true,
+    "requests_total": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "attempts_with_retry": 0,
+    "blocked_count": 0,
+    "log_path": "logs/requests.jsonl",
+    "time_basis": "原始请求日志 ts（秒级精度）；interval=相邻请求开始时间差",
+    "observed_interval_sec": {
+      "min": 5.0,
+      "median": 5.0,
+      "max": 5.0,
+      "n": 1
+    }
+  },
+  "time_basis": "raw collected_at 与 logs/requests.jsonl ts",
+  "provenance": {
+    "curated_public_source": 54
+  },
+  "warnings": [
+    "54 条为公开来源转录/人工带 URL 种子合并，其中并非每条由本次网络请求直接产生；pages_fetched 仅指网络页面请求数，与记录数无一一对应关系。"
+  ],
+  "manifest_schema_version": "raw_manifest_v2",
+  "schema_version": "raw_v2",
+  "file": "history_2026-12_raw.csv",
+  "path": "data/raw/history_2026-12_raw.csv",
+  "bytes": 34011,
+  "encoding": "utf-8-sig",
+  "source": "history",
+  "crawl_batch": "2026-12",
+  "provenance_primary": "curated_public_source",
+  "script": "build_raw_archive.py (source: _archive/prototype/spider + spider.py history)",
+  "record_hash_spec": {
+    "algorithm": "sha256",
+    "encoding": "utf-8",
+    "payload": "json([[field,value],...]) sorted by field, ensure_ascii=False, separators=(',',':')",
+    "fields": [
+      "category",
+      "job_or_school",
+      "recruit_num",
+      "apply_num",
+      "competition_ratio",
+      "score_line",
+      "year",
+      "region",
+      "source_label",
+      "source_url",
+      "collected_at",
+      "note"
+    ]
+  },
+  "source_url_coverage": {
+    "nonempty": 54,
+    "valid": 54,
+    "missing": 0,
+    "declared_missing_is_expected": false
+  },
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "generated_at": "2026-12-27 18:07:09",
+  "generated_by": "build_raw_archive.py",
+  "provenance_counts": {
+    "curated_public_source": 54
+  }
+}
