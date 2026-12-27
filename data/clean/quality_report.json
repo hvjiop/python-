@@ -1069,7 +1069,8 @@
     "publish_date_missing_count_basis": "去重后 clean 行中原始 publish_date 缺失/不可解析的行数",
     "publish_date_missing_flag": "date_basis == 'collected_at'（缺失/不可解析时 fallback 到 collected_at）",
     "publish_date_missing_in_raw": 785,
-    "publish_date_missing_rate_pct": 19.72,
+    "publish_date_missing_rate_basis": "去重后 clean 行数",
+    "publish_date_missing_rate_pct": 20.64,
     "publish_dt_fallback_rows": 785,
     "publish_dt_format": "%Y-%m-%dT%H:%M:%S",
     "publish_dt_parse_fail": 0

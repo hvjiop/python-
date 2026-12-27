@@ -1,6 +1,6 @@
 {
   "report_version": "storage-report-v1",
-  "generated_at": "2026-12-27T19:02:18+08:00",
+  "generated_at": "2026-12-27T19:28:07+08:00",
   "database": "data/db/employment.db",
   "schema": "src/storage/schema.sql",
   "sqlite_version": "3.50.4",
@@ -89,7 +89,7 @@
       },
       "v_two_wave_diff": {
         "rows": 8,
-        "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+        "sha256": "6be69180e6259007977144d23867d0d3879617458bbea491676041553d057aa7"
       }
     }
   },
@@ -247,7 +247,7 @@
         },
         "v_two_wave_diff": {
           "rows": 8,
-          "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+          "sha256": "6be69180e6259007977144d23867d0d3879617458bbea491676041553d057aa7"
         }
       }
     },
@@ -293,7 +293,7 @@
         },
         "v_two_wave_diff": {
           "rows": 8,
-          "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+          "sha256": "6be69180e6259007977144d23867d0d3879617458bbea491676041553d057aa7"
         }
       }
     }

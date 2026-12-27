@@ -1,17 +1,26 @@
-# Python 依赖（Python 3.10+，开发环境实测 3.14）
-# 只列出仓库脚本真正 import 的第三方库
+# 就业市场数据分析与可视化 · 运行时依赖（精确锁定，经本地环境实测）
+# Python 要求：>=3.10（本地验证环境：Python 3.14.3）
+# 安装：python -m pip install -r requirements.txt
+# 说明：本文件锁定与仓库代码实际兼容的 pyecharts==1.2.1 与 pandas==2.3.3；
+#      README 与代码、契约文档中的版本描述必须与本文件一致。
 
-# 采集与解析
-requests>=2.32.0
-beautifulsoup4>=4.12.0
+pandas==2.3.3
+numpy==1.26.4
+requests==2.32.5
+beautifulsoup4==4.15.0
+lxml==6.1.1
+pyecharts==1.2.1
+prettytable==3.18.0
+jinja2==3.1.6
+openpyxl==3.1.5
+fastapi==0.143.0
+uvicorn==0.54.0
+python-docx==1.2.0
+python-pptx==1.0.2
+matplotlib==3.10.7
+pypdf==6.11.0
+pillow==12.0.0
 
-# 表格 / 校验
-openpyxl>=3.1.0
-
-# 数据处理（角色 C：清洗与分析）
-pandas>=2.0.0
-numpy>=1.24.0
-
-# 可选：仅 build_presentation.py 需要（python-pptx 依赖 lxml）
-python-pptx>=0.6.23
-lxml>=5.0.0
+# WebSocket（uvicorn 实际提供服务时需要；TestClient 内置通道不依赖它）
+# 审计/离线环境未能联网安装，请在联网环境执行 pip install 后取消注释并锁定：
+# websockets==12.0

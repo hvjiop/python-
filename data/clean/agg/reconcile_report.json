@@ -151,19 +151,19 @@
       "passed": true
     },
     {
-      "detail": "1241 bytes",
+      "detail": "1282 bytes",
       "id": "REC-108",
       "name": "chart8_two_wave_compare.csv 非空",
       "passed": true
     },
     {
-      "detail": "落盘 ['metric', 'wave1_value', 'wave2_value', 'change_abs', 'change_rate', 'change_unit', 'n1', 'n2', 'note']",
+      "detail": "落盘 ['metric', 'wave1_value', 'wave2_value', 'change_abs', 'change_rate', 'change_unit', 'unit', 'n1', 'n2', 'note']",
       "id": "REC-208",
       "name": "chart8_two_wave_compare.csv 列名=契约",
       "passed": true
     },
     {
-      "detail": "8 行 × 9 列逐格一致",
+      "detail": "8 行 × 10 列逐格一致",
       "id": "REC-308",
       "name": "chart8_two_wave_compare.csv vs clean_data 重算一致",
       "passed": true

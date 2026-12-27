@@ -301,41 +301,41 @@ SELECT '岗位数' AS metric,
        CAST(n1 AS REAL) AS wave1_value, CAST(n2 AS REAL) AS wave2_value,
        ROUND(CAST(n2 AS REAL) - CAST(n1 AS REAL), 2) AS change_abs,
        CASE WHEN n1 = 0 THEN 0.0 ELSE ROUND((CAST(n2 AS REAL) - CAST(n1 AS REAL)) / CAST(n1 AS REAL) * 100, 2) END AS change_rate,
-       'relative_pct' AS change_unit, n1, n2,
+       'relative_pct' AS change_unit, '个' AS unit, n1, n2,
        'W1 与 2026-12 两期 shixiseng 岗位数' AS note
 FROM m
 UNION ALL
 SELECT '日薪均值', davg1, davg2, ROUND(davg2 - davg1, 2),
        CASE WHEN davg1 = 0 THEN 0.0 ELSE ROUND((davg2 - davg1) / davg1 * 100, 2) END,
-       'relative_pct', dn1, dn2, '仅 salary_type=daily 且 salary_mid 有效'
+       'relative_pct', '元/天', dn1, dn2, '仅 salary_type=daily 且 salary_mid 有效'
 FROM m
 UNION ALL
 SELECT '日薪中位数', dmed1, dmed2, ROUND(dmed2 - dmed1, 2),
        CASE WHEN dmed1 = 0 THEN 0.0 ELSE ROUND((dmed2 - dmed1) / dmed1 * 100, 2) END,
-       'relative_pct', dn1, dn2, '仅 salary_type=daily 且 salary_mid 有效'
+       'relative_pct', '元/天', dn1, dn2, '仅 salary_type=daily 且 salary_mid 有效'
 FROM m
 UNION ALL
-SELECT 'AI 相关岗位占比', ai1, ai2, ROUND(ai2 - ai1, 2), ROUND(ai2 - ai1, 2), 'pp', n1, n2,
+SELECT 'AI 相关岗位占比', ai1, ai2, ROUND(ai2 - ai1, 2), ROUND(ai2 - ai1, 2), 'pp', '%', n1, n2,
        '分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 '
        || printf('%.2f', CASE WHEN ai1 = 0 THEN 0.0 ELSE ROUND((ai2 - ai1) / ai1 * 100, 2) END) || '%'
 FROM m
 UNION ALL
-SELECT '人工智能技能占比', sk1, sk2, ROUND(sk2 - sk1, 2), ROUND(sk2 - sk1, 2), 'pp', n1, n2,
+SELECT '人工智能技能占比', sk1, sk2, ROUND(sk2 - sk1, 2), ROUND(sk2 - sk1, 2), 'pp', '%', n1, n2,
        '仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 '
        || printf('%.2f', CASE WHEN sk1 = 0 THEN 0.0 ELSE ROUND((sk2 - sk1) / sk1 * 100, 2) END) || '%'
 FROM m
 UNION ALL
-SELECT 'Python 技能占比', py1, py2, ROUND(py2 - py1, 2), ROUND(py2 - py1, 2), 'pp', n1, n2,
+SELECT 'Python 技能占比', py1, py2, ROUND(py2 - py1, 2), ROUND(py2 - py1, 2), 'pp', '%', n1, n2,
        '仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 '
        || printf('%.2f', CASE WHEN py1 = 0 THEN 0.0 ELSE ROUND((py2 - py1) / py1 * 100, 2) END) || '%'
 FROM m
 UNION ALL
-SELECT '一线城市岗位占比', tier1, tier2, ROUND(tier2 - tier1, 2), ROUND(tier2 - tier1, 2), 'pp', n1, n2,
+SELECT '一线城市岗位占比', tier1, tier2, ROUND(tier2 - tier1, 2), ROUND(tier2 - tier1, 2), 'pp', '%', n1, n2,
        '分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 '
        || printf('%.2f', CASE WHEN tier1 = 0 THEN 0.0 ELSE ROUND((tier2 - tier1) / tier1 * 100, 2) END) || '%'
 FROM m
 UNION ALL
 SELECT '平均技能数', cnt1, cnt2, ROUND(cnt2 - cnt1, 2),
        CASE WHEN cnt1 = 0 THEN 0.0 ELSE ROUND((cnt2 - cnt1) / cnt1 * 100, 2) END,
-       'relative_pct', cn1, cn2, 'skill_count_desc（仅描述文本挖掘）'
+       'relative_pct', '个/岗', cn1, cn2, 'skill_count_desc（仅描述文本挖掘）'
 FROM m;

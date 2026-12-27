@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-27 18:07:11",
+  "cutoff": "2025-12-04",
+  "baseline_commit": "713f269",
+  "raw_archive": {
+    "jobs_rows": 4127,
+    "history_rows": 54,
+    "job_raw_files": {
+      "shixiseng_2026W1_raw.csv": 832,
+      "shixiseng_2026-12_raw.csv": 1200,
+      "mohrss_2026W1_raw.csv": 1200,
+      "mohrss_2026W1_strat_raw.csv": 895
+    }
+  },
+  "jobs_funnel": [
+    {
+      "stage": "raw_archive_jobs",
+      "rule": "canonical raw rows",
+      "removed": 0,
+      "remaining": 4127,
+      "evidence": "4 个岗位类 canonical raw 文件合计：832+1200+1200+895"
+    },
+    {
+      "stage": "raw_archive_validation_salary_hi_zero",
+      "rule": "salary_lo>0 且 salary_hi=0（归档校验 fatal）",
+      "removed": 46,
+      "remaining": 4081,
+      "evidence": "raw 保留，不进入 processed"
+    },
+    {
+      "stage": "mohrss_cross_batch_same_job_id",
+      "rule": "同 job_id 跨 2026W1 / 2026W1_strat；保留 crawled_at 较新（strat）",
+      "removed": 81,
+      "remaining": 4000,
+      "evidence": "见 removed_records.csv"
+    },
+    {
+      "stage": "older_than_cutoff",
+      "rule": "publish_date 早于 2025-12-04",
+      "removed": 1,
+      "remaining": 3999,
+      "evidence": "mohrss:73445070, 2025-03-04"
+    },
+    {
+      "stage": "record_id_overlap_w1_w2",
+      "rule": "实习僧 W1/W2 同 record_id；保留 W2 本次采集",
+      "removed": 18,
+      "remaining": 3981,
+      "evidence": "见 record_id_overlap.csv"
+    },
+    {
+      "stage": "business_key_duplicate",
+      "rule": "统一 business_key（含城市去市后缀）重复；140 组",
+      "removed": 178,
+      "remaining": 3803,
+      "evidence": "见 dedup_removed.csv"
+    }
+  ],
+  "history_funnel": [
+    {
+      "stage": "raw_history_2026-12",
+      "rows": 54
+    },
+    {
+      "stage": "history_recent_1y(year>=2026)",
+      "rows": 18
+    },
+    {
+      "stage": "excluded history(year<2026)",
+      "rows": 36
+    }
+  ],
+  "assertions": {
+    "raw_jobs_total": 4127,
+    "removed_total": 324,
+    "kept_dedup": 3803,
+    "conservation_3803+324=4127": true,
+    "jobs_full_3981_minus_business_duplicates_178": true,
+    "history_18+36=54": true,
+    "old_processed_dedup_3804_to_new_3803": {
+      "removed": [
+        "mohrss:81850947"
+      ],
+      "kept": "mohrss:81850945"
+    },
+    "dedup_groups": 140,
+    "dedup_removed": 178,
+    "removed_stage_counts": {
+      "business_key_duplicate": 178,
+      "mohrss_cross_batch_same_job_id": 81,
+      "older_than_cutoff": 1,
+      "raw_archive_validation_salary_hi_zero": 46,
+      "record_id_overlap_w1_w2": 18
+    }
+  },
+  "evidence_files": [
+    "data/processed/removed_records.csv",
+    "data/processed/dedup_removed.csv",
+    "data/processed/dedup_exceptions.csv",
+    "data/processed/record_id_overlap.csv",
+    "data/processed/city_total.csv"
+  ]
+}

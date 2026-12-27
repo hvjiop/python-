@@ -316,14 +316,15 @@ def wave_metrics(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
 def chart8_two_wave(df: pd.DataFrame) -> pd.DataFrame:
     """W1 vs 2026-12：只比较 shixiseng 两期，口径完全一致。
 
-    输出列：metric,wave1_value,wave2_value,change_abs,change_rate,change_unit,n1,n2,note。
+    输出列：metric,wave1_value,wave2_value,change_abs,change_rate,change_unit,unit,n1,n2,note。
     契约：
       - change_abs = wave2_value - wave1_value（原生单位；占比类为百分点 pp）。
       - 占比类：change_rate 同为百分点变化（change_unit="pp"），note 另给相对变化 %。
       - 数值类：change_rate = 相对变化 %（change_unit="relative_pct"）。
+      - unit 为指标原生单位（个 / 元/天 / % / 个/岗），change_unit 为变化量口径。
     """
     cols = ["metric", "wave1_value", "wave2_value", "change_abs", "change_rate",
-            "change_unit", "n1", "n2", "note"]
+            "change_unit", "unit", "n1", "n2", "note"]
     w1 = df[df["source"] == "shixiseng_2026W1"]
     w2 = df[df["source"] == "shixiseng_2026-12"]
     if not len(w1) or not len(w2):
@@ -359,7 +360,8 @@ def chart8_two_wave(df: pd.DataFrame) -> pd.DataFrame:
             "metric": metric, "wave1_value": a, "wave2_value": b,
             "change_abs": round(float(b) - float(a), 2),
             "change_rate": _relative_change(float(a), float(b)),
-            "change_unit": "relative_pct", "n1": int(n1), "n2": int(n2), "note": note,
+            "change_unit": "relative_pct", "unit": unit,
+            "n1": int(n1), "n2": int(n2), "note": note,
         })
 
     def add_share(metric, a, b, n1, n2, note=""):
@@ -367,7 +369,7 @@ def chart8_two_wave(df: pd.DataFrame) -> pd.DataFrame:
         rel = _relative_change(float(a), float(b))
         rows.append({
             "metric": metric, "wave1_value": a, "wave2_value": b,
-            "change_abs": pp, "change_rate": pp, "change_unit": "pp",
+            "change_abs": pp, "change_rate": pp, "change_unit": "pp", "unit": "%",
             "n1": int(n1), "n2": int(n2),
             "note": (note + f"；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 {rel:.2f}%").lstrip("；"),
         })
@@ -1045,7 +1047,7 @@ def main(argv: list[str] | None = None) -> int:
         "chart7": ("chart7_kaoyan_line.csv", ["year", "subject", "type_a", "type_b"]),
         "chart8": ("chart8_two_wave_compare.csv", [
             "metric", "wave1_value", "wave2_value", "change_abs", "change_rate",
-            "change_unit", "n1", "n2", "note"]),
+            "change_unit", "unit", "n1", "n2", "note"]),
         "chart9": ("chart9_source_trend.csv", [
             "source", "batch", "n_jobs", "n_monthly", "monthly_mean", "monthly_median",
             "n_daily", "daily_mean", "daily_median"]),

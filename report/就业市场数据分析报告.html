@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>就业市场数据分析报告</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: #1f2937; background: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "SimSun", sans-serif;
+  font-size: 10.5pt; line-height: 1.85;
+}
+.cover {
+  height: 385mm; padding: 38mm 24mm 20mm; position: relative;
+  background: linear-gradient(160deg, #0b1f33 0%, #12304a 58%, #0e5a6b 100%);
+  color: #f4f7fb; page-break-after: always;
+}
+.cover-eyebrow { font-size: 11pt; letter-spacing: 2px; color: #7dd3fc; margin-bottom: 18mm; }
+.cover-title { font-size: 34pt; font-weight: 800; margin: 0 0 5mm; letter-spacing: 1px; color: #fff; }
+.cover-sub { font-size: 14pt; color: #cfe8f5; line-height: 1.7; }
+.cover-rule { width: 32mm; height: 3px; background: #22d3ee; margin: 12mm 0 11mm; }
+.cover-meta { border-collapse: collapse; width: 100%; font-size: 10pt; table-layout: auto; }
+.cover-meta td { padding: 3.2mm 2mm; border-bottom: 1px solid rgba(255,255,255,.16); vertical-align: top; background: transparent !important; color: #f4f7fb; border-left: none; border-right: none; border-top: none; }
+.cover-meta tr:nth-child(even) td { background: transparent !important; }
+.cover-meta td:first-child { width: 26mm; color: #7dd3fc; white-space: nowrap; }
+.cover-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 22mm; }
+.cover-highlights > div { border: 1px solid rgba(125,211,252,.35); background: rgba(255,255,255,.06); border-radius: 4px; padding: 4mm 4mm 3.5mm; }
+.cover-highlights b { display: block; font-size: 19pt; color: #22d3ee; margin-bottom: 2mm; letter-spacing: .5px; }
+.cover-highlights span { display: block; font-size: 8.5pt; color: #d7ecf7; line-height: 1.65; }
+.cover-foot { position: absolute; left: 24mm; right: 24mm; bottom: 18mm; font-size: 9pt; color: #cfe8f5; line-height: 1.8; }
+.cover code { color: #a5f3fc; background: rgba(255,255,255,.08); padding: 0 3px; border-radius: 3px; }
+.toc { padding: 12mm 16mm 8mm; page-break-after: always; }
+.toc h2 { border: none; margin: 0 0 6mm; padding: 0; font-size: 18pt; color: #0b1f33; page-break-before: avoid; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; margin: 3.2mm 0; font-size: 11pt; border-bottom: 1px dotted #cbd5e1; padding-bottom: 1.6mm; }
+.toc li .t { color: #1e293b; }
+.toc li .p { margin-left: auto; color: #0e7490; font-weight: 700; }
+.content { padding: 0; }
+.content > h1:first-child { display: none; }
+h2 {
+  font-size: 16pt; color: #0b1f33; margin: 0 0 5mm; padding: 2mm 0 2.5mm;
+  border-bottom: 2px solid #0e7490; page-break-before: always; page-break-after: avoid;
+}
+h3 { font-size: 12.5pt; color: #0e7490; margin: 6mm 0 2.5mm; page-break-after: avoid; }
+p { margin: 2.2mm 0; text-align: justify; }
+strong { color: #0b1f33; }
+a { color: #0e7490; text-decoration: none; }
+ul, ol { margin: 2mm 0 2.5mm; padding-left: 7mm; }
+li { margin: 1.1mm 0; }
+code { background: #eef2f6; color: #0f172a; padding: 0.4mm 1.2mm; border-radius: 2px; font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; word-break: break-all; }
+pre { background: #0f172a; color: #e2e8f0; padding: 3.5mm 4mm; border-radius: 3px; font-size: 9pt; line-height: 1.6; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9pt; page-break-inside: avoid; table-layout: fixed; }
+th, td { border: 1px solid #cbd5e1; padding: 1.7mm 2mm; vertical-align: top; text-align: left; word-break: break-word; overflow-wrap: anywhere; }
+th { background: #eef6fa; color: #0b1f33; font-weight: 700; }
+tr:nth-child(even) td { background: #f8fafc; }
+figure { margin: 4mm 0 3mm; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #d7e1ea; border-radius: 3px; }
+figure.chart img { width: 78%; }
+figure + p em, p em { color: #64748b; font-size: 9pt; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 6mm 0; }
+blockquote { margin: 3mm 0; padding: 2.5mm 4mm; border-left: 3px solid #0e7490; background: #f0f9ff; color: #334155; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-eyebrow">Python 数据分析与可视化 · 课程大作业</div>
+  <h1 class="cover-title">就业市场数据分析报告</h1>
+  <div class="cover-sub">基于 3,803 条招聘岗位的区域薪资、技能需求与双期变化分析</div>
+  <div class="cover-rule"></div>
+  <table class="cover-meta">
+    <tr><td>课程名称</td><td>Python 数据分析与可视化（6 周）</td></tr>
+    <tr><td>选题方向</td><td>A：区域就业市场与薪资竞争力分析</td></tr>
+    <tr><td>团队角色</td><td>A 项目经理 &amp; 数据架构　·　B 数据采集工程师<br>·　C 数据清洗与分析工程师　·　D 可视化与前端工程师</td></tr>
+    <tr><td>数据基线</td><td>clean_data.csv 3,803 行 × 59 列；历史记录 54 条；城市 105 座</td></tr>
+    <tr><td>报告版本</td><td>v1.0（对应接口契约 v2.0，2026-12-27）</td></tr>
+    <tr><td>配套交付</td><td>离线大屏 HTML · FastAPI 联动看板 · 答辩 PPT · AI 协作日志 · 数字对账表</td></tr>
+  </table>
+  <div class="cover-highlights">
+    <div><b>+28.6%</b><span>硕士较本科实习日薪中位溢价<br>225 vs 175 元/天</span></div>
+    <div><b>20.33%</b><span>“人工智能”技能提及率<br>773 次 / 多标签口径</span></div>
+    <div><b>+49.68%</b><span>双期岗位数变化（描述性）<br>785 → 1,175 条</span></div>
+  </div>
+  <div class="cover-foot">
+    说明：本报告所有指标均来自 <code>data/clean/clean_data.csv</code> 与 <code>data/clean/agg/</code>，
+    口径以 <code>docs/数字对账表.md</code> 为唯一准绳，全文可经 <code>run_all.ps1 -SkipCrawl</code> 离线复现。
+  </div>
+</section>
+
+<section class="toc">
+  <h2>目　录</h2>
+  <ol><li><span class="t">摘要</span><span class="p">3</span></li>
+<li><span class="t">1 选题背景与问题定义</span><span class="p">4</span></li>
+<li><span class="t">2 数据来源与采集方法</span><span class="p">5</span></li>
+<li><span class="t">3 数据清洗、质控与口径</span><span class="p">6</span></li>
+<li><span class="t">4 可视化设计与交互</span><span class="p">8</span></li>
+<li><span class="t">5 九图逐图解读</span><span class="p">11</span></li>
+<li><span class="t">6 综合洞察与建议</span><span class="p">16</span></li>
+<li><span class="t">7 局限性声明</span><span class="p">17</span></li>
+<li><span class="t">8 结论</span><span class="p">18</span></li>
+<li><span class="t">附录 A　复现与校验</span><span class="p">19</span></li>
+<li><span class="t">附录 B　数据与代码索引</span><span class="p">20</span></li>
+<li><span class="t">附录 C　团队分工与致谢</span><span class="p">21</span></li></ol>
+</section>
+<main class="content">
+<h2>摘要</h2>
+<p>本项目围绕“区域就业市场与薪资竞争力”主题，采集并整理实习僧实习岗位、中国公共招聘网全职岗位与公开考学历史数据，构建了从数据采集、清洗质控、统计分析到交互可视化的可复现流水线。最终清洗数据包含 <strong>3,803 条岗位</strong>（实习日薪 1,768 条、全职月薪 1,843 条、面议 191 条、未知 1 条）和 <strong>54 条历史记录</strong>，覆盖 <strong>105 座城市</strong>；共生成 <strong>9 张交互图表</strong>与 <strong>4 张核心 KPI 卡</strong>，并提供离线单文件大屏与 FastAPI 联动看板两种交付形态。</p>
+<p>主要发现：<strong>（1）学历溢价明显</strong>——实习日薪中位数硕士 225 元/天、本科 175 元/天，硕士较本科高 50 元/天（+28.6%）；<strong>（2）AI 技能需求居首</strong>——技能词频中“人工智能”出现 773 次（占全部岗位 20.33%，多标签口径），大模型 244 次；AI 相关岗位宽口径占比 22.43%（853/3,803）；<strong>（3）实习经验要求差异不显著</strong>——在校/实习均值 201.29 元/天（n=122）与经验优先 196.44 元/天（n=221）差异 p=0.68；<strong>（4）地域集中且月薪样本偏湖北</strong>——省份岗位数前三为湖北 908、上海 678、北京 569（地图合计 3,793，不含全国/香港 10 条），月薪 Top10 城市中 9 城位于湖北，仅作样本内描述；<strong>（5）双期对比呈“放量、降价、技能标签收敛”</strong>——W1 归档 785 条到 W2 新采集 1,175 条，岗位数 +49.68%、日薪均值 −9.49%、AI 岗位占比 +0.89 个百分点（pp）、Python 技能占比 −16.06pp、平均技能数 −28.14%，但两期并非同一岗位面板追踪，仅作描述性比较。</p>
+<p>报告同时如实披露当前工程与数据局限：原始采集证据链（manifest/日志/截屏）尚未完整入库、<code>source_url</code> 仅覆盖 51.5%（公共招聘网全部为空）、46 行描述存在十六进制转义残留、WebSocket 看板为演示原型而非真实流计算、中国地图与词云插件许可存在待补项。所有数字口径以 <code>docs/数字对账表.md</code> 为唯一准绳，可通过 <code>run_all.ps1 -SkipCrawl</code> 在离线环境复现。</p>
+<p><strong>关键词</strong>：就业市场；薪资分析；技能需求；双期对比；数据可视化；可复现分析</p>
+<hr />
+<h2>1 选题背景与问题定义</h2>
+<h3>1.1 背景</h3>
+<p>高校毕业生与实习求职者面临双向信息不对称：一方面岗位数量与技能要求变化快，另一方面薪资、学历与经验回报难以从零散招聘信息中直观判断。Python 数据分析与可视化课程要求完成“采集—清洗—分析—可视化—报告”的完整闭环，因此本项目选择公开可得的招聘岗位与考学数据，回答以下问题：</p>
+<ol>
+<li>不同学历、城市、经验要求下，实习/全职岗位薪资水平与分布如何？</li>
+<li>城市与行业的岗位密度有何差异？技能需求的高频词是什么？</li>
+<li>AI 相关岗位与技能需求在近期数据中处于什么位置？</li>
+<li>两期采集窗口之间，岗位数量、薪资与技能标签发生了什么变化？</li>
+<li>上述结论在现有数据下有哪些必须说明的边界与局限？</li>
+</ol>
+<h3>1.2 分析对象与范围</h3>
+<ul>
+<li><strong>空间范围</strong>：以中国大陆省级行政区与主要城市为主；清洗后有效城市 105 座；省份地图 31 个省（不含全国/香港记录 10 条）。</li>
+<li><strong>岗位范围</strong>：实习岗位（日薪，来自实习僧）与全职岗位（月薪，来自中国公共招聘网归档）；<strong>日薪与月薪分开展示、绝不混算</strong>。</li>
+<li><strong>时间范围</strong>：采集截止日 2025-12-04；含 2026W1 归档（785 条实习、1,040 条公共招聘 W1、803 条公共招聘分层）与 2026-12 新采集（1,175 条实习）；历史数据 54 条（近一年 18 条）。</li>
+<li><strong>因果边界</strong>：本项目为观察性、描述性分析，不用于推断因果，也不用于个体求职/招聘决策。</li>
+</ul>
+<hr />
+<h2>2 数据来源与采集方法</h2>
+<h3>2.1 来源构成</h3>
+<table>
+<thead>
+<tr>
+  <th>来源</th>
+  <th style="text-align:right">原始/采集规模</th>
+  <th style="text-align:right">清洗后条数</th>
+  <th>关键字段与局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>实习僧（shixiseng_2026-12 新采集）</td>
+  <td style="text-align:right">1,200 原始（去重/筛选后进入）</td>
+  <td style="text-align:right">1,175</td>
+  <td>含 <code>source_url</code>、<code>publish_date</code>、技能/描述；单线程采集、随机延时</td>
+</tr>
+<tr>
+  <td>实习僧 W1 归档（shixiseng_2026W1）</td>
+  <td style="text-align:right">785</td>
+  <td style="text-align:right">785</td>
+  <td>双期对比的基期样本；<code>publish_date</code> 全部缺失</td>
+</tr>
+<tr>
+  <td>公共招聘网 W1（mohrss_2026W1）</td>
+  <td style="text-align:right">1,040</td>
+  <td style="text-align:right">1,040</td>
+  <td>月薪岗；<code>source_url</code>、<code>publish_date</code> 为空；学历字段不可用（记为“未标注”）</td>
+</tr>
+<tr>
+  <td>公共招聘网分层（mohrss_2026W1_strat）</td>
+  <td style="text-align:right">803</td>
+  <td style="text-align:right">803</td>
+  <td>同上，用于补充月薪样本</td>
+</tr>
+<tr>
+  <td>历史数据（考研国家线等）</td>
+  <td style="text-align:right">54（近一年 18）</td>
+  <td style="text-align:right">54</td>
+  <td>用于宏观竞争参照</td>
+</tr>
+<tr>
+  <td><strong>合计（岗位）</strong></td>
+  <td style="text-align:right">流水线合并 <strong>3,981</strong></td>
+  <td style="text-align:right"><strong>3,803</strong></td>
+  <td>去重剔除 178 条；processed dedup 3,804 与 clean 3,803 差 1 条已定位（<code>mohrss:81850947</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 采集方法</h3>
+<ul>
+<li>入口脚本：<code>spider.py</code>（实习僧岗位、公考/考研历史数据、公共招聘网逻辑；公共招聘网归档数据位于 <code>_archive/prototype/data/</code>）。</li>
+<li>采集控制：公开页面请求，单线程避免高压访问；UA 伪装、每次请求 1.0–1.8 秒随机延时、失败重试；不绕过登录/验证码，不使用代理池，不采集个人简历信息。</li>
+<li>原始文件：<code>data/raw_jobs.csv</code>（1,200 条实习僧）、<code>data/raw_history.csv</code>（54 条）；流水线中间产物在 <code>data/processed/</code>。</li>
+<li><strong>如实说明</strong>：旧版 README 宣称已有的 raw manifest、<code>crawl_config.json</code>、<code>logs/requests.jsonl</code> 与 10 张抽样截屏当前实际缺失/未入库（<code>logs/</code> 被 <code>.gitignore</code> 排除且仅有 <code>.gitkeep</code>），属于 B-01 整改项；本报告不再沿用该不实声明。<code>source_url</code> 覆盖率仅 51.5%（1,960/3,803），公共招聘网 1,843 条全部无 URL。</li>
+</ul>
+<h3>2.3 数据合规与隐私</h3>
+<ul>
+<li>仅采集公开招聘岗位信息，不涉及求职者个人简历/联系方式；<code>python tools/pii_scan.py</code> 对 raw 与 clean 的 18 个字段组合按手机号/邮箱/18 位身份证正则扫描，结果 <strong>0 命中</strong>（详见 <code>docs/PII扫描报告.md</code>）。</li>
+<li>数据仅用于课程学习与答辩，不用于商业转售；原始数据版权归原发布方所有；项目自写代码/文档为 MIT 许可，第三方组件与地图许可见 <code>THIRD_PARTY_LICENSES.md</code> 与 <code>docs/合规与版权声明.md</code>。</li>
+</ul>
+<hr />
+<h2>3 数据清洗、质控与口径</h2>
+<h3>3.1 清洗流程</h3>
+<p>一键流水线 <code>run_all.ps1 -SkipCrawl</code> 依次执行 11 步：</p>
+<p><code>qc.py</code>（字段/去重/薪资异常/真实性抽样）→ <code>build_sqlite.py</code>（构建 <code>data/processed/recent_1y.db</code>）→ <code>organize_recent_data.py --cutoff 2025-12-04</code>（近一年筛选与去重）→ <code>format_data_tables.py</code>（中文格式化表）→ <code>verify_data_integrity.py</code>（25 项完整性校验与 SHA256 MANIFEST）→ <code>src/clean/clean.py</code>（清洗与派生字段）→ <code>src/analysis/stats.py</code>（9 个图表聚合 + KPI）→ <code>build_dashboard</code>（生成离线大屏与 9 张单图）→ <code>verify_contract.py</code>（契约校验 54 项）→ <code>compileall</code> → <code>unittest</code>（10 项回归测试）。</p>
+<p>清洗模块为 <code>src/clean/clean.py</code>（词典在 <code>dicts.py</code>，规则说明在 <code>docs/rules.md</code>）。核心处理包括：</p>
+<ol>
+<li><strong>去重与筛选</strong>：按 <code>record_id</code>/业务键去重，合并 4 个来源批次；剔除无效/重复记录后得到 3,803 行。</li>
+<li><strong>薪资解析与分型</strong>：将薪资文本解析为 <code>salary_mid</code>（实习日薪为元/天，全职月薪为元/月），并标注 <code>salary_type ∈ {daily, monthly, negotiable, unknown}</code>；统计时按类型分别计算，面议与未知不进入薪资统计。</li>
+<li><strong>派生字段</strong>：<code>education_std</code>（学历规范化）、<code>city_std</code>/<code>province_std</code>（城市/省份规范化）、<code>exp_level</code>（在校/实习、经验优先等）、<code>job_category</code>、<code>is_ai_related</code>（AI 词表宽口径）、技能词典标签等，最终形成 59 列。</li>
+<li><strong>异常标记</strong>：生成 <code>data/clean/anomaly_list.csv</code>（3 行汇总标记），保留异常但可追溯，不静默删除。</li>
+</ol>
+<h3>3.2 数据质量画像</h3>
+<table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>指标</th>
+  <th style="text-align:right">结果</th>
+  <th>处理/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>规模</td>
+  <td>clean 行列</td>
+  <td style="text-align:right">3,803 × 59</td>
+  <td>唯一分析源</td>
+</tr>
+<tr>
+  <td>薪资类型</td>
+  <td>monthly / daily / negotiable / unknown</td>
+  <td style="text-align:right">1,843 / 1,768 / 191 / 1</td>
+  <td>日/月薪分型统计；面议/未知不参与均值/中位</td>
+</tr>
+<tr>
+  <td>城市</td>
+  <td>有效城市数</td>
+  <td style="text-align:right">105 座</td>
+  <td>剔除空/未知/不限</td>
+</tr>
+<tr>
+  <td>学历</td>
+  <td>未标注 / 本科 / 不限 / 硕士 / 大专 / 博士</td>
+  <td style="text-align:right">1,843 / 1,208 / 390 / 205 / 156 / 1</td>
+  <td>“未标注”全部来自公共招聘网，非真实缺失；图①只用日薪样本</td>
+</tr>
+<tr>
+  <td>来源分布</td>
+  <td>shixiseng_2026-12 / mohrss_W1 / mohrss_strat / shixiseng_W1</td>
+  <td style="text-align:right">1,175 / 1,040 / 803 / 785</td>
+  <td>来源可用作分组字段</td>
+</tr>
+<tr>
+  <td>缺失</td>
+  <td><code>publish_date</code> 缺失</td>
+  <td style="text-align:right">785 行（20.64%）</td>
+  <td>全部为 W1 归档，双期仅作描述性比较</td>
+</tr>
+<tr>
+  <td>缺失</td>
+  <td><code>job_category</code> 缺失</td>
+  <td style="text-align:right">51.8%</td>
+  <td>行业图仅用可得样本，不做全国推断</td>
+</tr>
+<tr>
+  <td>缺失</td>
+  <td><code>source_url</code> 非空率</td>
+  <td style="text-align:right">51.5%</td>
+  <td>仅 shixiseng 有，mohrss 全空</td>
+</tr>
+<tr>
+  <td>编码污染</td>
+  <td>描述含十六进制转义（如 <code>xff0c;</code>）</td>
+  <td style="text-align:right">46 行（<code>xff0c;</code> 20 行）</td>
+  <td>已登记 B-02/C-02，需在清洗层统一修复</td>
+</tr>
+<tr>
+  <td>时间格式</td>
+  <td><code>collected_at</code> 含 <code>T</code> / 空格格式</td>
+  <td style="text-align:right">2,628 / 1,175</td>
+  <td>已登记 C-02 统一 ISO 8601</td>
+</tr>
+<tr>
+  <td>去重对账</td>
+  <td>raw 3,981 → processed dedup 3,804 → clean 3,803</td>
+  <td style="text-align:right">差 178 / 1</td>
+  <td>对外统一 3,803；1 行差值为 <code>mohrss:81850947</code>，去重主键规范待 B-03/C-02 统一</td>
+</tr>
+<tr>
+  <td>契约校验</td>
+  <td><code>verify_contract.py</code></td>
+  <td style="text-align:right">54 通过 / 0 失败</td>
+  <td>含 chart8 单位、chart5 3,793+10=3,803</td>
+</tr>
+<tr>
+  <td>完整性校验</td>
+  <td><code>verify_data_integrity.py</code></td>
+  <td style="text-align:right">25 PASS / fatal=0 / 已知异常 2</td>
+  <td>2 行薪资异常保留并标记</td>
+</tr>
+<tr>
+  <td>回归测试</td>
+  <td><code>unittest</code></td>
+  <td style="text-align:right">10 项通过</td>
+  <td>数据形状、KPI、agg、大屏、API、WS 首帧</td>
+</tr>
+<tr>
+  <td>PII 扫描</td>
+  <td>手机/邮箱/身份证</td>
+  <td style="text-align:right">0 命中</td>
+  <td>18 个字段组合</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 关键口径规则</h3>
+<ul>
+<li><strong>R1 样本总量</strong>：所有占比/总量默认以清洗后 3,803 条岗位为分母（除图①按日薪样本、图⑤地图剔除规则、图⑥技能多标签口径外）。</li>
+<li><strong>R2 薪资分型</strong>：日薪（元/天）与月薪（元/月）绝不换算、绝不合并求均值；薪资面议 191 条、未知 1 条不参与薪资统计。</li>
+<li><strong>R3 双期变化单位</strong>：相对变化率（<code>relative_pct</code>）标注 <code>%</code>；比例差（<code>pp</code>）标注 <code>pp</code>，两者不得混写。图⑧中岗位数/均薪/中位/平均技能数为 <code>%</code>，AI 岗位占比/AI 技能占比/Python 占比/一线占比为 <code>pp</code>。</li>
+<li><strong>R4 地图剔除</strong>：<code>province_std</code> 为“全国”7 条、“香港”3 条不在地图省级口径内，合计剔除 10 条，地图合计 3,793 = 3,803 − 10。</li>
+<li><strong>R5 技能多标签</strong>：同一岗位可命中多个技能，<code>ratio = freq / 3,803 × 100%</code>，各技能占比之和可大于 100%，不可相加当“互斥占比”。</li>
+<li><strong>R6 AI 宽口径</strong>：<code>is_ai_related=1</code> 表示岗位名/描述/技能标签命中 AI 词表（含“人工智能、大模型、机器学习、算法”等），853/3,803=22.43%；该口径尚未完成 Precision/Recall 人工验证（待 C-04）。</li>
+<li><strong>R7 图表聚合唯一源</strong>：报告、大屏、PPT 中所有图数据来自 <code>data/clean/agg/*.csv</code> 与 <code>kpi_cards.csv</code>；顶栏与 KPI 同源动态生成。</li>
+</ul>
+<hr />
+<h2>4 可视化设计与交互</h2>
+<h3>4.1 大屏整体</h3>
+<p><img src="screenshots/%E5%A4%A7%E5%B1%8F%E5%85%A8%E8%A7%88.png" alt="大屏全览" /></p>
+<p><em>图 0　离线单文件大屏全览（2026-12-27 重建截图，1600×1500；顶栏显示 3,803 条岗位、105 座城市、54 条历史；九图完整，散点与词云正常渲染）</em></p>
+<ul>
+<li><strong>交付形态 1（离线大屏）</strong>：<code>report/就业市场分析大屏.html</code>，约 1.76 MB，内嵌 ECharts、词云插件、中国地图与全部数据，断网可打开；为课程展示与答辩的主视图。</li>
+<li><strong>交付形态 2（程序版联动）</strong>：FastAPI + 前端静态页（<code>src/dashboard/app.py</code> + <code>static/index.html</code>），支持城市/学历/岗位类别/AI 相关筛选联动与图表动态刷新；接口 <code>/api/filters</code>、<code>/api/filter</code>、<code>/api/charts</code>、<code>/api/kpi</code>、<code>/ws/realtime</code>。其中 <code>/ws/realtime</code> 当前为<strong>演示原型</strong>（每秒重读 CSV 并对岗位数做 ±3 随机抖动），<strong>不是真实流式计算</strong>，已在契约与答辩中如实说明；真实流计算引擎待 C-06/D-02。</li>
+<li><strong>交互组件</strong>：9 图均含 Tooltip 与 Toolbox（数据视图/保存图片/还原）；图④⑤含 VisualMap 连续色带；图⑦含 DataZoom 缩放；图①③⑦含图例；程序版提供多维筛选联动。</li>
+</ul>
+<h3>4.2 图表清单与对应问题</h3>
+<table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>图表类型</th>
+  <th>对应问题</th>
+  <th>主要交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>①</td>
+  <td>柱状图（均值+中位双系列）</td>
+  <td>不同学历实习日薪差异</td>
+  <td>Tooltip/图例/数据视图</td>
+</tr>
+<tr>
+  <td>②</td>
+  <td>箱线图（p10/25/50/75/90）</td>
+  <td>主要城市实习日薪分布差异</td>
+  <td>Tooltip/数据视图</td>
+</tr>
+<tr>
+  <td>②b</td>
+  <td>箱线图（p10/25/50/75/90）</td>
+  <td>月薪样本城市分布（Top10，9 城湖北）</td>
+  <td>Tooltip/数据视图</td>
+</tr>
+<tr>
+  <td>③</td>
+  <td>散点图（抖动+分组均值线）</td>
+  <td>经验要求与实习日薪是否相关</td>
+  <td>Tooltip/图例</td>
+</tr>
+<tr>
+  <td>④</td>
+  <td>热力图 + VisualMap</td>
+  <td>城市×行业岗位密度</td>
+  <td>VisualMap/Tooltip</td>
+</tr>
+<tr>
+  <td>⑤</td>
+  <td>中国地图 choropleth + VisualMap</td>
+  <td>省级岗位分布</td>
+  <td>VisualMap/Tooltip</td>
+</tr>
+<tr>
+  <td>⑥</td>
+  <td>词云（Top50）</td>
+  <td>高频技能需求</td>
+  <td>Tooltip</td>
+</tr>
+<tr>
+  <td>⑦</td>
+  <td>折线图 + DataZoom</td>
+  <td>2025→2026 考研国家线变化</td>
+  <td>DataZoom/Tooltip</td>
+</tr>
+<tr>
+  <td>⑧</td>
+  <td>横向柱状（红涨绿跌，%/pp 分标）</td>
+  <td>两期采集窗口变化对比</td>
+  <td>Tooltip/数据视图</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5 九图逐图解读</h2>
+<h3>5.1 图① 学历 × 实习日薪：硕士较本科中位溢价 28.6%</h3>
+<figure class="chart"><img src="screenshots/fig_chart1.png" alt="图1 学历与实习日薪"></figure>
+
+<ul>
+<li><strong>数据</strong>：日薪样本，四类学历共 n=1,767（另有 1 条博士未入 4 类展示）：大专均值 158.57 / 中位 150（n=135）、本科 197.13 / 175（n=1,108）、硕士 259.81 / 225（n=183）、不限 186.29 / 165（n=341）。</li>
+<li><strong>发现</strong>：硕士中位数 225 元/天，较本科 175 元/天高 <strong>50 元/天（+28.6%）</strong>；均值差 62.68 元/天；学历梯度在实习市场已经显现。但“不限”学历均值 186.29 元/天接近本科，说明部分岗位更看技能/岗位类别而非学历。</li>
+<li><strong>解释与边界</strong>：本科样本占比 62.7%（1,108/1,767），硕博样本量较小；不同学历对应的岗位类别（如技术/算法 vs 运营/支持）未控制，不能把差异全部归因于学历本身。</li>
+</ul>
+<h3>5.2 图② / ②b 城市 × 薪资分布：日薪看一线，月薪样本偏湖北</h3>
+<figure class="chart"><img src="screenshots/fig_chart2.png" alt="图2 城市实习日薪箱线图"></figure>
+
+<ul>
+<li><strong>日薪（图②，daily）</strong>：样本 Top8 城市为上海 589（中位 175）、北京 470（200）、广州 113（150）、深圳 109（200）、杭州 86（145）、成都 82（150）、南京 61（165）、苏州 44（150）。北京、深圳中位最高（200 元/天），但上须（p90）上海 300、广州 395、杭州 375 显示头部岗位拉高；上海样本量最大，中位数 175 元/天。</li>
+<li><strong>读数提醒</strong>：箱线使用 p10/p25/p50/p75/p90 五数（非 min/max），p90 以上极值会被截断，尾部信息见 CSV。</li>
+</ul>
+<figure class="chart"><img src="screenshots/fig_chart2b.png" alt="图2b 城市全职月薪箱线图"></figure>
+
+<ul>
+<li><strong>月薪（图②b，monthly）</strong>：Top10（按样本量）为荆州 314（p50=4,500）、黄冈 91（6,000）、襄阳 81（4,500）、武汉 65（6,000）、黄石 58（6,000）、宜昌 55（5,250）、恩施 54（3,500）、孝感 52（6,000）、十堰 47（4,500）、南昌 40（5,250）；<strong>其中 9 城位于湖北</strong>，仅 1 城（南昌）为省外。</li>
+<li><strong>边界</strong>：该月薪样本受公共招聘网归档地域覆盖影响，<strong>只能描述样本内城市差异，不能外推为全国城市月薪排名</strong>；KPI “全职平均月薪 5,807.23 元/月（n=1,843）”同样是该批样本的均值，不代表全国全职薪资水平。</li>
+</ul>
+<h3>5.3 图③ 经验 × 实习日薪：差异不显著</h3>
+<figure class="chart"><img src="screenshots/fig_chart3.png" alt="图3 经验与实习日薪散点图"></figure>
+
+<ul>
+<li><strong>数据</strong>：有经验标注的日薪样本 n=343：在校/实习 122 条，均值 201.29 元/天；经验优先 221 条，均值 196.44 元/天；置换检验 p=0.68（图③副标题与 <code>docs/统计结论.md</code>）。</li>
+<li><strong>发现</strong>：两组均值差仅 4.85 元/天，分布高度重叠且 p 远大于 0.05，<strong>没有统计显著差异</strong>；实习市场对“经验优先”的定价溢价并不明显，可能因为实习经验要求本身较弱、或两组岗位构成不同。</li>
+<li><strong>建议</strong>：对实习求职者，与其纠结“无经验”，更应关注高溢价技能（人工智能、Python、数据分析等）与目标城市岗位供给。</li>
+</ul>
+<h3>5.4 图④ 城市 × 行业岗位密度：互联网/游戏/软件最密集</h3>
+<figure class="chart"><img src="screenshots/fig_chart4.png" alt="图4 城市行业岗位密度热力图"></figure>
+
+<ul>
+<li><strong>数据</strong>：按岗位数靠前城市与 8 个主要行业（互联网/游戏/软件、汽车/机械/制造、广告/传媒/公关/展览、金融/经济/投资/财会、教育/培训、企业服务/咨询、快消/百货/批发/零售、电子/通信/硬件）构成 76 格；最密组合为 <strong>北京-互联网 165、上海-互联网 107</strong>。</li>
+<li><strong>解释</strong>：一线城市在互联网/游戏/软件行业形成明显岗位集聚，第二梯队为北京/上海的电子通信、广告传媒与金融等；热力图颜色越亮岗位数越多。</li>
+<li><strong>边界</strong>：行业字段缺失 51.8%（主要来自公共招聘网），热力图仅展示可得细分样本的 Top 组合，不代表全行业就业结构。</li>
+</ul>
+<h3>5.5 图⑤ 省份岗位分布：湖北 908、上海 678、北京 569</h3>
+<figure class="chart"><img src="screenshots/fig_chart5.png" alt="图5 省份岗位分布中国地图"></figure>
+
+<ul>
+<li><strong>数据</strong>：31 省合计 3,793（剔除 <code>全国</code> 7 条与 <code>香港</code> 3 条）；TOP：湖北 908（23.88%）、上海 678、北京 569、广东 269、江苏 204、浙江 162、福建 131、四川 125、江西 123、安徽 102 等。</li>
+<li><strong>发现</strong>：岗位地域高度集中于直辖市与高教/产业大省；湖北以 908 居首，与月薪源以湖北岗位为主有关，属<strong>来源结构导致的偏高</strong>，不能解读为湖北岗位吸引力全国第一。</li>
+<li><strong>地图合规</strong>：当前中国地图数据仅用于课堂演示，不具公开出版/商业发布审图号；相关声明与缺口见 <code>docs/合规与版权声明.md</code>。</li>
+</ul>
+<h3>5.6 图⑥ 高频技能词云：人工智能 773 次居首</h3>
+<figure class="chart"><img src="screenshots/fig_chart6.png" alt="图6 高频技能词云"></figure>
+
+<ul>
+<li><strong>Top10（频次 / 占全部岗位比例，多标签口径）</strong>：人工智能 773（20.33%）、视频剪辑 449（11.81%）、Python 384（10.10%）、数据分析 364（9.57%）、测试 348（9.15%）、Excel 342（8.99%）、英语 276（7.26%）、市场营销 249（6.55%）、策划 246（6.47%）、大模型 244（6.42%）。</li>
+<li><strong>发现</strong>：AI 类技能（人工智能+大模型，合计 1,017 次）构成最醒目的需求簇；通用办公/数据能力（Python、数据分析、测试、Excel）与内容/营销技能（视频剪辑、市场营销、策划）并列。词频由岗位技能标签与描述文本规范化后统计，分母为 3,803 条岗位。</li>
+<li><strong>边界</strong>：属于词表/文本匹配的“提及率”，不是雇主对技能的因果定价；同一岗位多技能命中使占比之和 &gt;100%；词云仅展示 Top50，完整 60 项见 <code>chart6_skill_wordcloud.csv</code>。</li>
+</ul>
+<h3>5.7 图⑦ 考研国家线：9 涨 3 跌 2 平，哲学 321→326</h3>
+<figure class="chart"><img src="screenshots/fig_chart7.png" alt="图7 2025-2026考研国家线"></figure>
+
+<ul>
+<li><strong>数据</strong>：2025、2026 两年 14 个学科门类 A/B 类总分线（<code>chart7_kaoyan_line.csv</code> 共 28 行）。9 个学科上涨、3 个下降、2 个持平，变化均值 +1.5 分。</li>
+<li><strong>示例</strong>：哲学 A 类 321→326（+5）、历史学 336→341（+5）、文学 351→354（+3）、教育学 341→347（+6）、工学 260→264（+4）、农学 245→240（−5）、法学 323→321（−2）、管理学 333→332（−1）、交叉学科 266→266（持平）、军事学 260→260（持平）。</li>
+<li><strong>解释</strong>：高分学科（文学/历史/教育）与哲学普遍上调，农学、法学、管理小幅回落，反映竞争热度持续但学科分化；历史数据 54 条为宏观背景补充，五年趋势叙述见 <code>docs/统计结论.md</code>（本 CSV 仅落盘 2025/2026 两年，复现五年图需补数据）。</li>
+</ul>
+<h3>5.8 图⑧ 双期对比：岗位放量 +49.68%，日薪回落 −9.49%，Python 占比 −16.06pp</h3>
+<figure class="chart"><img src="screenshots/fig_chart8.png" alt="图8 双期对比"></figure>
+
+<table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th style="text-align:right">W1（2026W1 归档）</th>
+  <th style="text-align:right">W2（2026-12 新采集）</th>
+  <th style="text-align:right">变化</th>
+  <th>单位/口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>岗位数</td>
+  <td style="text-align:right">785</td>
+  <td style="text-align:right">1,175</td>
+  <td style="text-align:right">+390 / <strong>+49.68%</strong></td>
+  <td>相对变化率 <code>%</code></td>
+</tr>
+<tr>
+  <td>日薪均值</td>
+  <td style="text-align:right">210.19</td>
+  <td style="text-align:right">190.24</td>
+  <td style="text-align:right">−19.95 / <strong>−9.49%</strong></td>
+  <td>相对变化率 <code>%</code>，元/天</td>
+</tr>
+<tr>
+  <td>日薪中位数</td>
+  <td style="text-align:right">175</td>
+  <td style="text-align:right">165</td>
+  <td style="text-align:right">−10 / <strong>−5.71%</strong></td>
+  <td>相对变化率 <code>%</code>，元/天</td>
+</tr>
+<tr>
+  <td>AI 相关岗位占比</td>
+  <td style="text-align:right">41.66</td>
+  <td style="text-align:right">42.55</td>
+  <td style="text-align:right">+0.89 / <strong>+0.89pp</strong></td>
+  <td>百分点 <code>pp</code></td>
+</tr>
+<tr>
+  <td>人工智能技能占比</td>
+  <td style="text-align:right">35.80</td>
+  <td style="text-align:right">40.43</td>
+  <td style="text-align:right">+4.63 / <strong>+4.63pp</strong></td>
+  <td>百分点 <code>pp</code>，描述文本口径</td>
+</tr>
+<tr>
+  <td>Python 技能占比</td>
+  <td style="text-align:right">29.17</td>
+  <td style="text-align:right">13.11</td>
+  <td style="text-align:right">−16.06 / <strong>−16.06pp</strong></td>
+  <td>百分点 <code>pp</code>，描述文本口径</td>
+</tr>
+<tr>
+  <td>一线城市岗位占比</td>
+  <td style="text-align:right">74.27</td>
+  <td style="text-align:right">70.38</td>
+  <td style="text-align:right">−3.89 / <strong>−3.89pp</strong></td>
+  <td>百分点 <code>pp</code></td>
+</tr>
+<tr>
+  <td>平均技能数</td>
+  <td style="text-align:right">4.94</td>
+  <td style="text-align:right">3.55</td>
+  <td style="text-align:right">−1.39 / <strong>−28.14%</strong></td>
+  <td>相对变化率 <code>%</code>，描述文本口径</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>发现</strong>：W2 相比 W1 岗位量扩大近一半，同时平均日薪下降 9.49%、中位数下降 5.71%；技能标签上 AI 提及率继续上升（+4.63pp），Python 提及率大幅回落（−16.06pp），一线城市占比下降 3.89pp，描述文本平均技能数下降 28.14%。一种合理解释是 W2 样本更多来自非一线/中低薪岗位、技能描述更精简，但<strong>两期样本构成不同（非同一岗位面板），且 W1 无发布日期，不能据此断言薪资随时间下降或 Python 需求萎缩</strong>。</li>
+<li><strong>工程修正</strong>：旧版图表把 <code>pp</code> 与 <code>%</code> 混标为“变化率(%)”，本轮已在数据层拆分 <code>change_unit</code> 并在图⑧按 <code>%</code>/<code>pp</code> 分别标注，由契约校验锁定。</li>
+</ul>
+<hr />
+<h2>6 综合洞察与建议</h2>
+<h3>6.1 对求职者/学生</h3>
+<ol>
+<li><strong>学历仍是实习定价的显著分层因素</strong>：硕士较本科中位日薪高 28.6%；若以本科为基准，读研的短期机会成本需要结合目标行业岗位类别评估，不能只看学历溢价。</li>
+<li><strong>优先补齐高提及率技能</strong>：人工智能、Python、数据分析、测试、Excel 在岗位文本中高频出现；AI 相关岗位占比 22.43%（宽口径），但需注意词表口径未经人工精确率验证，且“提及率”不等于“必需率”。</li>
+<li><strong>城市选择需区分样本偏差</strong>：实习日薪上海/北京/深圳更高；月薪样本高度偏湖北，不能直接拿湖北月薪与其他省份比较。</li>
+</ol>
+<h3>6.2 对高校/就业指导</h3>
+<ol>
+<li>就业指导可按“技能簇”而非单一课程组织：AI/数据簇（人工智能、大模型、Python、数据分析、测试、Excel）与内容运营簇（视频剪辑、市场营销、策划）并列。</li>
+<li>对“经验优先”实习岗位，数据未显示显著薪资溢价（p=0.68），但求职指导仍应提示样本仅限有经验标注的 343 条日薪岗位，不能推广到全职招聘。</li>
+</ol>
+<h3>6.3 对项目团队/后续改进</h3>
+<ol>
+<li><strong>数据证据链</strong>：优先完成 B-01（raw manifest、请求日志、抽样截屏、crawl_config）、C-02（编码/时间/去重规则修复）、B-03（双期可比性定级与去重统一）。</li>
+<li><strong>分析深化</strong>：C-04 对 AI 词表做人工标注 Precision/Recall；C-03 扩展置信区间/效应量/多重比较；C-05 建设 SQLite 视图并固化查询。</li>
+<li><strong>可视化与实时性</strong>：C-06 实现真实滑动窗口/TPS/阈值告警/热词引擎，D-02 去除随机抖动并做回放/重连/心跳；D-06 补 2~3 分钟系统演示录屏。</li>
+</ol>
+<hr />
+<h2>7 局限性声明</h2>
+<ol>
+<li><strong>样本代表性有限</strong>：主源为实习僧公开实习岗位，全职月薪来自公共招聘网归档（地域集中湖北）；不能代表全国全行业全口径就业市场。</li>
+<li><strong>来源与时间戳缺口</strong>：<code>source_url</code> 仅 51.5%（公共招聘网全空），<code>publish_date</code> 缺失 20.64%（W1 全缺）；无法逐条回溯原页面，也无法按发布日期做严格时间序列。</li>
+<li><strong>数据质量待提升</strong>：46 行描述编码转义残留、<code>collected_at</code> 两种格式混用、<code>job_category</code> 缺失 51.8%、学历“未标注”1,843 条；部分问题会在清洗/展示中被放大。</li>
+<li><strong>多源去重差异 1 行</strong>：processed 去重 3,804 与 clean 3,803 差 <code>mohrss:81850947</code>，需统一主键规则；当前对外统一 3,803。</li>
+<li><strong>双期比较非面板因果</strong>：W1 与 W2 为不同采集窗口、不同样本构成，且 W1 无 <code>publish_date</code>；图⑧只作描述性对比，不能解释为同一批岗位变化或因果效应。</li>
+<li><strong>口径验证不足</strong>：AI 相关岗位占比（22.43%）为词典宽口径，尚未做人工精确率/召回率；技能占比为多标签提及率，非互斥比例；图①四类学历 n=1,767 未含 1 条博士。</li>
+<li><strong>工程与合规缺口</strong>：<code>/ws/realtime</code> 为演示原型（随机抖动），非真实流计算；中国地图仅课堂演示、缺审图号；echarts-wordcloud 原许可证文本未归档；这些事项已在任务书与合规声明中登记，不在本报告中宣称已完成。</li>
+</ol>
+<hr />
+<h2>8 结论</h2>
+<p>本项目完成了可复现的数据分析与可视化闭环：以 3,803 条清洗岗位与 54 条历史记录为基线，通过 9 张交互图表与 4 张 KPI 卡回答了学历、城市、经验、行业、技能与双期变化问题，并交付离线单文件大屏、FastAPI 联动看板、PDF 报告与答辩材料。核心结论——硕士较本科实习日薪中位溢价 28.6%、AI 技能“人工智能”提及率 20.33%、实习经验要求差异不显著（p=0.68）、月薪样本地域偏湖北、双期岗位 +49.68% 而日薪均值 −9.49% 且 Python 提及率 −16.06pp——均经指标契约校验与数字对账确认，但须结合样本代表性、来源证据链与口径局限谨慎引用。所有结论可追溯至 <code>data/clean/agg/</code> 与 <code>docs/数字对账表.md</code>，可在离线环境一键复现。</p>
+<hr />
+<h2>附录 A　复现与校验</h2>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -SkipCrawl
+python src/analysis/verify_contract.py      # 54 通过 / 0 失败
+python -m unittest discover -s tests -v     # 10 项通过
+python tools/check_links.py                 # 相对链接缺失=0
+python tools/pii_scan.py                    # PII 命中=0
+</code></pre>
+<blockquote>
+<p>详细环境版本、实际耗时与日志见 <code>docs/复现记录.md</code>；注意 <code>run_all</code> 会重新生成 <code>data/clean/clean_data.csv</code>、<code>data/processed/**</code>、<code>docs/qc_report.md</code> 等带时间戳产物，提交前请核对 diff。</p>
+</blockquote>
+<h2>附录 B　数据与代码索引</h2>
+<table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>清洗后数据</td>
+  <td><code>data/clean/clean_data.csv</code>（3,803 × 59）</td>
+</tr>
+<tr>
+  <td>图表聚合</td>
+  <td><code>data/clean/agg/chart1_edu_salary.csv</code> … <code>chart8_two_wave_compare.csv</code>、<code>kpi_cards.csv</code>、<code>agg_stats.json</code></td>
+</tr>
+<tr>
+  <td>大屏与单图</td>
+  <td><code>report/就业市场分析大屏.html</code>、<code>report/charts/*.html</code>、<code>report/screenshots/*</code></td>
+</tr>
+<tr>
+  <td>接口契约/对账</td>
+  <td><code>docs/接口契约.md</code>、<code>docs/数字对账表.md</code>、<code>docs/交付目录与路径清单.md</code></td>
+</tr>
+<tr>
+  <td>AI 协作记录</td>
+  <td><code>docs/AI协作日志.md</code></td>
+</tr>
+<tr>
+  <td>合规与许可</td>
+  <td><code>docs/合规与版权声明.md</code>、<code>docs/PII扫描报告.md</code>、<code>THIRD_PARTY_LICENSES.md</code>、<code>LICENSE</code></td>
+</tr>
+<tr>
+  <td>贡献与复现</td>
+  <td><code>docs/贡献说明.md</code>、<code>docs/复现记录.md</code></td>
+</tr>
+<tr>
+  <td>答辩材料</td>
+  <td><code>report/就业市场数据分析_答辩.pptx</code>、<code>docs/演讲稿_答辩.md</code>、<code>docs/答辩问答手册.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>附录 C　团队分工与致谢</h2>
+<ul>
+<li><strong>A 项目经理 &amp; 数据架构</strong>：契约/对账/文档体系、复现链路与依赖锁定、报告与答辩整合、合规与交付包（本轮整改由 A 统一收口，并对 stats.py、pyecharts 1.2.1 兼容、大屏顶栏与 chart8 口径做了必要集成修复，详见 <code>docs/贡献说明.md</code> 与 <code>docs/AI协作日志.md</code>）。</li>
+<li><strong>B 数据采集</strong>：<code>spider.py</code>、raw 数据、历史与公共招聘归档、采集参数与限速。</li>
+<li><strong>C 数据清洗与分析</strong>：<code>src/clean/</code>、<code>src/analysis/</code>、<code>docs/rules.md</code>、<code>docs/统计结论.md</code>、<code>docs/EDA报告.md</code>。</li>
+<li><strong>D 可视化与前端</strong>：<code>src/dashboard/</code>（9 图、程序版联动、离线大屏模板与资产）。</li>
+<li>感谢课程提供的开放选题与公开数据来源；本报告由团队共同完成，数据与文字责任由团队承担。</li>
+</ul>
+
+</main>
+</body>
+</html>

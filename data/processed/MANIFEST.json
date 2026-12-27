@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 20:40:19",
+  "generated_at": "2026-12-27 19:28:12",
   "cutoff": "2025-12-04",
   "jobs_recent_1y": 3981,
   "jobs_recent_1y_dedup": 3804,
@@ -73,12 +73,12 @@
   },
   "files": {
     "data/processed/jobs_recent_1y.csv": {
-      "bytes": 3965566,
-      "sha256": "881c3402b466c9f92217f02211a6cf7a73a5976c1605a27205615b089b0b8739"
+      "bytes": 3988841,
+      "sha256": "6ec236912ea0a3ddddb4044613123cb4bba3e7064b6363cb46e4969d5dcb2f7b"
     },
     "data/processed/jobs_recent_1y_dedup.csv": {
-      "bytes": 3840330,
-      "sha256": "91887aa684c5d4c0f9cb9c738661b94cbddbef7d892a36251d49ecd53965240b"
+      "bytes": 3863063,
+      "sha256": "ec4f3074bd44691f8d18ac3a52e13c343263facdbe59f7b649767ae905fd5e6e"
     },
     "data/processed/history_recent_1y.csv": {
       "bytes": 6131,
@@ -97,12 +97,12 @@
       "sha256": "04d32cba383eb62406f5b294e5ce929c3ca6a0c040aa2a50991b8ffc3d2fcc42"
     },
     "data/processed/formatted/jobs_recent_1y_formatted.csv": {
-      "bytes": 3635504,
-      "sha256": "5ac66aaed29c048699d6befeba60abefac897441762f7c98ae86937035afe4fc"
+      "bytes": 3658779,
+      "sha256": "fe6371b6096ce839bcb4effc1ad00cd0850d91f95bcda86ef14a64f19a641008"
     },
     "data/processed/formatted/jobs_recent_1y_dedup_formatted.csv": {
-      "bytes": 3524165,
-      "sha256": "1cf59db7926e08478b973a2cc1736c0da990b23e821c5e8bd012448aebf8c849"
+      "bytes": 3546898,
+      "sha256": "c0ca882a062c8023c93533d6d7fca1bb94190bdd5e28867eab219051e9e12fb5"
     },
     "data/processed/formatted/history_recent_1y_formatted.csv": {
       "bytes": 6290,

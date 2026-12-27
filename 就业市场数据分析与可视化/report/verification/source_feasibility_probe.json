@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-27 18:07:14",
+  "live_response_bytes": {
+    "shixiseng_list": 592016,
+    "shixiseng_detail": 556336,
+    "kaoyan": 176662,
+    "mohrss": 128686
+  },
+  "robots": [
+    {
+      "url": "https://www.shixiseng.com/robots.txt",
+      "status": 200,
+      "bytes": 0,
+      "content_type": "text/plain",
+      "head": "",
+      "fetched_at": "2026-12-27 18:02:09"
+    },
+    {
+      "url": "http://job.mohrss.gov.cn/robots.txt",
+      "status": 200,
+      "bytes": 0,
+      "content_type": null,
+      "head": "",
+      "fetched_at": "2026-12-27 18:02:10"
+    },
+    {
+      "url": "https://yz.chsi.com.cn/robots.txt",
+      "status": 404,
+      "bytes": 3168,
+      "content_type": "text/html",
+      "head": "<!DOCTYPE html>\r\n<html>\r\n    <head>\r\n        <meta charset=\"UTF-8\">\r\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge,chrome=1\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width,user-scalable=no,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0\">\r\n        <link rel=\"dns-prefetch\" href=\"//t1.chei.com.cn\">\r\n        <link rel=\"dns-prefetch\" href=\"//t2.chei.com.cn\">\r\n        <link rel=\"dns-prefetch\" href=\"//t3.chei.com.cn\">\r\n        <link rel=\"dns-prefetch\" href=\"//t4.chei.com.cn\">\r\n        <link rel=\"shortcut icon\" href='https://t2.chei.com.cn/chsi/favicon.ico' type=\"image/x-ic",
+      "fetched_at": "2026-12-27 18:02:11"
+    },
+    {
+      "url": "https://yn.huatu.com/robots.txt",
+      "status": 200,
+      "bytes": 265,
+      "content_type": "text/plain",
+      "head": "#\r\n# robots.txt for http://yn.huatu.com/\r\n#\r\n# For use by Huatu\r\n#\r\nUser-agent: * \r\nAllow: /list/\r\nAllow: /2015/\r\nAllow: /sydw/\r\nAllow: /jiaoshi/\r\nAllow: /zfgj/\r\nAllow: /xys/\r\nAllow: /cg/\r\n\r\nDisallow: /neww/\nDisallow: /neww\nSitemap: http://yn.huatu.com/sitemap.xml\n",
+      "fetched_at": "2026-12-27 18:02:12"
+    },
+    {
+      "url": "https://github.com/robots.txt",
+      "status": 200,
+      "bytes": 30190,
+      "content_type": "text/plain",
+      "head": "# If you would like to crawl GitHub contact us via https://support.github.com?tags=dotcom-robots\n# We also provide an extensive API: https://docs.github.com\nSitemap: https://github.com/sitemap_marketing.xml\n\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nCrawl-delay: 1\nAllow: /*?tab=achievements&achievement=*\nAllow: /marketplace/*?tab=readme$\nAllow: /marketplace/*?tab=transparency$\nAllow: /enterprise/contact?*\nAllow: /enterprise/contact/data-re",
+      "fetched_at": "2026-12-27 18:02:13"
+    }
+  ],
+  "sample_csv": "docs/源可行性_20条样本.csv",
+  "sample_rows": 20
+}

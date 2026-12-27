@@ -1,5 +1,8 @@
 # 分工 D｜可视化与前端工程师
 
+> **口径与路径校正提示（2026-12-27，A 维护）**：本文为历史阶段文档，部分路径/样本量/结论已被最终版本替代。引用前请以 docs/交付目录与路径清单.md、docs/接口契约.md（v2.0）、docs/数字对账表.md 与最终数据 data/clean/clean_data.csv（3,803 行）、data/clean/agg/ 为准；旧数字（如 1,173、1,043、42.9%、Python 29.3%）与旧路径（data/agg、src/spider/、src/storage/、logs/requests.jsonl、erify_shots、docs/team）不再代表最终状态。整改要求见 优化任务书/。
+
+
 > **只读这一份就够。**
 > 承担分值：Pyecharts 前端大屏与交互 **25 分**（全组最大单项）
 > 排期统一看 [排期总表](../排期总表.md)，本文不重复

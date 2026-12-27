@@ -65,7 +65,7 @@ CHART_SPECS: dict[str, dict] = {
     "chart8_two_wave_compare.csv": {
         "key": "chart8", "calc": st.chart8_two_wave,
         "cols": ["metric", "wave1_value", "wave2_value", "change_abs", "change_rate",
-                 "change_unit", "n1", "n2", "note"],
+                 "change_unit", "unit", "n1", "n2", "note"],
     },
     "chart9_source_trend.csv": {
         "key": "chart9", "calc": st.chart9_source_trend,

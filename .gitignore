@@ -50,6 +50,7 @@ data/raw/*.zip
 # ===== 本次采集流水线生成物 =====
 .tools/
 .tmp/
+logs/run_all_*.log
 data/jobs.db
 data/jobs_index.json
 data/raw_jobs.jsonl
@@ -68,3 +69,6 @@ tmp_pip/
 .pytest_tmp/
 .pytest_deps/
 .pytest_cache/
+
+# ===== WorkBuddy 截图工具元数据 =====
+*.miora

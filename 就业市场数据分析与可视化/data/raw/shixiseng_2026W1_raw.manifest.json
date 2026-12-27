@@ -1,0 +1,61 @@
+{
+  "sha256": "b5e7c98ae582c8a5ac86005d925d656871c68cdf1e6b84d0a4f45c6ad7741fbc",
+  "record_count": 832,
+  "crawl_start": "2026-11-30 19:31:32",
+  "crawl_end": "2026-11-30 19:55:33",
+  "pages_fetched": null,
+  "pages_failed": null,
+  "request_interval_sec": null,
+  "time_basis": "归档 payload.crawl_time（真实抓取时间；无逐请求日志/间隔）",
+  "provenance": {
+    "legacy_archive": 832
+  },
+  "warnings": [
+    "历史归档：原请求日志、截屏、逐次间隔缺失，不补造；",
+    "source_url 由 uuid 按站点详情 URL 规则重建，不等同于原始抓取留痕。"
+  ],
+  "manifest_schema_version": "raw_manifest_v2",
+  "schema_version": "raw_v2",
+  "file": "shixiseng_2026W1_raw.csv",
+  "path": "data/raw/shixiseng_2026W1_raw.csv",
+  "bytes": 2471693,
+  "encoding": "utf-8-sig",
+  "source": "shixiseng",
+  "crawl_batch": "2026W1",
+  "provenance_primary": "legacy_archive",
+  "script": "build_raw_archive.py (source: _archive/prototype/spider/spider_shixiseng.py)",
+  "record_hash_spec": {
+    "algorithm": "sha256",
+    "encoding": "utf-8",
+    "payload": "json([[field,value],...]) sorted by field, ensure_ascii=False, separators=(',',':')",
+    "fields": [
+      "uuid",
+      "job_name",
+      "salary_raw",
+      "salary_lo",
+      "salary_hi",
+      "city",
+      "education",
+      "week_days",
+      "intern_period",
+      "company",
+      "description",
+      "batch",
+      "payload",
+      "loaded_at"
+    ]
+  },
+  "source_url_coverage": {
+    "nonempty": 832,
+    "valid": 832,
+    "missing": 0,
+    "declared_missing_is_expected": true
+  },
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "generated_at": "2026-12-27 18:07:09",
+  "generated_by": "build_raw_archive.py",
+  "provenance_counts": {
+    "legacy_archive": 832
+  }
+}

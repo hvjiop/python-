@@ -1172,6 +1172,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "W1 与 2026-12 两期 shixiseng 岗位数",
+      "unit": "个",
       "wave1_value": 785.0,
       "wave2_value": 1175.0
     },
@@ -1183,6 +1184,7 @@
       "n1": 743,
       "n2": 1025,
       "note": "仅 salary_type=daily 且 salary_mid 有效",
+      "unit": "元/天",
       "wave1_value": 210.19,
       "wave2_value": 190.24
     },
@@ -1194,6 +1196,7 @@
       "n1": 743,
       "n2": 1025,
       "note": "仅 salary_type=daily 且 salary_mid 有效",
+      "unit": "元/天",
       "wave1_value": 175.0,
       "wave2_value": 165.0
     },
@@ -1205,6 +1208,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 2.14%",
+      "unit": "%",
       "wave1_value": 41.66,
       "wave2_value": 42.55
     },
@@ -1216,6 +1220,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 12.93%",
+      "unit": "%",
       "wave1_value": 35.8,
       "wave2_value": 40.43
     },
@@ -1227,6 +1232,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 -55.06%",
+      "unit": "%",
       "wave1_value": 29.17,
       "wave2_value": 13.11
     },
@@ -1238,6 +1244,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 -5.24%",
+      "unit": "%",
       "wave1_value": 74.27,
       "wave2_value": 70.38
     },
@@ -1249,6 +1256,7 @@
       "n1": 785,
       "n2": 1175,
       "note": "skill_count_desc（仅描述文本挖掘）",
+      "unit": "个/岗",
       "wave1_value": 4.94,
       "wave2_value": 3.55
     }

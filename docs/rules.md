@@ -14,7 +14,7 @@
 | RULE-R04 | 地区标准化 | `city` → `city_std` + `province` + `city_tier` + `city_note` | 「北京市-北京市」→（北京, 北京, 一线）；「省-石家庄市」→（石家庄, 河北, 二线）；仅到省 → `province_only`；原始 150 个取值→106 个标准城市/31 个省级单位，识别率 100% |
 | RULE-R05 | 薪资解析 | 先看 `salary_unit` 提示，再按 `面议 / 区间 / 单值 / k / 万 / 月数` 解析；日薪 30–3000、月薪 800–150000 之外标 `salary_anomaly` | 「100-150/天」→ daily(100,150)；「5-8K·13薪」→ monthly(5000,8000,months=13)；「100-0/天」标 `salary_nonpositive`；可解析率 94.95%，面议 191，invalid 1 |
 | RULE-R06 | 月等效 / 年薪 | `salary_month_equiv = salary_mid × 21.75`（仅日薪）；`annual_salary = salary_month_equiv × salary_months` | 日薪和月薪**绝不放进同一列比较**（契约 §2.4），月等效只用于地图人数与总量估算；覆盖 3611 行 |
-| RULE-R07 | 时间标准化 / 发布时间缺失 | `collected_at` 统一 ISO 8601（`YYYY-MM-DDTHH:MM:SS`）；`publish_date` 缺失或不可解析 → 用 `collected_at` 兜底，`date_source` / `date_basis` 留痕 | 原始 `publish_date` 缺失 814 行（其中去重后保留 785 行，占 clean 的 19.72%），兜底后 `publish_dt` 覆盖 100%，解析失败 0；`collected_at` 3803 行全部统一，失败 0 |
+| RULE-R07 | 时间标准化 / 发布时间缺失 | `collected_at` 统一 ISO 8601（`YYYY-MM-DDTHH:MM:SS`）；`publish_date` 缺失或不可解析 → 用 `collected_at` 兜底，`date_source` / `date_basis` 留痕 | 原始 `publish_date` 缺失 814 行（其中去重后保留 785 行，占 clean 3,803 行的 20.64%），兜底后 `publish_dt` 覆盖 100%，解析失败 0；`collected_at` 3803 行全部统一，失败 0 |
 | RULE-R08 | 学历 / 经验标准化 | 映射到固定档位；`未标注` 保留，不猜 | 「本科及以上」→本科；「在校/实习」与「经验优先」分开，不合并；全职侧无学历/经验字段 |
 | RULE-R09 | 岗位类别 | **沿用 B 提供的 `job_category`，C 不重新分类、不派生**；原样保留到 `clean_jobs.csv`，缺失留空 | 类别只做辅助维度，不参与核心指标；本次非空 1833 行、空 1970 行（51.8%） |
 | RULE-R10 | 技能标签抽取 | `skills` 按 `\|` 拆分，对词典做**最长匹配**并统一到 96 个标准技能 | 「PS」不再映射 Photoshop（见第四节误命中治理） |
@@ -45,7 +45,7 @@
 
 ### RULE-R07 时间口径
 - 输入 `collected_at` 混用空格分隔与 `T` 分隔（原数据 1200 行用空格、2781 行用 `T`），统一解析为 `YYYY-MM-DDTHH:MM:SS`；
-- `publish_date` 原始缺失 814 行，全部集中在 `shixiseng_2026W1`；去重后保留 785 行，用 `collected_at` 兜底。因此报告同时保留两个口径：`publish_date_missing_in_raw` 为去重后 clean 行中的缺失数（785），`publish_date_missing_rate_pct` 以原始 3981 行为分母（19.72%）；
+- `publish_date` 原始缺失 814 行，全部集中在 `shixiseng_2026W1`；去重后保留 785 行，用 `collected_at` 兜底。因此报告同时保留两个口径：`publish_date_missing_in_raw` 为去重后 clean 行中的缺失数（785），`publish_date_missing_rate_pct` 以去重后 clean 3,803 行为分母（20.64%）；
 - `date_source` / `date_basis` 取 `publish_date` 或 `collected_at`，`publish_dt`、`year`、`month` 由最终时间派生。
 
 ### RULE-R09 岗位类别为什么不做派生

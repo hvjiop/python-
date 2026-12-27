@@ -51,7 +51,7 @@ class StatsUnitTests(unittest.TestCase):
         self.assertEqual(len(out), 8)
         self.assertEqual(list(out.columns), [
             "metric", "wave1_value", "wave2_value", "change_abs", "change_rate",
-            "change_unit", "n1", "n2", "note",
+            "change_unit", "unit", "n1", "n2", "note",
         ])
         share_metrics = {"AI 相关岗位占比", "人工智能技能占比", "Python 技能占比", "一线城市岗位占比"}
         by_metric = {row["metric"]: row for _, row in out.iterrows()}

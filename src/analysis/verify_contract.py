@@ -26,7 +26,7 @@ CONTRACT = {
     "chart6_skill_wordcloud.csv": ["skill", "freq", "ratio"],
     "chart7_kaoyan_line.csv": ["year", "subject", "type_a", "type_b"],
     "chart8_two_wave_compare.csv": ["metric", "wave1_value", "wave2_value", "change_abs",
-                                    "change_rate", "change_unit", "n1", "n2", "note"],
+                                    "change_rate", "change_unit", "unit", "n1", "n2", "note"],
     "chart9_source_trend.csv": ["source", "batch", "n_jobs", "n_monthly", "monthly_mean",
                                 "monthly_median", "n_daily", "daily_mean", "daily_median"],
     "kpi_cards.csv": ["metric_name", "value", "unit", "note"],
@@ -111,9 +111,17 @@ def main(argv: list[str] | None = None) -> int:
         check("chart7 type_b 未用 A 线填充（允许为空）", (a7["type_b"] == "").all())
         a8 = pd.read_csv(root / AGG / "chart8_two_wave_compare.csv", dtype=str, keep_default_na=False)
         check("chart8 指标数 8", len(a8) == 8, f"实际 {len(a8)}")
+        check("chart8 change_unit 仅 relative_pct/pp",
+              set(a8["change_unit"]) <= {"relative_pct", "pp"})
+        check("chart8 unit 非空且为合法单位",
+              set(a8["unit"]) <= {"个", "元/天", "%", "个/岗"} and (a8["unit"] != "").all())
         pp = a8[a8["change_unit"] == "pp"]
         check("chart8 占比类 change_abs=change_rate(pp)", len(pp) == 4
               and (pp["change_abs"].astype(float) - pp["change_rate"].astype(float)).abs().max() <= 0.011)
+        excluded = c.loc[c["province"].isin(["全国", "香港", "澳门", "台湾"]), "record_id"].nunique()
+        check("chart5 合计 + 剔除的全国/港澳台 = clean 行数",
+              int(a5["job_count"].astype(int).sum()) + excluded == len(c),
+              f"{int(a5['job_count'].astype(int).sum())}+{excluded}!={len(c)}")
         a9 = pd.read_csv(root / AGG / "chart9_source_trend.csv", dtype=str, keep_default_na=False)
         check("chart9 四批次齐全", len(a9) == 4, f"实际 {len(a9)}")
         check("chart9 n_monthly 合计 = 1843", int(a9["n_monthly"].astype(int).sum()) == 1843,
