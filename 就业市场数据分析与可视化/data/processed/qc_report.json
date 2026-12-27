@@ -1,0 +1,517 @@
+{
+  "generated_at": "2026-12-27 18:07:35",
+  "script": "qc.py",
+  "schema_version": "qc_report_v2",
+  "inputs": {
+    "jobs_recent_1y": "C:\\Users\\24264\\Downloads\\py\\data\\processed\\jobs_recent_1y.csv",
+    "jobs_recent_1y_dedup": "C:\\Users\\24264\\Downloads\\py\\data\\processed\\jobs_recent_1y_dedup.csv",
+    "full_rows": 3981,
+    "dedup_rows": 3803
+  },
+  "collected_window_note": "offline canonical QC（不依赖线上回访）",
+  "overall": {
+    "status": "PASS",
+    "fatal": 0,
+    "failed_rules": [],
+    "warnings": 2
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "name": "核心字段 100% 非空",
+      "observed": "缺失核心字段=[]",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "所有 required 字段 missing=0",
+      "severity": "info",
+      "detail": "required=batch,city,collected_at,company,education,experience,job_title,provenance_level,record_hash,record_id,salary_raw,source,source_group"
+    },
+    {
+      "id": "R02",
+      "name": "编码转义残留 = 0（After repair）",
+      "observed": "processed hits={'hex_escape': 0, 'named_entity_residue': 0, 'replacement_char': 0, 'html_entity': 0, 'literal_backslash_escape': 0, 'control_char': 0}; processed polluted records=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "hex/named residue/replacement char/literal escape/control char 全部 = 0",
+      "severity": "info",
+      "detail": "raw_repaired 2095 行扫描残留={'hex_escape': 0, 'named_entity_residue': 0, 'replacement_char': 0, 'html_entity': 0, 'literal_backslash_escape': 0, 'control_char': 0}；raw 原始件保留污染用于审计"
+    },
+    {
+      "id": "R03",
+      "name": "HTML 实体未解码命中已处置",
+      "observed": "processed html_entity_hits=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "html_entity_hits=0；若命中必须记录处置",
+      "severity": "info",
+      "detail": "原始归档扫描与修复层均无待处置 HTML 实体未解码命中"
+    },
+    {
+      "id": "R04",
+      "name": "collected_at 单一时间格式且可解析",
+      "observed": "invalid=0; 含T=0; 总数=3803",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "100% 匹配 ^20\\d{2}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$，可解析率 100%",
+      "severity": "info",
+      "detail": "规范化前含 T 的 2,781 条已由 organizer 统一为空格分隔格式"
+    },
+    {
+      "id": "R05",
+      "name": "publish_date 缺失 fallback 与标志一致",
+      "observed": "missing=785; flag_mismatch=0; basis_mismatch=0; invalid=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "publish_date_missing 与缺失一致；缺失者 date_basis=collected_at；无效日期=0",
+      "severity": "info",
+      "detail": "缺失率=785/3803=20.64%（全在实习僧 W1）"
+    },
+    {
+      "id": "R06",
+      "name": "时间可解析率 100%",
+      "observed": "collected_at_invalid=0; publish_invalid=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "全部可解析",
+      "severity": "info",
+      "detail": ""
+    },
+    {
+      "id": "R07",
+      "name": "URL 合法性与 provenance 一致",
+      "observed": "invalid_nonempty=0; flag_mismatch=0; live_missing=0; valid_url=1960/3803",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "非空 URL 100% 合法；live_capture source_url 100% 非空合法；legacy 允许空值并显式标注",
+      "severity": "info",
+      "detail": "legacy_archive 缺 URL 1843 条，均 provenance_level=legacy_archive 且 source_url_valid=0，不编造"
+    },
+    {
+      "id": "R08",
+      "name": "record_id 唯一",
+      "observed": "full 3981/3981; dedup 3803/3803",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "full 与 dedup 的 record_id 均唯一",
+      "severity": "info",
+      "detail": ""
+    },
+    {
+      "id": "R09",
+      "name": "业务去重守恒与 dedup 集合一致",
+      "observed": "full=3981; dedup=3803; flagged_dup=178; removed=178; groups=140; dedup_keys_unique=True",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "3981 − 178 = 3803；dedup = full 中 is_business_duplicate=0 的集合；dedup 内业务键唯一",
+      "severity": "info",
+      "detail": "统一业务键（城市去“市”后缀）后新增剔除 mohrss:81850947；详见 docs/对账与去重口径.md"
+    },
+    {
+      "id": "R10",
+      "name": "薪资可解析（面议除外）",
+      "observed": "parsed=3782; negotiable=199; unparseable=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "unparseable=0；面议保留空金额、不计异常",
+      "severity": "info",
+      "detail": ""
+    },
+    {
+      "id": "R11",
+      "name": "薪资上下限/合理区间异常已标记",
+      "observed": "anomaly_records=2; types={'salary_min_gt_max': 1, 'salary_monthly_out_of_1k_100k': 1}; ids=['shixiseng:inn_g0ncd8kviimv', 'shixiseng:inn_nzs1jintkvdw']",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "保留并标记已知 2 条：min>max 1 条；月薪<1K 1 条；不做静默删除/改写",
+      "severity": "info",
+      "detail": "异常记录全量保留在 jobs_recent_1y 与 dedup 中，已写 issues"
+    },
+    {
+      "id": "R12",
+      "name": "异常长度/空描述",
+      "observed": "short_title=0; long_title=0; long_desc>20000=0; empty_desc=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "岗位名 2–100 字符；描述 1–20,000 字符；阈值写入报告",
+      "severity": "info",
+      "detail": "实测 title len 2–62；description len 1–2997"
+    },
+    {
+      "id": "R13",
+      "name": "provenance_level 显式且合法",
+      "observed": "counts={'live_capture': 1175, 'legacy_archive': 2628}; invalid=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "每条记录属于 live_capture / legacy_archive / curated_public_source 之一",
+      "severity": "info",
+      "detail": "legacy 缺失 URL 均显式标注"
+    },
+    {
+      "id": "R14",
+      "name": "record_hash 为 64 位十六进制 SHA256",
+      "observed": "invalid=0",
+      "passed": true,
+      "status": "PASS",
+      "threshold": "invalid=0",
+      "severity": "info",
+      "detail": "可回查 raw canonical"
+    }
+  ],
+  "field_stats": [
+    {
+      "field": "record_id",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "source",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "source_name",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "source_group",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "job_title",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "company",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "city",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "salary_raw",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "salary_min",
+      "nonempty": 3612,
+      "missing": 191,
+      "missing_rate_pct": 5.02,
+      "required": false
+    },
+    {
+      "field": "salary_max",
+      "nonempty": 3612,
+      "missing": 191,
+      "missing_rate_pct": 5.02,
+      "required": false
+    },
+    {
+      "field": "salary_unit",
+      "nonempty": 3612,
+      "missing": 191,
+      "missing_rate_pct": 5.02,
+      "required": false
+    },
+    {
+      "field": "education",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "experience",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "industry",
+      "nonempty": 1175,
+      "missing": 2628,
+      "missing_rate_pct": 69.1,
+      "required": false
+    },
+    {
+      "field": "skills",
+      "nonempty": 1793,
+      "missing": 2010,
+      "missing_rate_pct": 52.85,
+      "required": false
+    },
+    {
+      "field": "publish_date",
+      "nonempty": 3018,
+      "missing": 785,
+      "missing_rate_pct": 20.64,
+      "required": false
+    },
+    {
+      "field": "collected_at",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "date_basis",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "description",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "headcount",
+      "nonempty": 1191,
+      "missing": 2612,
+      "missing_rate_pct": 68.68,
+      "required": false
+    },
+    {
+      "field": "job_category",
+      "nonempty": 1833,
+      "missing": 1970,
+      "missing_rate_pct": 51.8,
+      "required": false
+    },
+    {
+      "field": "source_url",
+      "nonempty": 1960,
+      "missing": 1843,
+      "missing_rate_pct": 48.46,
+      "required": false
+    },
+    {
+      "field": "days_per_week",
+      "nonempty": 1960,
+      "missing": 1843,
+      "missing_rate_pct": 48.46,
+      "required": false
+    },
+    {
+      "field": "duration",
+      "nonempty": 1960,
+      "missing": 1843,
+      "missing_rate_pct": 48.46,
+      "required": false
+    },
+    {
+      "field": "education_code",
+      "nonempty": 1843,
+      "missing": 1960,
+      "missing_rate_pct": 51.54,
+      "required": false
+    },
+    {
+      "field": "experience_code",
+      "nonempty": 1843,
+      "missing": 1960,
+      "missing_rate_pct": 51.54,
+      "required": false
+    },
+    {
+      "field": "industry_code",
+      "nonempty": 1843,
+      "missing": 1960,
+      "missing_rate_pct": 51.54,
+      "required": false
+    },
+    {
+      "field": "area_code",
+      "nonempty": 1843,
+      "missing": 1960,
+      "missing_rate_pct": 51.54,
+      "required": false
+    },
+    {
+      "field": "batch",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "is_business_duplicate",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "provenance_level",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    },
+    {
+      "field": "source_url_valid",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "publish_date_missing",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": false
+    },
+    {
+      "field": "record_hash",
+      "nonempty": 3803,
+      "missing": 0,
+      "missing_rate_pct": 0.0,
+      "required": true
+    }
+  ],
+  "encoding": {
+    "raw_before_records": 43,
+    "raw_before_tokens": 421,
+    "processed_before_records_in_dedup": 42,
+    "raw_repaired_rows_scanned": 2095,
+    "processed_after_hits": {
+      "hex_escape": 0,
+      "named_entity_residue": 0,
+      "replacement_char": 0,
+      "html_entity": 0,
+      "literal_backslash_escape": 0,
+      "control_char": 0
+    },
+    "raw_repaired_after_hits": {
+      "hex_escape": 0,
+      "named_entity_residue": 0,
+      "replacement_char": 0,
+      "html_entity": 0,
+      "literal_backslash_escape": 0,
+      "control_char": 0
+    },
+    "processed_after_polluted_records": 0
+  },
+  "time": {
+    "collected_at_total": 3803,
+    "collected_at_invalid": 0,
+    "collected_at_with_T": 0,
+    "publish_date_missing": 785,
+    "publish_date_missing_rate_pct": 20.64,
+    "publish_date_flag_mismatch": 0,
+    "date_basis_mismatch": 0
+  },
+  "url": {
+    "valid": 1960,
+    "total": 3803,
+    "coverage_pct": 51.54,
+    "invalid_nonempty": 0,
+    "legacy_missing": 1843,
+    "live_missing": 0,
+    "flag_mismatch": 0
+  },
+  "salary": {
+    "parsed": 3782,
+    "negotiable": 199,
+    "unparseable": 0,
+    "anomaly_records": 2,
+    "anomaly_types": {
+      "salary_min_gt_max": 1,
+      "salary_monthly_out_of_1k_100k": 1
+    },
+    "anomalies": [
+      {
+        "record_id": "shixiseng:inn_g0ncd8kviimv",
+        "source": "shixiseng_2026-12",
+        "provenance_level": "live_capture",
+        "salary_raw": "100-0/天",
+        "salary_min": "100",
+        "salary_max": "0",
+        "salary_unit": "元/天",
+        "monthly_yuan_min": 2175.0,
+        "monthly_yuan_max": 0.0,
+        "types": [
+          "salary_min_gt_max"
+        ],
+        "action": "保留原值并标记，不参与薪资统计/绘图；不静默删除或改写"
+      },
+      {
+        "record_id": "shixiseng:inn_nzs1jintkvdw",
+        "source": "shixiseng_2026-12",
+        "provenance_level": "live_capture",
+        "salary_raw": "5-10/天",
+        "salary_min": "5",
+        "salary_max": "10",
+        "salary_unit": "元/天",
+        "monthly_yuan_min": 108.75,
+        "monthly_yuan_max": 217.5,
+        "types": [
+          "salary_monthly_out_of_1k_100k"
+        ],
+        "action": "保留原值并标记，不参与薪资统计/绘图；不静默删除或改写"
+      }
+    ]
+  },
+  "dedup": {
+    "full_rows": 3981,
+    "dedup_rows": 3803,
+    "removed": 178,
+    "dup_groups": 140,
+    "dup_extras": 178,
+    "flags": {
+      "0": 3803,
+      "1": 178
+    },
+    "dedup_keys_unique": true
+  },
+  "provenance_counts": {
+    "live_capture": 1175,
+    "legacy_archive": 2628
+  },
+  "issues": {
+    "total": 2808,
+    "by_rule": {
+      "R11": 2,
+      "R09": 178,
+      "R05": 785,
+      "R07": 1843
+    },
+    "by_severity": {
+      "warn": 2,
+      "info": 2806
+    },
+    "file": "data/processed/qc_issues.csv"
+  },
+  "missing_values": {
+    "total": 23947,
+    "file": "data/processed/qc_missing_values.csv"
+  }
+}

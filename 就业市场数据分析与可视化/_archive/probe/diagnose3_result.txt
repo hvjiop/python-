@@ -1,0 +1,42 @@
+==================================================================
+[1] 研招网近五年国家线 lnfsx.shtml
+    status=200 len=169816
+    页面出现的年份：['2022', '2023', '2024', '2025', '2026']
+    疑似数据变量 yearList: var yearList = [             {                 year: '2026',                 url: 'https://yz.chsi.com.cn/kyzx/kydt/202602/20260228/2293449091.html'             },             {                 year: '2025',                 url: 'https://yz.chsi.com.cn/
+    api 线索：[]
+
+==================================================================
+[2] 研招网 分数线资讯列表 /kyzx/kydt/ 与 /kyzx/zcdh/ 中的国家线公告
+    https://yz.chsi.com.cn/kyzx/kydt/ -> 200 命中 3
+       复试分数线  https://yz.chsi.com.cn/kyzx/zt/kyfs.shtml
+       近五年研考分数线及趋势图  https://yz.chsi.com.cn/kyzx/zt/lnfsx.shtml
+       分数线  /kyzx/zt/kyfs.shtml
+    https://yz.chsi.com.cn/kyzx/jybzc/ -> 200 命中 3
+       复试分数线  https://yz.chsi.com.cn/kyzx/zt/kyfs.shtml
+       近五年研考分数线及趋势图  https://yz.chsi.com.cn/kyzx/zt/lnfsx.shtml
+       分数线  /kyzx/zt/kyfs.shtml
+
+==================================================================
+[3] 中国教育在线 考研国家线专题
+    404 len=  19103 https://kaoyan.eol.cn/html/ky/2024gjx/
+    200 len= 114168 https://kaoyan.eol.cn/nnews/
+    404 len=  19103 https://www.eol.cn/e_ky/zt/2023fsx/
+
+==================================================================
+[4] 国考历年数据（招录/报名/竞争比）
+    200 https://www.huatu.com/guojia/
+    200 http://www.offcn.com/gjgwy/
+       年份/数值: ('2027', '35691')
+       年份/数值: ('2027', '393.5')
+       年份/数值: ('2027', '35691')
+       年份/数值: ('2027', '35691')
+       年份/数值: ('2027', '35691')
+       年份/数值: ('2027', '35691')
+       年份/数值: ('2027', '74.6')
+       年份/数值: ('2027', '35691')
+    200 http://www.scs.gov.cn/
+
+==================================================================
+[5] Wayback Machine 复测（决定能否拿招聘网站历史快照）
+    FAIL ConnectionError: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exc
+    FAIL ConnectionError: HTTPConnectionPool(host='web.archive.org', port=80): Max retries excee

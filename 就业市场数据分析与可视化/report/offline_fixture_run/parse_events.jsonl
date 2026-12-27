@@ -1,0 +1,4 @@
+{"ts": "2026-12-27 17:40:22", "stage": "shixiseng_list", "records": 20, "elapsed_ms": 106.73, "nuxt_uuids": 20, "regex_uuids": 20}
+{"ts": "2026-12-27 17:40:22", "stage": "shixiseng_detail", "records": 1, "elapsed_ms": 9.28, "title": "全球优才寒假实践生—人工智能组"}
+{"ts": "2026-12-27 17:40:22", "stage": "mohrss", "records": 2, "elapsed_ms": 0.72, "totalcount": 122172, "totalpages": 6109}
+{"ts": "2026-12-27 17:40:22", "stage": "kaoyan", "records": 69, "elapsed_ms": 0.85, "philosophy_total_a": [314, 323, 333, 321, 326]}

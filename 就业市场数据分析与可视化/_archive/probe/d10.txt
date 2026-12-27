@@ -1,0 +1,11 @@
+
+[北京大学] st=200 len=30927 tables=0
+
+[北京大学25] st=200 len=30465 tables=0
+
+==================================================================
+国考历年 招录/报名 数据页
+   404 https://www.huatu.com/guojia/kaoshi/ 表格数据行=0
+   200 http://www.offcn.com/gjgwy/kaoshi/ 表格数据行=0
+   404 https://www.huatu.com/zt/gkbmrs/ 表格数据行=0
+   404 http://www.offcn.com/zt/gjgwybmrs/ 表格数据行=0

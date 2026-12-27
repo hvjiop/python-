@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-27 18:07:14",
+  "script": "build_handoff.py",
+  "input": "data/processed/jobs_recent_1y_dedup.csv",
+  "input_rows": 3803,
+  "cutoff": "2025-12-04",
+  "c4": {
+    "file": "data/handoff/chart4_city_industry_heat.csv",
+    "rows_in_scope": 1171,
+    "excluded_non_city": {
+      "全国": 2,
+      "香港": 2
+    },
+    "distinct_cities": 55,
+    "distinct_industries": 17,
+    "cells_nonzero": 193,
+    "total_job_count": 1171,
+    "scope": "仅实习僧 2026-12 live dedup 1175 行；industry 仅该源有值"
+  },
+  "c5": {
+    "file": "data/handoff/chart5_province_map.csv",
+    "rows_in_scope": 3793,
+    "excluded": 10,
+    "excluded_detail": {
+      "全国": 7,
+      "香港": 3
+    },
+    "provinces": 29,
+    "unknown_assigned": 0,
+    "unknown_examples": [],
+    "total_job_count": 3793,
+    "total_headcount_sum": 71308,
+    "note": "未加权；headcount_sum 仅 mohrss 招聘人数（未披露为空），不能当总招聘人数。加权须另按 city_total 可用33城。"
+  },
+  "c6": {
+    "file": "data/handoff/chart6_skill_frequency.csv",
+    "scope_rows": 1175,
+    "records_with_skills": 936,
+    "distinct_skills": 65,
+    "total_mentions": 2818,
+    "top10": [
+      {
+        "skill": "Excel",
+        "freq": 226,
+        "ratio_pct": 19.23,
+        "records_with_skill": 226,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "人工智能",
+        "freq": 222,
+        "ratio_pct": 18.89,
+        "records_with_skill": 222,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "数据分析",
+        "freq": 201,
+        "ratio_pct": 17.11,
+        "records_with_skill": 201,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "策划",
+        "freq": 175,
+        "ratio_pct": 14.89,
+        "records_with_skill": 175,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "PPT",
+        "freq": 163,
+        "ratio_pct": 13.87,
+        "records_with_skill": 163,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "Python",
+        "freq": 154,
+        "ratio_pct": 13.11,
+        "records_with_skill": 154,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "文案",
+        "freq": 154,
+        "ratio_pct": 13.11,
+        "records_with_skill": 154,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "英语",
+        "freq": 139,
+        "ratio_pct": 11.83,
+        "records_with_skill": 139,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "新媒体运营",
+        "freq": 104,
+        "ratio_pct": 8.85,
+        "records_with_skill": 104,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      },
+      {
+        "skill": "视频剪辑",
+        "freq": 99,
+        "ratio_pct": 8.43,
+        "records_with_skill": 99,
+        "denominator": 1175,
+        "scope": "shixiseng_2026-12_dedup"
+      }
+    ],
+    "ratio_definition": "freq / 该 scope 去重岗位总数 1175（分母含 skills 为空岗位）"
+  }
+}

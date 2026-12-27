@@ -1,0 +1,2 @@
+﻿removed_record_id,removed_source,removed_city,kept_record_id,kept_source,kept_city,business_key,old_rule_result,new_rule_result,reason_code,reason,decision
+mohrss:81850947,mohrss_2026W1_strat,南京,mohrss:81850945,mohrss_2026W1_strat,南京市,mohrss|清洁服务人员|江苏省社会主义学院教育发展中心|南京,"旧规则两行不同键，均保留 → dedup 3,804","城市去后缀“市”后同键 → 81850947 标记 is_business_duplicate=1 → dedup 3,803",city_suffix_normalization,业务键相同：城市写法“南京”与“南京市”经 NFKC/去“市”后缀归一后相等；保留先出现的 mohrss:81850945,保留 mohrss:81850945（先出现，南京市）；剔除 mohrss:81850947（南京）

@@ -1,0 +1,90 @@
+{
+  "sha256": "00fab9ffb5910593d47197c9bcbcdb742cacde713e00e689a080092abc34ed1b",
+  "record_count": 1200,
+  "crawl_start": "2026-12-04 18:53:11",
+  "crawl_end": "2026-12-04 19:28:50",
+  "pages_fetched": 1269,
+  "pages_failed": 7,
+  "request_interval_sec": {
+    "min": 0.0,
+    "median": 1.0,
+    "max": 31.0,
+    "n": 1275
+  },
+  "design_interval_sec": {
+    "min": 1.0,
+    "max": 1.8
+  },
+  "request_stats": {
+    "available": true,
+    "requests_total": 1276,
+    "requests_ok": 1269,
+    "requests_failed": 7,
+    "attempts_with_retry": 7,
+    "blocked_count": 0,
+    "log_path": "logs/requests.jsonl",
+    "time_basis": "原始请求日志 ts（秒级精度）；interval=相邻请求开始时间差",
+    "observed_interval_sec": {
+      "min": 0.0,
+      "median": 1.0,
+      "max": 31.0,
+      "n": 1275
+    }
+  },
+  "time_basis": "raw collected_at 与 logs/requests.jsonl ts",
+  "provenance": {
+    "live_capture": 1200
+  },
+  "warnings": [
+    "W2 含 18:53:11–18:53:16 的 8 条最小 Demo 记录，正式批次续跑补齐其余 1192 条；均为同一个 spider.py 管线产出。"
+  ],
+  "manifest_schema_version": "raw_manifest_v2",
+  "schema_version": "raw_v2",
+  "file": "shixiseng_2026-12_raw.csv",
+  "path": "data/raw/shixiseng_2026-12_raw.csv",
+  "bytes": 2082154,
+  "encoding": "utf-8-sig",
+  "source": "shixiseng",
+  "crawl_batch": "2026-12",
+  "provenance_primary": "live_capture",
+  "script": "build_raw_archive.py (source: spider.py)",
+  "record_hash_spec": {
+    "algorithm": "sha256",
+    "encoding": "utf-8",
+    "payload": "json([[field,value],...]) sorted by field, ensure_ascii=False, separators=(',',':')",
+    "fields": [
+      "job_title",
+      "company",
+      "salary_raw",
+      "education",
+      "experience",
+      "city",
+      "skills",
+      "industry",
+      "publish_date",
+      "job_id",
+      "salary_min",
+      "salary_max",
+      "salary_unit",
+      "source",
+      "source_url",
+      "collected_at",
+      "days_per_week",
+      "duration",
+      "description"
+    ]
+  },
+  "source_url_coverage": {
+    "nonempty": 1200,
+    "valid": 1200,
+    "missing": 0,
+    "declared_missing_is_expected": false
+  },
+  "config_version": "b-opt-2026-12-27-v1.0",
+  "config_sha256": "27982a1d64fc9cfb4ffc3f93c2325b8d8da90e30a0d8e5f172535d837814abb0",
+  "generated_at": "2026-12-27 18:07:09",
+  "generated_by": "build_raw_archive.py",
+  "provenance_counts": {
+    "live_capture": 1200
+  }
+}

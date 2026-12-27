@@ -1,0 +1,498 @@
+2026-12-04 18:53:10,221 INFO start source=shixiseng target=8
+2026-12-04 18:53:10,222 INFO list page 1 (index=0/8)
+2026-12-04 18:53:11,134 INFO list page 1: parsed=20 new=20 total=20
+2026-12-04 18:53:11,135 INFO list phase done: 20 unique jobs
+2026-12-04 18:53:11,135 INFO detail phase: 8 pending (already done=0, target=8)
+2026-12-04 18:53:16,902 INFO raw_jobs.csv written: 8 rows
+2026-12-04 18:53:16,904 INFO done
+2026-12-04 18:53:24,911 INFO start source=shixiseng target=1200
+2026-12-04 18:53:24,913 INFO list page 1 (index=20/1200)
+2026-12-04 18:53:25,368 INFO list page 1: parsed=20 new=0 total=20
+2026-12-04 18:53:25,369 INFO list page 2 (index=20/1200)
+2026-12-04 18:53:26,939 INFO list page 2: parsed=20 new=20 total=40
+2026-12-04 18:53:26,939 INFO list page 3 (index=40/1200)
+2026-12-04 18:53:28,078 INFO list page 3: parsed=20 new=20 total=60
+2026-12-04 18:53:28,078 INFO list page 4 (index=60/1200)
+2026-12-04 18:53:30,186 INFO list page 4: parsed=20 new=20 total=80
+2026-12-04 18:53:30,186 INFO list page 5 (index=80/1200)
+2026-12-04 18:53:30,595 INFO list page 5: parsed=20 new=20 total=100
+2026-12-04 18:53:30,597 INFO list page 6 (index=100/1200)
+2026-12-04 18:53:32,406 INFO list page 6: parsed=20 new=20 total=120
+2026-12-04 18:53:32,406 INFO list page 7 (index=120/1200)
+2026-12-04 18:53:34,087 INFO list page 7: parsed=20 new=20 total=140
+2026-12-04 18:53:34,087 INFO list page 8 (index=140/1200)
+2026-12-04 18:53:35,666 INFO list page 8: parsed=20 new=20 total=160
+2026-12-04 18:53:35,666 INFO list page 9 (index=160/1200)
+2026-12-04 18:53:37,437 INFO list page 9: parsed=20 new=20 total=180
+2026-12-04 18:53:37,437 INFO list page 10 (index=180/1200)
+2026-12-04 18:53:39,108 INFO list page 10: parsed=20 new=20 total=200
+2026-12-04 18:53:39,109 INFO list page 11 (index=200/1200)
+2026-12-04 18:53:40,194 INFO list page 11: parsed=20 new=20 total=220
+2026-12-04 18:53:40,194 INFO list page 12 (index=220/1200)
+2026-12-04 18:53:41,301 INFO list page 12: parsed=20 new=20 total=240
+2026-12-04 18:53:41,302 INFO list page 13 (index=240/1200)
+2026-12-04 18:53:43,272 INFO list page 13: parsed=20 new=20 total=260
+2026-12-04 18:53:43,272 INFO list page 14 (index=260/1200)
+2026-12-04 18:53:44,793 INFO list page 14: parsed=20 new=20 total=280
+2026-12-04 18:53:44,793 INFO list page 15 (index=280/1200)
+2026-12-04 18:53:46,989 INFO list page 15: parsed=20 new=20 total=300
+2026-12-04 18:53:46,990 INFO list page 16 (index=300/1200)
+2026-12-04 18:53:47,901 INFO list page 16: parsed=20 new=20 total=320
+2026-12-04 18:53:47,901 INFO list page 17 (index=320/1200)
+2026-12-04 18:53:49,418 INFO list page 17: parsed=20 new=20 total=340
+2026-12-04 18:53:49,418 INFO list page 18 (index=340/1200)
+2026-12-04 18:53:50,592 INFO list page 18: parsed=20 new=20 total=360
+2026-12-04 18:53:50,592 INFO list page 19 (index=360/1200)
+2026-12-04 18:53:52,248 INFO list page 19: parsed=20 new=20 total=380
+2026-12-04 18:53:52,248 INFO list page 20 (index=380/1200)
+2026-12-04 18:53:53,505 INFO list page 20: parsed=20 new=20 total=400
+2026-12-04 18:53:53,506 INFO list page 21 (index=400/1200)
+2026-12-04 18:53:55,498 INFO list page 21: parsed=20 new=20 total=420
+2026-12-04 18:53:55,499 INFO list page 22 (index=420/1200)
+2026-12-04 18:53:56,789 INFO list page 22: parsed=20 new=20 total=440
+2026-12-04 18:53:56,789 INFO list page 23 (index=440/1200)
+2026-12-04 18:53:57,842 INFO list page 23: parsed=20 new=20 total=460
+2026-12-04 18:53:57,842 INFO list page 24 (index=460/1200)
+2026-12-04 18:53:59,212 INFO list page 24: parsed=20 new=20 total=480
+2026-12-04 18:53:59,212 INFO list page 25 (index=480/1200)
+2026-12-04 18:54:00,745 INFO list page 25: parsed=20 new=20 total=500
+2026-12-04 18:54:00,748 INFO list page 26 (index=500/1200)
+2026-12-04 18:54:01,949 INFO list page 26: parsed=20 new=20 total=520
+2026-12-04 18:54:01,949 INFO list page 27 (index=520/1200)
+2026-12-04 18:54:03,053 INFO list page 27: parsed=20 new=20 total=540
+2026-12-04 18:54:03,053 INFO list page 28 (index=540/1200)
+2026-12-04 18:54:04,334 INFO list page 28: parsed=20 new=20 total=560
+2026-12-04 18:54:04,334 INFO list page 29 (index=560/1200)
+2026-12-04 18:54:05,534 INFO list page 29: parsed=20 new=20 total=580
+2026-12-04 18:54:05,534 INFO list page 30 (index=580/1200)
+2026-12-04 18:54:06,896 INFO list page 30: parsed=20 new=20 total=600
+2026-12-04 18:54:06,898 INFO list page 31 (index=600/1200)
+2026-12-04 18:54:07,946 INFO list page 31: parsed=20 new=20 total=620
+2026-12-04 18:54:07,946 INFO list page 32 (index=620/1200)
+2026-12-04 18:54:09,176 INFO list page 32: parsed=20 new=20 total=640
+2026-12-04 18:54:09,176 INFO list page 33 (index=640/1200)
+2026-12-04 18:54:10,396 INFO list page 33: parsed=20 new=20 total=660
+2026-12-04 18:54:10,396 INFO list page 34 (index=660/1200)
+2026-12-04 18:54:11,319 INFO list page 34: parsed=20 new=20 total=680
+2026-12-04 18:54:11,319 INFO list page 35 (index=680/1200)
+2026-12-04 18:54:12,943 INFO list page 35: parsed=20 new=20 total=700
+2026-12-04 18:54:12,946 INFO list page 36 (index=700/1200)
+2026-12-04 18:54:14,851 INFO list page 36: parsed=20 new=20 total=720
+2026-12-04 18:54:14,851 INFO list page 37 (index=720/1200)
+2026-12-04 18:54:15,887 INFO list page 37: parsed=20 new=20 total=740
+2026-12-04 18:54:15,887 INFO list page 38 (index=740/1200)
+2026-12-04 18:54:17,391 INFO list page 38: parsed=20 new=19 total=759
+2026-12-04 18:54:17,391 INFO list page 39 (index=759/1200)
+2026-12-04 18:54:18,495 INFO list page 39: parsed=20 new=20 total=779
+2026-12-04 18:54:18,495 INFO list page 40 (index=779/1200)
+2026-12-04 18:54:20,250 INFO list page 40: parsed=20 new=20 total=799
+2026-12-04 18:54:20,253 INFO list page 41 (index=799/1200)
+2026-12-04 18:54:21,177 INFO list page 41: parsed=20 new=20 total=819
+2026-12-04 18:54:21,177 INFO list page 42 (index=819/1200)
+2026-12-04 18:54:22,769 INFO list page 42: parsed=20 new=20 total=839
+2026-12-04 18:54:22,769 INFO list page 43 (index=839/1200)
+2026-12-04 18:54:24,367 INFO list page 43: parsed=20 new=20 total=859
+2026-12-04 18:54:24,367 INFO list page 44 (index=859/1200)
+2026-12-04 18:54:25,844 INFO list page 44: parsed=20 new=20 total=879
+2026-12-04 18:54:25,844 INFO list page 45 (index=879/1200)
+2026-12-04 18:54:26,757 INFO list page 45: parsed=20 new=20 total=899
+2026-12-04 18:54:26,760 INFO list page 46 (index=899/1200)
+2026-12-04 18:54:27,778 INFO list page 46: parsed=20 new=20 total=919
+2026-12-04 18:54:27,778 INFO list page 47 (index=919/1200)
+2026-12-04 18:54:29,475 INFO list page 47: parsed=20 new=20 total=939
+2026-12-04 18:54:29,475 INFO list page 48 (index=939/1200)
+2026-12-04 18:54:31,091 INFO list page 48: parsed=20 new=20 total=959
+2026-12-04 18:54:31,091 INFO list page 49 (index=959/1200)
+2026-12-04 18:54:32,862 INFO list page 49: parsed=20 new=20 total=979
+2026-12-04 18:54:32,862 INFO list page 50 (index=979/1200)
+2026-12-04 18:54:33,661 INFO list page 50: parsed=20 new=20 total=999
+2026-12-04 18:54:33,665 INFO list page 51 (index=999/1200)
+2026-12-04 18:54:34,678 INFO list page 51: parsed=20 new=20 total=1019
+2026-12-04 18:54:34,678 INFO list page 52 (index=1019/1200)
+2026-12-04 18:54:36,312 INFO list page 52: parsed=20 new=20 total=1039
+2026-12-04 18:54:36,313 INFO list page 53 (index=1039/1200)
+2026-12-04 18:54:37,637 INFO list page 53: parsed=20 new=20 total=1059
+2026-12-04 18:54:37,637 INFO list page 54 (index=1059/1200)
+2026-12-04 18:54:38,575 INFO list page 54: parsed=20 new=20 total=1079
+2026-12-04 18:54:38,575 INFO list page 55 (index=1079/1200)
+2026-12-04 18:54:39,972 INFO list page 55: parsed=20 new=20 total=1099
+2026-12-04 18:54:39,976 INFO list page 56 (index=1099/1200)
+2026-12-04 18:54:40,916 INFO list page 56: parsed=20 new=20 total=1119
+2026-12-04 18:54:40,916 INFO list page 57 (index=1119/1200)
+2026-12-04 18:54:42,794 INFO list page 57: parsed=20 new=20 total=1139
+2026-12-04 18:54:42,794 INFO list page 58 (index=1139/1200)
+2026-12-04 18:54:44,073 INFO list page 58: parsed=20 new=20 total=1159
+2026-12-04 18:54:44,073 INFO list page 59 (index=1159/1200)
+2026-12-04 18:54:45,417 INFO list page 59: parsed=20 new=20 total=1179
+2026-12-04 18:54:45,417 INFO list page 60 (index=1179/1200)
+2026-12-04 18:54:47,053 INFO list page 60: parsed=20 new=20 total=1199
+2026-12-04 18:54:47,058 INFO list page 61 (index=1199/1200)
+2026-12-04 18:54:48,465 INFO list page 61: parsed=20 new=20 total=1219
+2026-12-04 18:54:48,466 INFO list page 62 (index=1219/1200)
+2026-12-04 18:54:49,847 INFO list page 62: parsed=20 new=20 total=1239
+2026-12-04 18:54:49,847 INFO list page 63 (index=1239/1200)
+2026-12-04 18:54:51,422 INFO list page 63: parsed=20 new=20 total=1259
+2026-12-04 18:54:51,422 INFO list page 64 (index=1259/1200)
+2026-12-04 18:54:53,350 INFO list page 64: parsed=20 new=20 total=1279
+2026-12-04 18:54:53,350 INFO list page 65 (index=1279/1200)
+2026-12-04 18:54:54,477 INFO list page 65: parsed=20 new=20 total=1299
+2026-12-04 18:54:54,490 INFO list phase done: 1299 unique jobs
+2026-12-04 18:54:54,490 INFO detail phase: 1192 pending (already done=8, target=1200)
+2026-12-04 18:55:07,526 INFO detail 10/1192 (job=inn_sujbndvqizo7) title=人力资源实习生（J10725）
+2026-12-04 18:55:22,500 INFO detail 20/1192 (job=inn_ur9g4i4d1yni) title=运力运营实习生-网约车-MJ020709
+2026-12-04 18:55:36,493 INFO detail 30/1192 (job=inn_2ggjdpyc3eks) title=企业咨询实习生（南宁项目）
+2026-12-04 18:55:51,125 INFO detail 40/1192 (job=inn_jgqbvftnwhqi) title=私域运营实习生-西安
+2026-12-04 18:56:22,641 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_uwimzwey8klp ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 18:56:51,161 WARNING request error (2/3): https://www.shixiseng.com/intern/inn_uwimzwey8klp ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 18:57:04,405 INFO detail 50/1192 (job=inn_y6btmsuc9xuu) title=化妆/造型/助理/可新手/可实习
+2026-12-04 18:57:31,745 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_2nj2y0krfcju ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 18:57:49,755 INFO detail 60/1192 (job=inn_1fvlaoxg2zme) title=雅诗兰黛集团-TOM FORD BEAUTY-PR Inte
+2026-12-04 18:58:05,711 INFO detail 70/1192 (job=inn_msm4pisyoktt) title=AI项目助理
+2026-12-04 18:58:20,668 INFO detail 80/1192 (job=inn_4yyfhyykj8nz) title=新媒体运营实习生
+2026-12-04 18:58:40,997 INFO detail 90/1192 (job=inn_3cmwba8exbr1) title=新媒体内容编辑
+2026-12-04 18:59:08,905 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_hd11ctzq65oj ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 18:59:23,830 INFO detail 100/1192 (job=inn_tatllk5btl8n) title=品牌酒店实习生（包吃住，报销路费）
+2026-12-04 18:59:46,967 INFO detail 110/1192 (job=inn_3zcv6kuoo0at) title=英语助教
+2026-12-04 19:00:00,802 INFO detail 120/1192 (job=inn_56wabseup34x) title=党建岗实习生
+2026-12-04 19:00:13,979 INFO detail 130/1192 (job=inn_p0sjezn8vwxs) title=AI原生网站产品运营实习生(A22855)
+2026-12-04 19:00:20,355 INFO start source=history target=1200
+2026-12-04 19:00:20,495 INFO history: huatu national rows=18
+2026-12-04 19:00:22,140 INFO history: national-line rows=28
+2026-12-04 19:00:22,142 INFO history: seed rows=14
+2026-12-04 19:00:22,144 INFO raw_history.csv written: 60 rows
+2026-12-04 19:00:22,146 INFO done
+2026-12-04 19:00:28,960 INFO detail 140/1192 (job=inn_xh6tdsnryihq) title=新媒体运营实习生
+2026-12-04 19:00:45,829 INFO start source=history target=1200
+2026-12-04 19:00:45,988 INFO history: huatu national rows=8
+2026-12-04 19:00:46,818 INFO history: national-line rows=28
+2026-12-04 19:01:02,452 INFO start source=history target=1200
+2026-12-04 19:01:02,674 INFO history: huatu national rows=8
+2026-12-04 19:01:03,540 INFO history: national-line rows=28
+2026-12-04 19:01:03,541 INFO history: seed rows=17
+2026-12-04 19:01:03,542 INFO raw_history.csv written: 53 rows
+2026-12-04 19:01:03,544 INFO done
+2026-12-04 19:01:08,968 INFO detail 150/1192 (job=inn_sir1bcfk503n) title=机械设备/制造 数据检测 机台维修 储备人才 自动化一体
+2026-12-04 19:01:23,900 INFO detail 160/1192 (job=inn_v6ksea7prwby) title=蔚来学院培训运营实习生(A78413)
+2026-12-04 19:01:40,858 INFO detail 170/1192 (job=inn_4cvswz2plcem) title=财务实习生（内控与合规方向）
+2026-12-04 19:02:17,461 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_4qrcqvvjq0vg ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 19:02:23,444 INFO detail 180/1192 (job=inn_8ult9cwiykkh) title=豆包产品运营实习生
+2026-12-04 19:02:37,702 INFO detail 190/1192 (job=inn_clgxcyb6ft64) title=AI内容策略运营实习生（内容图谱方向）
+2026-12-04 19:02:51,009 INFO detail 200/1192 (job=inn_uhxoce6fyywn) title=初高中语文实习教师
+2026-12-04 19:03:33,306 INFO detail 210/1192 (job=inn_wi4gid9pxjeb) title=汽车电子工具测试实习生
+2026-12-04 19:03:59,437 INFO detail 220/1192 (job=inn_mjekynjp9nit) title=资料员
+2026-12-04 19:04:13,735 INFO detail 230/1192 (job=inn_trlxhzyc7s1f) title=财务实习生
+2026-12-04 19:04:49,439 INFO start source=history target=1200
+2026-12-04 19:04:50,045 INFO history: huatu national rows=8
+2026-12-04 19:04:50,652 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_8lbm7zznjwa5 ReadTimeout: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out. (read timeout=25)
+2026-12-04 19:04:55,852 INFO detail 240/1192 (job=inn_1d6z7kpa32by) title=广州审计数据分析实习生
+2026-12-04 19:05:02,463 INFO history: national-line rows=28
+2026-12-04 19:05:02,464 INFO history: seed rows=18
+2026-12-04 19:05:02,466 INFO raw_history.csv written: 54 rows
+2026-12-04 19:05:02,467 INFO done
+2026-12-04 19:05:14,349 INFO detail 250/1192 (job=inn_sgtcnusfuzhl) title=环保实验室ELV试验实习技师(A80425)
+2026-12-04 19:05:28,704 INFO detail 260/1192 (job=inn_0j7toibg8oxj) title=Agent开发
+2026-12-04 19:05:51,299 INFO detail 270/1192 (job=inn_r4l5lwqwyqar) title=AIGC算法实习生
+2026-12-04 19:06:05,968 INFO detail 280/1192 (job=inn_paydzrn42evz) title=医药代表实习生（可转正）-重庆
+2026-12-04 19:06:22,516 INFO detail 290/1192 (job=inn_kkfhjjknrelj) title=视频制作实习生
+2026-12-04 19:06:44,977 INFO detail 300/1192 (job=inn_qtn5hrxo2zje) title=猎头实习生-北京
+2026-12-04 19:07:12,209 WARNING request error (1/3): https://www.shixiseng.com/intern/inn_tedfqbimvcf4 ConnectionError: HTTPSConnectionPool(host='www.shixiseng.com', port=443): Read timed out.
+2026-12-04 19:07:18,236 INFO start source=history target=1200
+2026-12-04 19:07:18,371 INFO history: huatu national rows=8
+2026-12-04 19:07:30,656 INFO history: national-line rows=28
+2026-12-04 19:07:30,657 INFO history: seed rows=18
+2026-12-04 19:07:30,657 INFO raw_history.csv written: 54 rows
+2026-12-04 19:07:30,659 INFO done
+2026-12-04 19:07:39,134 INFO detail 310/1192 (job=inn_b5ozmeywt2qa) title=广告产品运营实习生 - Pangle
+2026-12-04 19:08:09,280 INFO detail 320/1192 (job=inn_xr7modp1xu9v) title=储备干部
+2026-12-04 19:08:28,495 INFO detail 330/1192 (job=inn_1cr6guvsu5ga) title=【网易线上实习】-LOFTER内容实习生
+2026-12-04 19:08:40,503 INFO detail 340/1192 (job=inn_qr2rwxn0t5h2) title=海外用户新区域-开店实习生(A249281)
+2026-12-04 19:08:54,707 INFO detail 350/1192 (job=inn_kwnyyz67ripa) title=广告销售运营实习生
+2026-12-04 19:09:08,460 INFO detail 360/1192 (job=inn_488bzcnumwnc) title=具身智能社区内容运营实习生
+2026-12-04 19:09:22,055 INFO detail 370/1192 (job=inn_u26beet88rjg) title=小红书/抖音账号运营
+2026-12-04 19:09:35,736 INFO detail 380/1192 (job=inn_8avmodkslao6) title=经营分析实习生
+2026-12-04 19:09:50,557 INFO detail 390/1192 (job=inn_22a33k9jzdxg) title=播音主持
+2026-12-04 19:10:04,554 INFO detail 400/1192 (job=inn_hbseoxopgmos) title=实习剪辑
+2026-12-04 19:10:19,316 INFO detail 410/1192 (job=inn_9gsrapxgqvyz) title=研发工程师实习生
+2026-12-04 19:10:34,416 INFO detail 420/1192 (job=inn_qiy2hma4vetd) title=文案编辑
+2026-12-04 19:10:48,973 INFO detail 430/1192 (job=inn_dq7mswwl76cc) title=AI产品实习生
+2026-12-04 19:11:03,558 INFO detail 440/1192 (job=inn_jda4jt0dojgd) title=图文策划专员（远程实习）
+2026-12-04 19:11:16,995 INFO detail 450/1192 (job=inn_4hjjmmvenxtk) title=网易有道｜产品运营实习生
+2026-12-04 19:11:30,693 INFO detail 460/1192 (job=inn_ahljququrbw6) title=直播运营
+2026-12-04 19:11:45,027 INFO detail 470/1192 (job=inn_zfqljzowqhax) title=机电实习生（哈尔滨）
+2026-12-04 19:11:58,132 INFO detail 480/1192 (job=inn_vubtrvrx99gp) title=用户产品实习生（LLM 标签定义方向） - 抖音电商
+2026-12-04 19:12:11,440 INFO detail 490/1192 (job=inn_yoisrakxkrq5) title=综合管理部实习生
+2026-12-04 19:12:26,056 INFO detail 500/1192 (job=inn_dliroikzx0mo) title=【网易实习】产品运营实习生-远程线上
+2026-12-04 19:12:40,401 INFO detail 510/1192 (job=inn_erc9honbxxdy) title=营销培训实习生
+2026-12-04 19:12:55,334 INFO detail 520/1192 (job=inn_pjvlahstt8ju) title=英文翻译实习（可转正）
+2026-12-04 19:13:09,025 INFO detail 530/1192 (job=inn_myz0dalwgcsx) title=文案编辑
+2026-12-04 19:13:23,735 INFO detail 540/1192 (job=inn_q3kczkhkumfo) title=产品实习生-TikTok
+2026-12-04 19:13:37,274 INFO detail 550/1192 (job=inn_0keehsxhbzrh) title=Java开发
+2026-12-04 19:13:50,562 INFO detail 560/1192 (job=inn_ure04wpoqmgo) title=开发实习生
+2026-12-04 19:14:05,478 INFO detail 570/1192 (job=inn_j31ppifo2has) title=品牌创意策划实习生(A46309)
+2026-12-04 19:14:19,850 INFO detail 580/1192 (job=inn_bqfzwqqruxbp) title=欧莱雅集团-LDB-理肤泉LRP Marketing Int
+2026-12-04 19:14:33,849 INFO detail 590/1192 (job=inn_v4trhrrb6tnz) title=AI互动产品实习生
+2026-12-04 19:14:47,761 INFO detail 600/1192 (job=inn_ps6xoppbeea6) title=项目助理 / 业务管培生实习
+2026-12-04 19:15:01,558 INFO detail 610/1192 (job=inn_gcshgbepsuvk) title=基因合成实验实习生
+2026-12-04 19:15:15,110 INFO detail 620/1192 (job=inn_xb92im3qzmsu) title=项目管理实习生
+2026-12-04 19:15:29,847 INFO detail 630/1192 (job=inn_4re6gcvkuqtc) title=嵌入式工程师
+2026-12-04 19:15:43,598 INFO detail 640/1192 (job=inn_uchvvggdsmco) title=【寒假实习】上市公司研究 · 实习生/培训生（成都线下）：
+2026-12-04 19:15:56,537 INFO detail 650/1192 (job=inn_0iaupbl6a7k4) title=开发实习生
+2026-12-04 19:16:11,338 INFO detail 660/1192 (job=inn_xs4ac4rjvvtv) title=【FY26】智驾交付系统开发实习生(A194568)
+2026-12-04 19:16:25,223 INFO detail 670/1192 (job=inn_hvqkf84ikfht) title=远程新媒体运营实习生
+2026-12-04 19:16:38,626 INFO detail 680/1192 (job=inn_u2uoj1xmdlb3) title=中央市场部实习生
+2026-12-04 19:16:56,746 INFO detail 690/1192 (job=inn_d0rnckgnmvut) title=化妆品研发助理
+2026-12-04 19:17:11,003 INFO detail 700/1192 (job=inn_qveco9iq13kq) title=固定收益业务总部自营信用投资团队实习生
+2026-12-04 19:17:24,692 INFO detail 710/1192 (job=inn_qjlut1nltpla) title=AI Agent评测实习生
+2026-12-04 19:17:38,824 INFO detail 720/1192 (job=inn_ynts3mazaiti) title=量化研究岗（实习）
+2026-12-04 19:17:52,854 INFO detail 730/1192 (job=inn_zha00uxqldsw) title=机器人数据平台开发实习生 - Seed Model
+2026-12-04 19:18:07,418 INFO detail 740/1192 (job=inn_awzfk4hbml6d) title=广州大学生！实习主助教！！
+2026-12-04 19:18:20,746 INFO detail 750/1192 (job=inn_zt7u2xx08wxm) title=算法产品经理实习生（国际化内容生态）
+2026-12-04 19:18:41,625 INFO detail 760/1192 (job=inn_hwyjklatp3gl) title=教培 大四可转正 包住
+2026-12-04 19:18:55,305 INFO detail 770/1192 (job=inn_5gi6lrrjbhgu) title=销售实习生
+2026-12-04 19:19:10,135 INFO detail 780/1192 (job=inn_qotwj2aai02l) title=（线上）仿真/机械设计评测专家
+2026-12-04 19:19:24,896 INFO detail 790/1192 (job=inn_xs9virdqnjhx) title=行政实习生
+2026-12-04 19:19:37,957 INFO detail 800/1192 (job=inn_xidnqw1xuhan) title=Marketing Intern （设计方向）
+2026-12-04 19:19:52,140 INFO detail 810/1192 (job=inn_a3xiispzvqwv) title=行业研究实习生/投资实习生
+2026-12-04 19:20:05,978 INFO detail 820/1192 (job=inn_eka2xe1exz12) title=欧莱雅集团-CPD-巴黎欧莱雅抖音电商实习生
+2026-12-04 19:20:21,149 INFO detail 830/1192 (job=inn_lzvv36xlu0yr) title=Brand Protection Intern
+2026-12-04 19:20:35,681 INFO detail 840/1192 (job=inn_fhksnewatlea) title=代驾事业部（3）产品实习生【MJ020877】
+2026-12-04 19:20:49,753 INFO detail 850/1192 (job=inn_adlhm3d9yv9z) title=光学镜头实习岗月薪5-7K上市公司包吃包住
+2026-12-04 19:21:03,123 INFO detail 860/1192 (job=inn_990fjb7zkv52) title=Deloitte Research Analyst Inte
+2026-12-04 19:21:14,587 INFO detail 870/1192 (job=inn_lbxzr6afngak) title=对象存储研发实习生
+2026-12-04 19:21:31,372 INFO detail 880/1192 (job=inn_pey2648swgnf) title=日常实习-算法实习生-创新事业部【MJ020921】
+2026-12-04 19:21:46,183 INFO detail 890/1192 (job=inn_yy4pv34h3lhd) title=项目实习生-产品及销售岗(J19242)
+2026-12-04 19:21:57,690 INFO detail 900/1192 (job=inn_lt758jhrh96a) title=AI全栈开发实习生-【增长】（北京）
+2026-12-04 19:22:11,481 INFO detail 910/1192 (job=inn_brbvdfmtb2zk) title=采购助理
+2026-12-04 19:22:25,963 INFO detail 920/1192 (job=inn_lc7qi1hctqph) title=采购实习生（肉类）(J10177)
+2026-12-04 19:22:40,003 INFO detail 930/1192 (job=inn_gu7kuhmiip2j) title=项目实习生（MTI方向）
+2026-12-04 19:22:54,564 INFO detail 940/1192 (job=inn_v1hutot2idkh) title=线下面试 | CNC 技术员实习岗
+2026-12-04 19:23:08,850 INFO detail 950/1192 (job=inn_dkemlz8cxzfp) title=HR Reward Intern HR实习生
+2026-12-04 19:23:24,333 INFO detail 960/1192 (job=inn_ujoutljtcw5i) title=高级数据分析讲师
+2026-12-04 19:23:38,870 INFO detail 970/1192 (job=inn_ufzf65vtz4dl) title=海外营销实习生（剪辑方向）
+2026-12-04 19:23:52,610 INFO detail 980/1192 (job=inn_so36fcuacmpj) title=百度网盘用户增长实习生(J107267)
+2026-12-04 19:24:07,540 INFO detail 990/1192 (job=inn_alvohyeeec7b) title=Merch Intern
+2026-12-04 19:24:21,281 INFO detail 1000/1192 (job=inn_s7mp1asjbrsm) title=电气技术员/机械技术员（实习生）
+2026-12-04 19:24:35,481 INFO detail 1010/1192 (job=inn_aplty5cz2r1n) title=3D设计实习生（北京/深圳）
+2026-12-04 19:24:49,630 INFO detail 1020/1192 (job=inn_9ctl6odpebql) title=Digital AR Intern
+2026-12-04 19:25:03,422 INFO detail 1030/1192 (job=inn_rwphjjbfooo7) title=视频数据标注
+2026-12-04 19:25:17,620 INFO detail 1040/1192 (job=inn_zfvcyrlfd00v) title=Food Safety Intern 食品安全实习生（NFL
+2026-12-04 19:25:32,256 INFO detail 1050/1192 (job=inn_pqhddrd1r7xt) title=软件测试工程师（全国招聘）
+2026-12-04 19:25:46,308 INFO detail 1060/1192 (job=inn_bif7gqar5kbp) title=策略产品实习生 - TikTok生活服务
+2026-12-04 19:25:59,838 INFO detail 1070/1192 (job=inn_kwdanbz7tvag) title=运营经理助理（运营方向实习生）(J15247)
+2026-12-04 19:26:14,411 INFO detail 1080/1192 (job=inn_of5xy34fqrkw) title=上海（国企）工商银行行政会服接待员实习生
+2026-12-04 19:26:28,764 INFO detail 1090/1192 (job=inn_1m1ywdtsu1gh) title=北京通州（国企）国家大剧院剧场接待员实习生
+2026-12-04 19:26:43,117 INFO detail 1100/1192 (job=inn_hykkowewgnhf) title=AI 产品视觉/UI 设计实习生
+2026-12-04 19:26:58,014 INFO detail 1110/1192 (job=inn_jggdpzwtlvjf) title=内容审核助理
+2026-12-04 19:27:12,290 INFO detail 1120/1192 (job=inn_wdnspmp4wced) title=信息流广告推荐算法实习生
+2026-12-04 19:27:26,989 INFO detail 1130/1192 (job=inn_yoiccik62sqa) title=电子工程师 电子光学 储备人才 新能源
+2026-12-04 19:27:39,998 INFO detail 1140/1192 (job=inn_y9wlvqphj6ro) title=厦门海沧校区助教
+2026-12-04 19:27:54,885 INFO detail 1150/1192 (job=inn_my3zx0af2ah1) title=知识产权实习生(J10020)
+2026-12-04 19:28:07,896 INFO detail 1160/1192 (job=inn_uu5obniremid) title=研发实习生(运营管理系统开发及测试)
+2026-12-04 19:28:21,411 INFO detail 1170/1192 (job=inn_bpmoi1nw9lk2) title=市场/营销
+2026-12-04 19:28:34,172 INFO detail 1180/1192 (job=inn_oeri8xy5w3h8) title=产品运营实习生(远程实习）
+2026-12-04 19:28:47,084 INFO detail 1190/1192 (job=inn_pkflnccnfijg) title=视频编导实习生
+2026-12-04 19:28:50,320 INFO raw_jobs.csv written: 1200 rows
+2026-12-04 19:28:50,323 INFO done
+2026-12-06 22:59:23,437 INFO start source=history target=1200
+2026-12-06 22:59:23,439 INFO root=C:\Users\24264\Downloads\py
+2026-12-06 22:59:23,612 INFO history: huatu national rows=8
+2026-12-06 22:59:28,067 INFO history: national-line rows=28
+2026-12-06 22:59:28,069 INFO history: seed rows=18
+2026-12-06 22:59:28,071 INFO raw_history.csv written: 54 rows
+2026-12-06 22:59:28,072 INFO done
+2026-12-06 22:59:28,073 INFO start source=shixiseng target=1200
+2026-12-06 22:59:28,074 INFO root=C:\Users\24264\Downloads\py
+2026-12-06 22:59:28,099 INFO list phase done: 1299 unique jobs
+2026-12-06 22:59:28,100 INFO detail phase: 0 pending (already done=1200, target=1200)
+2026-12-06 22:59:28,129 INFO raw_jobs.csv written: 1200 rows
+2026-12-06 22:59:28,129 INFO done
+2026-12-06 23:03:12,498 INFO start source=all target=1200
+2026-12-06 23:03:12,498 INFO root=C:\Users\24264\Downloads\py
+2026-12-06 23:03:12,505 INFO fresh run: removing C:\Users\24264\Downloads\py\data\raw_jobs.jsonl
+2026-12-06 23:03:12,506 INFO fresh run: removing C:\Users\24264\Downloads\py\data\jobs_index.json
+2026-12-06 23:03:12,507 INFO list page 1 (index=0/1200)
+2026-12-06 23:03:13,061 INFO list page 1: parsed=20 new=20 total=20
+2026-12-06 23:03:13,061 INFO list page 2 (index=20/1200)
+2026-12-06 23:03:14,327 INFO list page 2: parsed=20 new=20 total=40
+2026-12-06 23:03:14,327 INFO list page 3 (index=40/1200)
+2026-12-06 23:03:15,414 INFO list page 3: parsed=20 new=20 total=60
+2026-12-06 23:03:15,415 INFO list page 4 (index=60/1200)
+2026-12-06 23:03:17,342 INFO list page 4: parsed=20 new=20 total=80
+2026-12-06 23:03:17,342 INFO list page 5 (index=80/1200)
+2026-12-06 23:03:18,515 INFO list page 5: parsed=20 new=19 total=99
+2026-12-06 23:03:18,516 INFO list page 6 (index=99/1200)
+2026-12-06 23:03:19,917 INFO list page 6: parsed=20 new=20 total=119
+2026-12-06 23:03:19,917 INFO list page 7 (index=119/1200)
+2026-12-06 23:03:20,821 INFO list page 7: parsed=20 new=20 total=139
+2026-12-06 23:03:20,821 INFO list page 8 (index=139/1200)
+2026-12-06 23:03:22,040 INFO list page 8: parsed=20 new=20 total=159
+2026-12-06 23:03:22,040 INFO list page 9 (index=159/1200)
+2026-12-06 23:03:23,338 INFO list page 9: parsed=20 new=20 total=179
+2026-12-06 23:03:23,339 INFO list page 10 (index=179/1200)
+2026-12-06 23:03:24,819 INFO list page 10: parsed=20 new=20 total=199
+2026-12-06 23:03:24,821 INFO list page 11 (index=199/1200)
+2026-12-06 23:03:26,389 INFO list page 11: parsed=20 new=20 total=219
+2026-12-06 23:03:26,390 INFO list page 12 (index=219/1200)
+2026-12-06 23:03:27,696 INFO list page 12: parsed=20 new=20 total=239
+2026-12-06 23:03:27,696 INFO list page 13 (index=239/1200)
+2026-12-06 23:03:28,912 INFO list page 13: parsed=20 new=20 total=259
+2026-12-06 23:03:28,912 INFO list page 14 (index=259/1200)
+2026-12-06 23:03:30,163 INFO list page 14: parsed=20 new=20 total=279
+2026-12-06 23:03:30,163 INFO list page 15 (index=279/1200)
+2026-12-06 23:03:31,396 INFO list page 15: parsed=20 new=20 total=299
+2026-12-06 23:03:31,398 INFO list page 16 (index=299/1200)
+2026-12-06 23:03:32,905 INFO list page 16: parsed=20 new=20 total=319
+2026-12-06 23:03:32,905 INFO list page 17 (index=319/1200)
+2026-12-06 23:03:34,324 INFO list page 17: parsed=20 new=20 total=339
+2026-12-06 23:03:34,325 INFO list page 18 (index=339/1200)
+2026-12-06 23:03:35,613 INFO list page 18: parsed=20 new=20 total=359
+2026-12-06 23:03:35,613 INFO list page 19 (index=359/1200)
+2026-12-06 23:03:37,127 INFO list page 19: parsed=20 new=20 total=379
+2026-12-06 23:03:37,127 INFO list page 20 (index=379/1200)
+2026-12-06 23:03:38,190 INFO list page 20: parsed=20 new=20 total=399
+2026-12-06 23:03:38,192 INFO list page 21 (index=399/1200)
+2026-12-06 23:03:39,664 INFO list page 21: parsed=20 new=20 total=419
+2026-12-06 23:03:39,664 INFO list page 22 (index=419/1200)
+2026-12-06 23:03:40,612 INFO list page 22: parsed=20 new=20 total=439
+2026-12-06 23:03:40,612 INFO list page 23 (index=439/1200)
+2026-12-06 23:03:42,230 INFO list page 23: parsed=20 new=20 total=459
+2026-12-06 23:03:42,231 INFO list page 24 (index=459/1200)
+2026-12-06 23:03:43,721 INFO list page 24: parsed=20 new=20 total=479
+2026-12-06 23:03:43,721 INFO list page 25 (index=479/1200)
+2026-12-06 23:03:44,687 INFO list page 25: parsed=20 new=20 total=499
+2026-12-06 23:03:44,689 INFO list page 26 (index=499/1200)
+2026-12-06 23:03:46,490 INFO list page 26: parsed=20 new=20 total=519
+2026-12-06 23:03:46,491 INFO list page 27 (index=519/1200)
+2026-12-06 23:03:47,207 INFO list page 27: parsed=20 new=20 total=539
+2026-12-06 23:03:47,207 INFO list page 28 (index=539/1200)
+2026-12-06 23:03:48,583 INFO list page 28: parsed=20 new=20 total=559
+2026-12-06 23:03:48,583 INFO list page 29 (index=559/1200)
+2026-12-06 23:03:49,955 INFO list page 29: parsed=20 new=20 total=579
+2026-12-06 23:03:49,955 INFO list page 30 (index=579/1200)
+2026-12-06 23:03:51,217 INFO list page 30: parsed=20 new=20 total=599
+2026-12-06 23:03:51,220 INFO list page 31 (index=599/1200)
+2026-12-06 23:03:53,356 INFO list page 31: parsed=20 new=20 total=619
+2026-12-06 23:03:53,356 INFO list page 32 (index=619/1200)
+2026-12-06 23:03:54,868 INFO list page 32: parsed=20 new=20 total=639
+2026-12-06 23:03:54,868 INFO list page 33 (index=639/1200)
+2026-12-06 23:03:55,728 INFO list page 33: parsed=20 new=20 total=659
+2026-12-06 23:03:55,728 INFO list page 34 (index=659/1200)
+2026-12-06 23:03:57,095 INFO list page 34: parsed=20 new=20 total=679
+2026-12-06 23:03:57,095 INFO list page 35 (index=679/1200)
+2026-12-06 23:03:58,581 INFO list page 35: parsed=20 new=20 total=699
+2026-12-06 23:03:58,584 INFO list page 36 (index=699/1200)
+2026-12-06 23:04:00,043 INFO list page 36: parsed=20 new=20 total=719
+2026-12-06 23:04:00,043 INFO list page 37 (index=719/1200)
+2026-12-06 23:04:01,284 INFO list page 37: parsed=20 new=20 total=739
+2026-12-06 23:04:01,284 INFO list page 38 (index=739/1200)
+2026-12-06 23:04:02,830 INFO list page 38: parsed=20 new=20 total=759
+2026-12-06 23:04:02,830 INFO list page 39 (index=759/1200)
+2026-12-06 23:04:03,760 INFO list page 39: parsed=20 new=20 total=779
+2026-12-06 23:04:03,761 INFO list page 40 (index=779/1200)
+2026-12-06 23:04:04,578 INFO list page 40: parsed=20 new=20 total=799
+2026-12-06 23:04:04,582 INFO list page 41 (index=799/1200)
+2026-12-06 23:04:06,033 INFO list page 41: parsed=20 new=20 total=819
+2026-12-06 23:04:06,033 INFO list page 42 (index=819/1200)
+2026-12-06 23:04:07,402 INFO list page 42: parsed=20 new=20 total=839
+2026-12-06 23:04:07,402 INFO list page 43 (index=839/1200)
+2026-12-06 23:04:09,150 INFO list page 43: parsed=20 new=20 total=859
+2026-12-06 23:04:09,150 INFO list page 44 (index=859/1200)
+2026-12-06 23:04:12,128 INFO list page 44: parsed=20 new=20 total=879
+2026-12-06 23:04:12,128 INFO list page 45 (index=879/1200)
+2026-12-06 23:04:12,773 INFO list page 45: parsed=20 new=20 total=899
+2026-12-06 23:04:12,777 INFO list page 46 (index=899/1200)
+2026-12-06 23:04:13,970 INFO list page 46: parsed=20 new=20 total=919
+2026-12-06 23:04:13,970 INFO list page 47 (index=919/1200)
+2026-12-06 23:04:15,715 INFO list page 47: parsed=20 new=20 total=939
+2026-12-06 23:04:15,715 INFO list page 48 (index=939/1200)
+2026-12-06 23:04:17,330 INFO list page 48: parsed=20 new=20 total=959
+2026-12-06 23:04:17,330 INFO list page 49 (index=959/1200)
+2026-12-06 23:04:18,883 INFO list page 49: parsed=20 new=20 total=979
+2026-12-06 23:04:18,883 INFO list page 50 (index=979/1200)
+2026-12-06 23:04:20,532 INFO list page 50: parsed=20 new=20 total=999
+2026-12-06 23:04:20,537 INFO list page 51 (index=999/1200)
+2026-12-06 23:04:21,553 INFO list page 51: parsed=20 new=20 total=1019
+2026-12-06 23:04:21,553 INFO list page 52 (index=1019/1200)
+2026-12-06 23:04:23,349 INFO list page 52: parsed=20 new=20 total=1039
+2026-12-06 23:04:23,350 INFO list page 53 (index=1039/1200)
+2026-12-06 23:04:24,856 INFO list page 53: parsed=20 new=20 total=1059
+2026-12-06 23:04:24,856 INFO list page 54 (index=1059/1200)
+2026-12-06 23:04:25,913 INFO list page 54: parsed=20 new=20 total=1079
+2026-12-06 23:04:25,913 INFO list page 55 (index=1079/1200)
+2026-12-06 23:04:27,558 INFO list page 55: parsed=20 new=20 total=1099
+2026-12-06 23:04:27,562 INFO list page 56 (index=1099/1200)
+2026-12-06 23:04:28,754 INFO list page 56: parsed=20 new=20 total=1119
+2026-12-06 23:04:28,754 INFO list page 57 (index=1119/1200)
+2026-12-06 23:04:30,498 INFO list page 57: parsed=20 new=20 total=1139
+2026-12-06 23:04:30,498 INFO list page 58 (index=1139/1200)
+2026-12-06 23:04:31,780 INFO list page 58: parsed=20 new=20 total=1159
+2026-12-06 23:04:31,780 INFO list page 59 (index=1159/1200)
+2026-12-06 23:04:33,163 INFO list page 59: parsed=20 new=20 total=1179
+2026-12-06 23:04:33,163 INFO list page 60 (index=1179/1200)
+2026-12-06 23:04:34,399 INFO list page 60: parsed=20 new=20 total=1199
+2026-12-06 23:04:34,404 INFO list page 61 (index=1199/1200)
+2026-12-06 23:04:35,719 INFO list page 61: parsed=20 new=20 total=1219
+2026-12-06 23:04:35,719 INFO list page 62 (index=1219/1200)
+2026-12-06 23:04:37,236 INFO list page 62: parsed=20 new=20 total=1239
+2026-12-06 23:04:37,236 INFO list page 63 (index=1239/1200)
+2026-12-06 23:04:38,910 INFO list page 63: parsed=20 new=20 total=1259
+2026-12-06 23:04:38,911 INFO list page 64 (index=1259/1200)
+2026-12-06 23:04:40,643 INFO list page 64: parsed=20 new=20 total=1279
+2026-12-06 23:04:40,643 INFO list page 65 (index=1279/1200)
+2026-12-06 23:04:42,097 INFO list page 65: parsed=20 new=20 total=1299
+2026-12-06 23:04:42,108 INFO list phase done: 1299 unique jobs
+2026-12-06 23:04:42,108 INFO detail phase: 1200 pending (already done=0, target=1200)
+2026-12-06 23:04:55,336 INFO detail 10/1200 (job=inn_bqqqn429bob0) title=设备/品质技术员
+2026-12-06 23:05:09,696 INFO detail 20/1200 (job=inn_gvsjt8oibthm) title=技术操作员
+2026-12-06 23:05:22,419 INFO detail 30/1200 (job=inn_p7be6bdcuger) title=项目运营实习生（接受无经验，会培养，双休）
+2026-12-06 23:05:34,990 INFO detail 40/1200 (job=inn_t2d4npyfnnvs) title=数据标注项目-运营实习生（接受无经验，会培养，双休）
+2026-12-06 23:05:48,164 INFO detail 50/1200 (job=inn_i42gsvuaygdz) title=PR实习生（品牌推广方向）
+2026-12-06 23:06:02,744 INFO detail 60/1200 (job=inn_is5ol9gqypxe) title=平台运营专员（远程实习）
+2026-12-06 23:06:16,414 INFO detail 70/1200 (job=inn_rdiokcqftzw8) title=机械设计实习
+2026-12-06 23:06:30,990 INFO detail 80/1200 (job=inn_rncl9qk7zadc) title=【日常实习】媒介实习生(A239922)
+2026-12-06 23:06:45,856 INFO detail 90/1200 (job=inn_kvgjx1chpzeb) title=战略咨询实习生
+2026-12-06 23:06:59,850 INFO detail 100/1200 (job=inn_g3vyuagtkolx) title=校园推广实习生 (MJ051308)
+2026-12-06 23:07:14,325 INFO detail 110/1200 (job=inn_nezjyqxgl5ku) title=新媒体运营助理
+2026-12-06 23:07:28,196 INFO detail 120/1200 (job=inn_ttbdstl1bkiy) title=百词斩市场增长实习生
+2026-12-06 23:07:42,046 INFO detail 130/1200 (job=inn_gxivd4xqst17) title=新闻采编实习生
+2026-12-06 23:07:56,044 INFO detail 140/1200 (job=inn_ipf4hh5srsqh) title=生物医药与健康
+2026-12-06 23:08:09,872 INFO detail 150/1200 (job=inn_mybwiygzlnrg) title=财富策划管培生（资产管理）
+2026-12-06 23:08:23,735 INFO detail 160/1200 (job=inn_wojs0cetzhon) title=审计助理
+2026-12-06 23:08:36,163 INFO detail 170/1200 (job=inn_zzpt0ev7dguu) title=DuMate产品实习生(J107821)
+2026-12-06 23:08:50,441 INFO detail 180/1200 (job=inn_8ebejmxuzoqo) title=文案编辑
+2026-12-06 23:09:04,071 INFO detail 190/1200 (job=inn_ongeezloaecw) title=视频剪辑实习生
+2026-12-06 23:09:17,597 INFO detail 200/1200 (job=inn_ek3nvcihain9) title=日语商务代表
+2026-12-06 23:09:30,931 INFO detail 210/1200 (job=inn_qqfv9qnlwoha) title=产品运营实习生（美图宜肤-海外美妆方向）
+2026-12-06 23:09:44,814 INFO detail 220/1200 (job=inn_0ikskoe6ugv1) title=营销策划专员
+2026-12-06 23:09:58,557 INFO detail 230/1200 (job=inn_aifjbgcr8crb) title=ELLEMEN市场部实习生
+2026-12-06 23:10:12,071 INFO detail 240/1200 (job=inn_hyn5z0qdq05q) title=欧莱雅 - DONA - Sourcing Business
+2026-12-06 23:10:26,814 INFO detail 250/1200 (job=inn_ma9aqmvft20n) title=新媒体运营实习生 (MJ051411)
+2026-12-06 23:10:40,301 INFO detail 260/1200 (job=inn_slkrbqsrudyy) title=商险核保实习生
+2026-12-07 08:44:43,262 INFO start source=all target=1200
+2026-12-07 08:44:43,263 INFO root=C:\Users\24264\Downloads\py
+2026-12-07 08:44:43,277 INFO list phase done: 1299 unique jobs
+2026-12-07 08:44:43,277 INFO detail phase: 934 pending (already done=266, target=1200)
+2026-12-07 08:44:55,667 INFO detail 10/934 (job=inn_xh6tdsnryihq) title=新媒体运营实习生
+2026-12-07 08:45:08,026 INFO detail 20/934 (job=inn_8ogwxo076fup) title=Intern_Innovation Mgt/创新管理实习生(
+2026-12-07 08:45:21,942 INFO detail 30/934 (job=inn_j9xeetxsilno) title=校园市场专员
+2026-12-07 08:45:35,508 INFO detail 40/934 (job=inn_ol2qf4eelj8s) title=市场部实习生（西安）
+2026-12-07 08:45:49,246 INFO detail 50/934 (job=inn_lnzbvlhes5m0) title=全球优才寒假实践生—新一代信息技术产业集群组
+2026-12-07 08:46:02,621 INFO detail 60/934 (job=inn_yoisrakxkrq5) title=综合管理部实习生
+2026-12-07 08:46:16,415 INFO detail 70/934 (job=inn_bmbbox8lipdh) title=测试开发实习生
+2026-12-07 08:46:30,558 INFO detail 80/934 (job=inn_3kzpgmrzzy93) title=产品助理岗（偏行政）
+2026-12-07 08:46:42,624 INFO detail 90/934 (job=inn_sljqurwkev15) title=【网易实习】产品运营-远程线上
+2026-12-07 11:03:10,258 INFO start source=all target=1200
+2026-12-07 11:03:10,260 INFO root=C:\Users\24264\Downloads\py
+2026-12-07 11:03:10,285 INFO list phase done: 1299 unique jobs
+2026-12-07 11:03:10,285 INFO detail phase: 842 pending (already done=358, target=1200)
+2026-12-07 11:03:23,325 INFO detail 10/842 (job=inn_fzx7mv5bmmaq) title=项目实习生-利率销售组-华北销售组(J20005)
+2026-12-07 11:03:38,892 INFO detail 20/842 (job=inn_hrkg0sup1rwv) title=教育品实习主播（有提成）
+2026-12-07 11:03:52,735 INFO detail 30/842 (job=inn_uvsrbbvnttmj) title=外贸销售
+2026-12-07 11:04:07,161 INFO detail 40/842 (job=inn_cegk07ighhcj) title=海外运营实习生——生生科技
+2026-12-07 11:04:21,863 INFO detail 50/842 (job=inn_q6au92wfsvlz) title=AI模型评测实习生(A171322)
+2026-12-07 11:04:36,849 INFO detail 60/842 (job=inn_hr2cmyuoztss) title=数字化产品实习生
+2026-12-07 11:04:50,514 INFO detail 70/842 (job=inn_tpt1u1wn3jv6) title=采购助理
+2026-12-07 11:05:04,295 INFO detail 80/842 (job=inn_1qtysnmzkenr) title=法律实习生
+2026-12-07 11:05:17,599 INFO detail 90/842 (job=inn_z7p1gmwle6hz) title=运维技术实习生
+2026-12-07 11:05:31,807 INFO detail 100/842 (job=inn_fue1g6tqldmz) title=客户经理实习生
+2026-12-07 11:05:44,802 INFO detail 110/842 (job=inn_kjbpkd0lpqoo) title=【日常】算法工程实习生

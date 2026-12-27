@@ -1,0 +1,24 @@
+
+===== yearList =====
+  len=766
+  head: [       {         year: '2026',         url: 'https://yz.chsi.com.cn/kyzx/kydt/202602/20260228/2293449091.html'       },       {         year: '2025',         url: 'https://yz.chsi.com.cn/kyzx/kydt/202502/20250224/2293352961.html'       },       {         year: '2024',         url: 'https://yz.chsi.com.cn/kyzx/kydt/202403/20240312/2293269479.html'       },       {         year: '2023',         url: 'https://yz.chsi.com.cn/kyzx/kydt/202303/20230310/2265487748.html'       },       {         year: '2022',         url: 'https://yz.chsi.com.cn/kyzx/kydt/202203/20220311/2172338979.html'       }     ]
+
+===== tyhxList =====
+  len=22834
+  head: [       {         "name": "哲学",         "title": "哲学总分国家线趋势图",         "gjx": {           "typea": [314, 323, 333, 321, 326],           "typeb": [304, 313, 323, 311, 316]         },         "dkfs": "哲学单科分数",         "dkx": [           {             "year": "2026",             "typeaone": "41",             "typeatwo": "62",             "typebone": "38",             "typebtwo": "57"           },           {             "year": "2025",             "typeaone": "39",             "typeatwo": "59",             "typebone": "36",             "typebtwo": "54"           },           {             "year": "2024",     
+
+===== ddhxList =====
+  len=17784
+  head: [       {         "name": "体育学、体育",         "title": "体育学、体育总分国家线趋势图",         "gjx": {           "typea": [296, 305, 313, 304, 310],           "typeb": [286, 295, 303, 294, 300]         },         "dkfs": "体育学、体育单科分数",         "dkx": [           {             "year": "2026",             "typeaone": "38",             "typeatwo": "114",             "typebone": "35",             "typebtwo": "105"           },           {             "year": "2025",             "typeaone": "36",             "typeatwo": "108",             "typebone": "33",             "typebtwo": "99"           },           {             "year": "20
+
+===== zgzcList =====
+  len=1462
+  head: [       {         "name": "报考“少数民族高层次骨干人才计划”和享受少数民族照顾政策考生2022年-2024年分数线",         "title": "2022年-2024年总分国家线趋势图",         "gjx": {           "typea": [251, 251, 251],           "typeb": [251, 251, 251]         },         "dkfs": "2022年-2024年享受少数民族照顾政策考生单科分数",         "note": "注：报考“少数民族高层次骨干人才计划”考生进入复试的初试成绩基本要求为总分不低于251分。",         "dkx": [           {             "year": "2024",             "typeaone": "30",             "typeatwo": "45",             "typebone": "30",             "typebtwo": "45"           },           {             "year": "2023",             "typeaone": "30",             "typeatwo": "45",             "typebone": "30",       
+
+===== zhxList =====
+  len=29501
+  head: [       {         "yxmc": "北京大学",         "yearList": [{           "year": "2026",           "url": "https://yz.chsi.com.cn/kyzx/fsfsx34/202603/20260313/2293450316.html"         }, {           "year": "2025",           "url": "https://yz.chsi.com.cn/kyzx/fsfsx34/202503/20250312/2293356009.html"         }, {           "year": "2024",           "url": "https://yz.chsi.com.cn/kyzx/fsfsx34/202403/20240313/2293269553.html"         }, {           "year": "2023",           "url": "https://yz.chsi.com.cn/kyzx/fsfsx34/202303/20230311/2265499663.html"         }, {           "year": "2022",           "url": "https://yz.chsi.com.cn/kyzx/fsfsx34/202203/20220314/2172647545.html"         }]       }, {         
+
+===== descList =====
+  len=630
+  head: [       {         title: '国家线',         con: [           '研考国家线，是国家确定的初试成绩基本要求，包括应试科目总分要求和单科分数要求。',           '教育部根据全国不同地区经济发展情况和教育水平等，把全国31个省市自治区分为两类，分别为一区和二区。',           '教育部按照一区、二区制定并公布参加全国统考和联考考生进入复试的初试成绩基本要求。报考地处一区、二区招生单位的考生，分别为A类考生和B类考生。'         ]       },       {         title: '自划线',         con: [           '自主划线是经教育部批准的部分招生单位可自主确定考生进入复试的初试成绩基本要求及其他学术要求。',           '目前，只有34所高校有权自主划线。34所自划线高校复试工作先于其他高校进行，可以将未通过一志愿复试线的考生及时调剂至其他高校，使其他招生单位和考生的调剂更加主动。'         ]       },     ]
