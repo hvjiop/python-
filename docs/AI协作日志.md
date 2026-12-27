@@ -90,8 +90,8 @@
 
 | 案例 | 本轮修复提交 | 相关文件 |
 |---|---|---|
-| 案例 1 | `__A_FIX_COMMIT__` | `src/analysis/stats.py`、`src/analysis/verify_contract.py`、`tests/test_repro.py` |
-| 案例 2 | `__A_FIX_COMMIT__` | `src/dashboard/theme.py`、`src/dashboard/charts.py`、`src/dashboard/build_dashboard.py`、`src/dashboard/app.py`、`requirements.txt` |
-| 案例 3 | `__A_FIX_COMMIT__` | `src/analysis/stats.py`、`src/dashboard/charts.py`、`src/dashboard/filter_engine.py`、`src/dashboard/template.html`、`docs/数字对账表.md`、`docs/接口契约.md` |
+| 案例 1 | `914c5d6` | `src/analysis/stats.py`、`src/analysis/verify_contract.py`、`tests/test_repro.py` |
+| 案例 2 | `914c5d6` | `src/dashboard/theme.py`、`src/dashboard/charts.py`、`src/dashboard/build_dashboard.py`、`src/dashboard/app.py`、`requirements.txt` |
+| 案例 3 | `914c5d6` | `src/analysis/stats.py`、`src/dashboard/charts.py`、`src/dashboard/filter_engine.py`、`src/dashboard/template.html`、`docs/数字对账表.md`、`docs/接口契约.md` |
 
 > 后续整改项（B-02/C-02/C-06/D-02）完成时，请各责任人在本日志追加案例并在表格登记新 Commit。
