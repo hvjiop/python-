@@ -3,7 +3,7 @@
 
 按 docs/接口契约.md §2.2 / §2.3 / §2.5 逐项检查 C 的交付物：
 data/clean/clean_data.csv、history_clean.csv、anomaly_list.csv、quality_report.json、
-data/clean/agg/*.csv（8 张图 + KPI）。
+data/clean/agg/*.csv（9 张图 + KPI）；以及 agg_stats.json 存在性。
 
 运行：python src/analysis/verify_contract.py [--root .]
 退出码 0 = 全部通过；非 0 = 有 FAIL。
@@ -25,12 +25,17 @@ CONTRACT = {
     "chart5_province_map.csv": ["province", "job_count", "headcount_sum"],
     "chart6_skill_wordcloud.csv": ["skill", "freq", "ratio"],
     "chart7_kaoyan_line.csv": ["year", "subject", "type_a", "type_b"],
-    "chart8_two_wave_compare.csv": ["metric", "wave1_value", "wave2_value", "change_rate"],
+    "chart8_two_wave_compare.csv": ["metric", "wave1_value", "wave2_value", "change_abs",
+                                    "change_rate", "change_unit", "n1", "n2", "note"],
+    "chart9_source_trend.csv": ["source", "batch", "n_jobs", "n_monthly", "monthly_mean",
+                                "monthly_median", "n_daily", "daily_mean", "daily_median"],
     "kpi_cards.csv": ["metric_name", "value", "unit", "note"],
 }
 NUMERIC_COLS = {"salary_avg", "salary_median", "sample_count", "p10", "p25", "p50", "p75", "p90",
                 "salary_mid", "job_count", "headcount_sum", "freq", "ratio", "year",
-                "wave1_value", "wave2_value", "change_rate", "value", "type_a"}
+                "wave1_value", "wave2_value", "change_abs", "change_rate", "n1", "n2",
+                "value", "type_a", "n_jobs", "n_monthly", "monthly_mean", "monthly_median",
+                "n_daily", "daily_mean", "daily_median"}
 BAD_TOKENS = {"nan", "NaN", "NULL", "null", "None", "-1"}
 
 
@@ -80,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
             if c in NUMERIC_COLS:
                 bad = [r[c] for r in rs if r[c] not in ("",) and not _is_number(r[c])]
                 check(f"{fname}.{c} 为纯数字/空", not bad, f"示例 {bad[:3]}")
-    check("9 个聚合文件齐全", len(present) == 9, f"实际 {len(present)}")
+    check("10 个聚合文件齐全（9 图 + KPI）", len(present) == 10, f"实际 {len(present)}")
 
     # 业务约束
     try:
@@ -105,7 +110,20 @@ def main(argv: list[str] | None = None) -> int:
         a7 = pd.read_csv(root / AGG / "chart7_kaoyan_line.csv", dtype=str, keep_default_na=False)
         check("chart7 type_b 未用 A 线填充（允许为空）", (a7["type_b"] == "").all())
         a8 = pd.read_csv(root / AGG / "chart8_two_wave_compare.csv", dtype=str, keep_default_na=False)
-        check("chart8 指标数 6–10", 6 <= len(a8) <= 10, f"实际 {len(a8)}")
+        check("chart8 指标数 8", len(a8) == 8, f"实际 {len(a8)}")
+        pp = a8[a8["change_unit"] == "pp"]
+        check("chart8 占比类 change_abs=change_rate(pp)", len(pp) == 4
+              and (pp["change_abs"].astype(float) - pp["change_rate"].astype(float)).abs().max() <= 0.011)
+        a9 = pd.read_csv(root / AGG / "chart9_source_trend.csv", dtype=str, keep_default_na=False)
+        check("chart9 四批次齐全", len(a9) == 4, f"实际 {len(a9)}")
+        check("chart9 n_monthly 合计 = 1843", int(a9["n_monthly"].astype(int).sum()) == 1843,
+              f"实际 {int(a9['n_monthly'].astype(int).sum())}")
+        check("chart9 n_jobs 合计 = clean_data 行数",
+              int(a9["n_jobs"].astype(int).sum()) == len(c),
+              f"{int(a9['n_jobs'].astype(int).sum())} vs {len(c)}")
+        check("agg_stats.json 存在且可解析",
+              (root / AGG / "agg_stats.json").exists()
+              and (root / AGG / "agg_stats.json").read_text(encoding="utf-8").lstrip().startswith("{"))
         check("月薪样本数 > 0", n_monthly > 0)
         hr = pd.read_csv(root / "data/clean/history_clean.csv", dtype=str, keep_default_na=False)
         check("history_clean 覆盖 3 类", {"考研", "考公", "考编"} == set(hr["category"]))

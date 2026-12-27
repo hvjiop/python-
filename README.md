@@ -87,13 +87,17 @@ pip install -r requirements.txt
 在项目根目录打开 PowerShell：
 
 ```powershell
-.\run_all.ps1              # 断点续跑采集 + 质检 + 建库 + 整理 + 格式化 + 校验
+.\run_all.ps1              # 采集 + 质检 + 建库 + 整理 + 格式化 + 校验 + 角色C全链 + 测试
 .\run_all.ps1 -Fresh       # 先备份，再全量重采 1200 条
-.\run_all.ps1 -SkipCrawl   # 不采集，只重跑下游
+.\run_all.ps1 -SkipCrawl   # 不采集，只重跑下游（含角色C清洗/统计/存储/测试）
 .\run_all.ps1 -History     # 只刷新公考/考研历史数据
+.\run_all.ps1 -SkipC       # 只跑旧采集链，跳过角色C清洗/统计/存储/测试
+.\run_c_pipeline.ps1       # 只跑角色C：clean → stats → reconcile → 契约自检 → SQLite → 测试
+.\run_c_pipeline.ps1 -SkipDb -SkipTests   # 只重算数据产物
+.\run_c_pipeline.ps1 -Demo # 额外运行规则变更演示（临时目录，不覆盖生产产物）
 ```
 
-也可以直接双击 `run_all.cmd`（结束时会暂停窗口）。
+也可以直接双击 `run_all.cmd` 或 `run_c_pipeline.cmd`（结束时会暂停窗口）。若 PowerShell 拦截本地脚本（`AuthorizationManager 检查失败`），可用 `powershell -NoProfile -ExecutionPolicy Bypass -File .\run_c_pipeline.ps1`（或 `run_all.ps1`）执行。
 
 ### 分步执行
 
@@ -106,6 +110,32 @@ python format_data_tables.py                     # Excel / 中文表头 CSV
 python verify_data_integrity.py                  # 校验 + MANIFEST
 python build_presentation.py                     # 可选：6 页 PPT
 ```
+
+### 角色 C：清洗 / 统计 / 存储流水线
+
+角色 C 的代码全部在 `src/` 下，不依赖重新采集数据，只读现有 `data/processed/jobs_recent_1y.csv` 与 `data/raw_history.csv`：
+
+```powershell
+python src/clean/clean.py --data data/processed --history data/raw_history.csv --out data/clean
+python src/analysis/stats.py --data data/clean --out data/clean/agg
+python src/analysis/reconcile.py --data data/clean --out data/clean/agg
+python src/analysis/verify_contract.py --root .
+python src/storage/load_to_db.py
+python -m pytest -q                              # 未装 pytest 时可退回 python -m unittest discover -s tests -v
+```
+
+| 模块 | 路径 | 说明 |
+|---|---|---|
+| 清洗 | `src/clean/clean.py` | 编码/隐私/时间规范化、薪资解析、城市标准化、去重、AI 宽口径标记；输出 `clean_data.csv`（3803×59，列名详见 `docs/规则索引.md`） |
+| 统计 | `src/analysis/stats.py` | 生成 9 张图 CSV + `kpi_cards.csv` + `agg_stats.json`（bootstrap/置换检验固定 seed） |
+| 对账/契约 | `src/analysis/reconcile.py`、`src/analysis/verify_contract.py` | 50 项图表-KPI-清洗对账；66 项契约检查 |
+| 存储 | `src/storage/schema.sql`、`src/storage/load_to_db.py` | SQLite 7 表（原始/清洗/异常/问题/人工复核）+ 3 视图；`data/db/employment.db` 可整库重建，幂等 |
+| 流式去重 | `src/stream/engine.py`、`src/stream/replay.py` | 跨期两波去重、schema 校验、断点续跑；`tests/test_stream_engine.py` |
+| 规则演示 | `scripts/rule_change_demo.py` | 临时目录改 RULE-R04 演示；不触碰生产数据 |
+
+**测试与依赖**：`python -m pytest -q`（或 `python -m unittest discover -s tests -v`）覆盖清洗关键规则正反例、统计口径/对账、流式引擎。pytest 为开发依赖：`pip install -r requirements-dev.txt`；若受网络限制无法安装，可用 unittest 运行（不再依赖 pytest）。当前 34 项测试。
+
+**产物路径**：`data/clean/clean_data.csv`、`clean_history.csv`、`anomaly_list.csv`、`quality_report.json`；`data/clean/agg/` 下 9 图 CSV + `kpi_cards.csv` + `agg_stats.json` + `reconcile_report.json`；`data/db/employment.db`（7 表 3 视图，可重建）；`logs/run_c_pipeline_<时间戳>.log`。
 
 ---
 
@@ -150,6 +180,10 @@ certutil -hashfile data/raw/mohrss_W1_20261207.csv SHA256
 | [接口契约](docs/接口契约.md) | 采集→清洗→可视化三处交接标准 |
 | [维度定义](docs/维度定义.md) | 8 个分析维度的口径与数据源 |
 | [数据存储规范](docs/数据存储规范.md) | CSV + SQLite 三层结构、表结构、Git 策略 |
+| [规则清单](docs/rules.md) | 清洗/分析规则编号与实现口径（RULE-R01~R19） |
+| [规则索引](docs/规则索引.md) | 规则—代码—测试—影响量对照表（34 项测试） |
+| [统计结论](docs/统计结论.md) | 9 图结论、95%CI、p 值、AI 人工复核与可信度表 |
+| [规则变更演示](docs/规则变更演示.md) | 安全改规则：临时目录重跑、影响范围与耗时 |
 | [排期总表](docs/排期总表.md) | 六周任务分解与依赖关系 |
 | [决策记录](docs/决策记录.md) | 每个设计选择的结论与理由 |
 | [洞察假设](docs/洞察假设.md) | 9 条待验证假设与报告主线 |

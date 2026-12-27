@@ -1,191 +1,1077 @@
 {
+  "ai_related_pct": 22.43,
+  "anomaly_rows": 180,
   "city": {
-    "province_only": 105,
-    "unmapped": 0,
     "distinct_raw": 150,
     "distinct_std": 106,
-    "province_known_rate": 100.0
+    "province_known_rate": 100.0,
+    "province_only": 105,
+    "unmapped": 0
   },
-  "rows": {
-    "dropped_missing_key": 0,
-    "dropped_duplicate": 178,
-    "bad_publish_date": 0,
-    "salary_negotiable": 191,
-    "salary_unparseable": 1,
-    "salary_anomaly_rows": 2,
-    "total_in": 3981,
-    "total_out": 3803,
-    "history_in": 54
-  },
+  "columns": {},
   "dedup": {
+    "id_sets_equal": false,
+    "kept_rows": 3803,
     "key": "job_title+company+city_std",
-    "removed_rows": 178,
     "max_repost": 14,
+    "normalization": "title/company 去空白与常见标点；city 经 RULE-R04 标准化",
+    "only_in_clean": [],
+    "only_in_processed": [
+      "mohrss:81850947"
+    ],
+    "processed_dedup_path": "data/processed/jobs_recent_1y_dedup.csv",
+    "processed_dedup_rows": 3804,
+    "removed_rows": 178,
     "repost_gt1_rows": 140
   },
-  "rule_version": "clean-v1",
-  "generated_at": "2026-12-10 21:17:37",
-  "columns": {},
-  "missing": {
-    "salary_anomaly": 99.95,
-    "city_note": 97.08,
-    "exp_years": 96.13,
-    "headcount": 68.68,
-    "headcount_num": 68.68,
-    "education_rank": 58.72,
-    "skills": 52.85,
-    "skills_raw": 52.85,
-    "job_category": 51.8,
-    "education_code": 51.54,
-    "experience_code": 51.54,
-    "industry_code": 51.54,
-    "area_code": 51.54,
-    "source_url": 48.46,
-    "days_per_week": 48.46,
-    "duration": 48.46,
-    "skills_desc": 48.33,
-    "skills_norm": 48.2,
-    "skill_categories": 48.2,
-    "publish_date": 20.64,
-    "salary_min": 5.05,
-    "salary_max": 5.05,
-    "salary_mid": 5.05,
-    "salary_month_equiv": 5.05,
-    "annual_salary": 5.05,
-    "salary_unit": 5.02,
-    "city_std": 2.92,
-    "record_id": 0.0,
-    "source": 0.0,
-    "source_name": 0.0,
-    "source_group": 0.0,
-    "job_title": 0.0,
-    "company": 0.0,
-    "city": 0.0,
-    "salary_raw": 0.0,
-    "education": 0.0,
-    "experience": 0.0,
-    "industry": 0.0,
-    "collected_at": 0.0,
-    "date_basis": 0.0,
-    "description": 0.0,
-    "batch": 0.0,
-    "is_business_duplicate": 0.0,
-    "description_clean": 0.0,
-    "province": 0.0,
-    "city_tier": 0.0,
-    "salary_type": 0.0,
-    "salary_months": 0.0,
-    "salary_parse_status": 0.0,
-    "education_std": 0.0,
-    "experience_std": 0.0,
-    "skill_count": 0.0,
-    "skill_count_desc": 0.0,
-    "is_ai_related": 0.0,
-    "publish_dt": 0.0,
-    "date_source": 0.0,
-    "year": 0.0,
-    "month": 0.0,
-    "repost_count": 0.0
-  },
+  "dedup_key": "job_title+company+city_std（历史：category+job_or_school+year）",
   "distributions": {
-    "education_std": {
-      "未标注": 1843,
-      "本科": 1208,
-      "不限": 390,
-      "硕士": 205,
-      "大专": 156,
-      "博士": 1
-    },
-    "experience_std": {
-      "未标注": 3403,
-      "经验优先": 243,
-      "在校/实习": 145,
-      "不限": 10,
-      "1-3年": 2
-    },
     "city_tier": {
       "一线": 1496,
       "三线及以下": 937,
-      "新一线": 796,
       "二线": 463,
+      "新一线": 796,
       "未知": 111
     },
+    "education_std": {
+      "不限": 390,
+      "博士": 1,
+      "大专": 156,
+      "未标注": 1843,
+      "本科": 1208,
+      "硕士": 205
+    },
+    "experience_std": {
+      "1-3年": 2,
+      "不限": 10,
+      "在校/实习": 145,
+      "未标注": 3403,
+      "经验优先": 243
+    },
     "salary_type": {
-      "monthly": 1843,
       "daily": 1768,
+      "monthly": 1843,
       "negotiable": 191,
       "unknown": 1
     },
     "source_group": {
-      "shixiseng": 1960,
-      "mohrss": 1843
+      "mohrss": 1843,
+      "shixiseng": 1960
     }
   },
+  "encoding": {
+    "before_pattern_totals": {
+      "hex_escape": 452,
+      "html_entity": 0,
+      "literal_entity": 24,
+      "replacement_char": 0
+    },
+    "residue_after": 0,
+    "rows_fixed": 57,
+    "rows_with_residue_in_raw": 57,
+    "samples": [
+      {
+        "after_fragment": "岗位职责\n欢迎对半导体行业感兴趣的同学加入，岗位可以系统学习半导体供应链、工艺及产品相关知识：\n负责认证样品的前后测试安排、测试数据收集\n协助测试程序安排以及硬件发布数据收集\n处理",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_laoydatnvlnm"
+      },
+      {
+        "after_fragment": "职责描述:1. Assist with data collecting and analyzing .2. Maintain basic data in SAP, Supply O",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "关隐私协议协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_d7tdisdtcelg"
+      },
+      {
+        "after_fragment": "我们的工作是:\n1.部门内部沟通相关工作\n部门内部沟通邮件、Blog.\n制作部门活动短视频\n2.帮助部门日常工作\n帮助员工提交内部需求ticket, 如去工厂领取样品， 寄送样品用",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_rdzopfp8ofsz"
+      },
+      {
+        "after_fragment": "职责描述:\n负责 IPB/RBU/ESP/DPB 项目的 CSW 软件刷写、基础测试、下线测试、运行时测试、版本发布测试\n搭建 BGSV CSW 相关测试环境\n协助跟进 OPL 进",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_kyxkpx3fkosp"
+      },
+      {
+        "after_fragment": "职责描述:\nDevelop AI-powered skills and applications based on business requirements.\nExplore a",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_g0yapksphxm2"
+      },
+      {
+        "after_fragment": "岗位职责\n参与搭建基于 AI 能力的支持团队自动化工具 / 智能代理，赋能测试支持流程；\n负责项目实验室测试环境调整、适配与切换工作；\n配合项目远程测试工作，完成样品测试、跳线操作",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_8hlkfxpx2136"
+      },
+      {
+        "after_fragment": "岗位职责\n1.协助工程师完成非标自动化设备的机械、电气等，包括方案设计、零部件选型、图纸绘制、程序调试等。\n2.参与机器人集成项目的实施，包括工业机器人（如 KUKA）的安装、调试",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_wbggzokoizbk"
+      },
+      {
+        "after_fragment": "职责描述:1. 参与计算机视觉应⽤项⽬的研发与开发： 协助团队进⾏需求分析、系统设计、编码实现和测试优化。2. 后端服务开发： 使⽤Python（例如Flask, Django, ",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "关隐私协议协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_w8bnsedfsn2b"
+      },
+      {
+        "after_fragment": "职责描述：\n驱动计算机视觉模型的AI Ops闭环，核⼼聚焦于⽤⼾端反馈图像的收集、清洗与预处理；管理数据标注流程，触发模型\n重训，并开展系统性的模型评测与Bad Case分析。\n利",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_1o0eewvtbwme"
+      },
+      {
+        "after_fragment": "岗位定位\n我们是博世中国雇主品牌团队，负责让顶尖的科技人才看见真实的博世。这份实习以内容创作为主轴：你将以小红书为主阵地，深度理解博世的品牌与文化，把公司的技术故事、职场日常和雇主",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "私协议\r\n协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_usvofb1rfb4i"
+      },
+      {
+        "after_fragment": "关于我们 博世集团（Bosch Group）成立于1886年，全称是罗伯特·博世有限公司（BOSCH），是德国的工业企业之一，从事汽车与智能交通技术、工业技术、消费品和能源及建筑技",
+        "before_counts": {
+          "hex_escape": 0,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "隐私协议 协议地址：请通过访问博世中国官方主页，博世在中国＆gt;加入博世＆gt;工作机会，在网上招聘数据隐私声明；",
+        "record_id": "shixiseng:inn_cqcc2rqbwknh"
+      },
+      {
+        "after_fragment": "江苏警官学院招聘信息\n\n一、招聘对象\n江苏警官学院管理辅助岗1人。\n二、人员性质\n学院编制外人员。应聘人员与南京鼓楼人力资源有限公司签订劳务派遣劳动合同，由该公司派遣至江苏警官学院",
+        "before_counts": {
+          "hex_escape": 22,
+          "html_entity": 0,
+          "literal_entity": 2,
+          "replacement_char": 0
+        },
+        "before_fragment": "江苏警官学院招聘信息x5c;nx5c;n一、招聘对象x5c;n江苏警官学院管理辅助岗1人。x5c;n二、人员性质x5c;n学院编制外人员。应",
+        "record_id": "mohrss:81851041"
+      },
+      {
+        "after_fragment": "南京鲜供达食品供应链管理有限责任公司综合文秘岗位招聘简章\n\n根据工作需求，我单位拟面向社会公开招聘1名工作人员（劳务派遣）。\n一、招聘计划\n招聘综合文秘岗位1名。\n工作地点：栖霞区",
+        "before_counts": {
+          "hex_escape": 34,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南京鲜供达食品供应链管理有限责任公司综合文秘岗位招聘简章x5c;nx5c;n根据工作需求xff0c;我单位拟面向社会公开招聘1名工作人员（劳务派遣）。x5c;n一、招聘计划x5",
+        "record_id": "mohrss:81386080"
+      },
+      {
+        "after_fragment": "1、能够掌握CAD软件的基本操作，会基本的制图和绘图工作，\n2、具有较强的责任心，一切以客户为中心，能和客户沟通等工作；\n3、具有较强的团队合作精神和及执行能力；\n4、工作态度严谨",
+        "before_counts": {
+          "hex_escape": 10,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "1、能够掌握CAD软件的基本操作xff0c;会基本的制图和绘图工作xff0c;x5c;n2、具有较强的责任心xff0c;一切以客户为中心xff0c;能和",
+        "record_id": "mohrss:81850988"
+      },
+      {
+        "after_fragment": "【工作内容】\n-负责公司产品质量管理体系的建立与持续改进，确保产品符合客户及行业标准；\n-主导生产过程中的质量控制，监督和分析质量问题，推动问题闭环解决；\n-协调跨部门合作，参与新",
+        "before_counts": {
+          "hex_escape": 18,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "【工作内容】x5c;n-负责公司产品质量管理体系的建立与持续改进xff0c;确保产品符合客户及行业标准；x5c;n-主导生产过程中的",
+        "record_id": "mohrss:78546863"
+      },
+      {
+        "after_fragment": "【职位描述】：\n1、电气技术岗；\n2、探究、实操工厂大型电路系统,技术含量高；\n3、电气设备的日常管理与维护\n4、电气设备故障检修\n5、检修电机、自动控制仪器仪表和PLC等\n【任职",
+        "before_counts": {
+          "hex_escape": 13,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "【职位描述】xff1a;x5c;n1、电气技术岗；x5c;n2、探究、实操工厂大型电路系统,技术含量高；x5c;n3、电气设备的日常",
+        "record_id": "mohrss:81851038"
+      },
+      {
+        "after_fragment": "职位要求：\n1.负责工程项目各类资料的收集、整理、归档及保管，确保资料规范完整；协助完成工程标书的编制、排版、装订及内容核对，保障标书符合招标要求。\n2.完成资料录入、扫描、台账更",
+        "before_counts": {
+          "hex_escape": 12,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "职位要求xff1a;x5c;n1.负责工程项目各类资料的收集、整理、归档及保管xff0c;确保资料规范完整；协助完成工程标书的编",
+        "record_id": "mohrss:81850993"
+      },
+      {
+        "after_fragment": "办公室文员 1 3000-4000元/月 中专以上学历，有2年以上文员、财务助理工作经验\n仓库开单员 2 3000-4000元/月 中专以上学历，有2年以上仓库工作经验",
+        "before_counts": {
+          "hex_escape": 8,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "办公室文员x9;1x9;3000-4000元/月x9;中专以上学历，有2年以上文员、财务助理工作经验xa;仓库开单员x9;2x9;",
+        "record_id": "mohrss:81851081"
+      },
+      {
+        "after_fragment": "网络管理员 1 4500-6000元/月，五险+意外伤害险+年终奖 25-45岁，大专及以上学历，计算机网络、网络工程等信息类专业；2年以上企业网络管理工作经验\n设备文员 1 45",
+        "before_counts": {
+          "hex_escape": 12,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "网络管理员x9;1x9;4500-6000元/月，五险+意外伤害险+年终奖x9;25-45岁，大专及以上学历，计算机网络、网络工程",
+        "record_id": "mohrss:81851082"
+      },
+      {
+        "after_fragment": "鼓楼环境卫生服务有限责任公司岗位招聘简章\n\n根据工作需求，我单位拟面向社会公开招聘5名工作人员（劳务派遣）。\n一、招聘计划\n招聘水洗员岗位5名。\n二、报考对象范围和条件\n1.45周",
+        "before_counts": {
+          "hex_escape": 42,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "鼓楼环境卫生服务有限责任公司岗位招聘简章x5c;nx5c;n根据工作需求xff0c;我单位拟面向社会公开招聘5名工作人员（劳务派遣）。x5c;n一、招聘计划x5",
+        "record_id": "mohrss:81631491"
+      },
+      {
+        "after_fragment": "1、熟悉产品的检验标准、图纸、工艺、检验文件等；\n2、严格根据成品检验规程及设备操作规程进行检验工作，真实记录检验数据；\n3、熟悉并掌握相关产品的质量标准，检验规范及操作规程，以标",
+        "before_counts": {
+          "hex_escape": 10,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "1、熟悉产品的检验标准、图纸、工艺、检验文件等；x5c;n2、严格根据成品检验规程及设备操作规程进行检验工作xff0c;真实记录检验数据；x5c;n3、熟悉并掌握相关产",
+        "record_id": "mohrss:80471987"
+      },
+      {
+        "after_fragment": "职责描述：\n1、全面负责冲压车间生产运营管理；\n2、统筹产品试模、样品试制与批量冲压生产，落实生产计划，保障交期；\n3、负责冲压模具日常保养、故障抢修、试产对接；\n4、管控冲压产品",
+        "before_counts": {
+          "hex_escape": 22,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "职责描述xff1a;x5c;n1、全面负责冲压车间生产运营管理；x5c;n2、统筹产品试模、样品试制与批量冲压生产xff0c;落",
+        "record_id": "mohrss:81469146"
+      },
+      {
+        "after_fragment": "负责客房卫生的打扫以及物品的配备，底薪加计件",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "负责客房卫生的打扫以及物品的配备xff0c;底薪加计件",
+        "record_id": "mohrss:81850945"
+      },
+      {
+        "after_fragment": "负责冷菜制作及摆盘，有酒店工作经验优先",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "负责冷菜制作及摆盘xff0c;有酒店工作经验优先",
+        "record_id": "mohrss:81851043"
+      },
+      {
+        "after_fragment": "负责餐饮后厨择菜，洗碗，卫生",
+        "before_counts": {
+          "hex_escape": 2,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "负责餐饮后厨择菜xff0c;洗碗xff0c;卫生",
+        "record_id": "mohrss:81850946"
+      },
+      {
+        "after_fragment": "光学玻璃的研磨与抛光，产品主要用于半导体检测和应用。工作车间常年恒温无灰尘，要求员工勤劳爱岗敬业，愿意学习新技术新工艺。",
+        "before_counts": {
+          "hex_escape": 3,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "光学玻璃的研磨与抛光xff0c;产品主要用于半导体检测和应用。工作车间常年恒温无灰尘xff0c;要求员工勤劳爱岗敬业xff0c;愿意学习新技",
+        "record_id": "mohrss:81851045"
+      },
+      {
+        "after_fragment": "负责机关单位直属酒店室内公共区域卫生，包食宿，五险一金，带薪年假",
+        "before_counts": {
+          "hex_escape": 3,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "负责机关单位直属酒店室内公共区域卫生xff0c;包食宿xff0c;五险一金xff0c;带薪年假",
+        "record_id": "mohrss:81850947"
+      },
+      {
+        "after_fragment": "六合新材料电子厂招聘\n恒温无尘车间（要穿无尘服）\n岗位：设备人员\n要求：18-40周岁以下，本科学历，机电自动化相关专业，要有电工证\n待遇：包吃，单休，三节福利，节假日正常放假，空",
+        "before_counts": {
+          "hex_escape": 19,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "六合新材料电子厂招聘x5c;n恒温无尘车间（要穿无尘服）x5c;n岗位xff1a;设备人员x5c;n要求xff1a;18-40周岁以下xff",
+        "record_id": "mohrss:80408255"
+      },
+      {
+        "after_fragment": "南京六合八百CNC加工中心\n\n岗位：CNC加工中心操作工/编程调试\n\n要求：50周岁以内，年轻人优先\n\n内容：\n1.机加工行业从业3年及以上，年限越长越优\n2.会操作4米/5米/6",
+        "before_counts": {
+          "hex_escape": 19,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南京六合八百CNC加工中心x5c;nx5c;n岗位xff1a;CNC加工中心操作工/编程调试x5c;nx5c;n要求xff1a;50周岁以内xff",
+        "record_id": "mohrss:80408256"
+      },
+      {
+        "after_fragment": "六合雄州机械厂\n铸造/锻造工简单活\n42-58周岁\n8:00-18:00有加班单休\n月5400-6300有补贴包吃住节日福利\n联系：[手机号已脱敏]（微信同号）",
+        "before_counts": {
+          "hex_escape": 6,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "六合雄州机械厂x5c;n铸造/锻造工简单活x5c;n42-58周岁x5c;n8:00-18:00有加班单休x5c;n月5400-630",
+        "record_id": "mohrss:80408230"
+      },
+      {
+        "after_fragment": "南京市六合区龙池电子厂组装配电柜招聘\n恒温车间/环境好\n时间:长白班8：00-20：00中午/傍晚均有休息单休\n内容:对生产生产的配电箱配件进行组装等\n要求:做过组装/打螺丝的优先",
+        "before_counts": {
+          "hex_escape": 14,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南京市六合区龙池电子厂组装配电柜招聘x5c;n恒温车间/环境好x5c;n时间:长白班8xff1a;00-20xff1a;00中午/傍晚均有休息单休x5c;n",
+        "record_id": "mohrss:81606246"
+      },
+      {
+        "after_fragment": "南京市六合区东门厂区招聘\n数控加工中心\n1、负责程序的编写（会手编和软件编程）；\n2、数控设备（法拉克系统）的加工操作；\n3、负责数控设备工艺程序与设备的调整和刀具的选择；\n4、协",
+        "before_counts": {
+          "hex_escape": 12,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南京市六合区东门厂区招聘x5c;n数控加工中心x5c;n1、负责程序的编写（会手编和软件编程）；x5c;n2、数控设备（法拉克系统）的加工操作；",
+        "record_id": "mohrss:81557417"
+      },
+      {
+        "after_fragment": "南京市六合区东门金属厂招聘\n岗位：拧螺丝坐班长期稳定简单活\n时间：长白班早7晚6忙时会加班，加班有加班费\n地址：南京六合雄州东门\n联系：[手机号已脱敏]（微信同号）",
+        "before_counts": {
+          "hex_escape": 9,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南京市六合区东门金属厂招聘x5c;n岗位xff1a;拧螺丝坐班长期稳定简单活x5c;n时间xff1a;长白班早7晚6忙时会加班xff0c;加班有加",
+        "record_id": "mohrss:81386158"
+      },
+      {
+        "after_fragment": "岗位职责\n1.负责员工入离职手续办理，维护员工花名册、人事档案完整性；\n2.协助开展招聘工作，筛选简历并安排面试流程；\n3.负责考勤统计与确认，确保数据真实准确；\n4.处理日常行政",
+        "before_counts": {
+          "hex_escape": 23,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "岗位职责x5c;n1.负责员工入离职手续办理xff0c;维护员工花名册、人事档案完整性；x5c;n2.协助开展招聘工作xff0c",
+        "record_id": "mohrss:81851019"
+      },
+      {
+        "after_fragment": "检验员（长白班）\n1、无需经验，在工作中帮教看懂图纸，学会使用卡尺，千分尺；\n2、遵循公司对成品品质的相关要求及检验标准，进行检验、判定、记录；\n3、发现不合格品时依据验退流程进行",
+        "before_counts": {
+          "hex_escape": 10,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "检验员（长白班）x5c;n1、无需经验xff0c;在工作中帮教看懂图纸xff0c;学会使用卡尺xff0c;千分尺；x5c;n2、遵循公司",
+        "record_id": "mohrss:78546763"
+      },
+      {
+        "after_fragment": "数控操机（12小时两班倒、上六休一）\n1、从事数控车床、车铣复合机的操作，以及完成车间5S相关工作；\n2、能够识图，使用基本的检测工具（游标卡尺、千分尺等），不会的有师傅教；\n3、",
+        "before_counts": {
+          "hex_escape": 16,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "数控操机（12小时两班倒、上六休一）x5c;n1、从事数控车床、车铣复合机的操作xff0c;以及完成车间5S相关工作；x5c;n2、能够识图xff0c;使用",
+        "record_id": "mohrss:78546764"
+      },
+      {
+        "after_fragment": "熟悉电力系统一次图，了解电气设备二次回路图，熟悉电工基础知识，有电工证者优先。",
+        "before_counts": {
+          "hex_escape": 3,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "熟悉电力系统一次图xff0c;了解电气设备二次回路图xff0c;熟悉电工基础知识xff0c;有电工证者优先。",
+        "record_id": "mohrss:81850992"
+      },
+      {
+        "after_fragment": "熟悉电气原理图的基础知识，熟悉电气设备、常用仪器仪表、测试设备在电气图中的文字符号和图形符号，熟悉常规设备的测试方法，熟悉常用的绝缘试验及直流电阻测量的原理接线图。",
+        "before_counts": {
+          "hex_escape": 3,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "熟悉电气原理图的基础知识xff0c;熟悉电气设备、常用仪器仪表、测试设备在电气图中的文字符号和图形符号xff0c;熟悉常规设备的测试方法xff0",
+        "record_id": "mohrss:81850991"
+      },
+      {
+        "after_fragment": "车间制袋机机手 5 4000-5000元/月 22-45岁",
+        "before_counts": {
+          "hex_escape": 4,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "车间制袋机机手x9;5x9;4000-5000元/月x9;22-45岁xa;",
+        "record_id": "mohrss:81851075"
+      },
+      {
+        "after_fragment": "采购员 2 3000-3500元/月，五险 有采购经验优先\n仓库管理员 2 3000-3500元/月，五险 有仓管经验优先\n人事行政文员 1 3000-3500元/月，五险 有行政",
+        "before_counts": {
+          "hex_escape": 12,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "采购员x9;2x9;3000-3500元/月，五险x9;有采购经验优先xa;仓库管理员x9;2x9;3000-3500元/月，",
+        "record_id": "mohrss:81851080"
+      },
+      {
+        "after_fragment": "要求：本科及以上学历，优先编导专业新媒体专业市场营销高分子材料等相关专业;有自媒体短视频运营B2B新材料行业或展会策划经验者优先",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "要求xff1a;本科及以上学历，优先编导专业新媒体专业市场营销高分子材料等相关专业;有自媒体短视频运营B2B新材料行业或展会",
+        "record_id": "mohrss:81836629"
+      },
+      {
+        "after_fragment": "工科类专业福利待遇：五险一金带薪年假年终奖金技术储备生留任奖等英语可作为工作语言",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "工科类专业福利待遇xff1a;五险一金带薪年假年终奖金技术储备生留任奖等英语可作为工作语言",
+        "record_id": "mohrss:81836608"
+      },
+      {
+        "after_fragment": "会计财务相关专业福利待遇：五险一金带薪年假年终奖金英语可作为工作语言",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "会计财务相关专业福利待遇xff1a;五险一金带薪年假年终奖金英语可作为工作语言",
+        "record_id": "mohrss:81836609"
+      },
+      {
+        "after_fragment": "1负责大发光小发光胶体金甲乙流产品销售，寻找目标客户，介绍产品信息，促成合作2完成企业产品销售目标;3了解辖区内机器使用情况，按月进行回访跟踪了解辖区内经销商订货情况，按月向公司上",
+        "before_counts": {
+          "hex_escape": 2,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "反馈信息并妥善处理相关问题4参与制定本区域的销售计划任职要求xff1a;1身体健康，高中以上学历2喜欢销售工作3善长借助网络，AI等工具分析客户需求，了解本区域市场需求变化，善于拟",
+        "record_id": "mohrss:81836887"
+      },
+      {
+        "after_fragment": "1负责大发光小发光胶体金甲乙流产品销售，寻找目标客户，介绍产品信息，促成合作2完成企业产品销售目标;3了解辖区内机器使用情况，按月进行回访跟踪了解辖区内经销商订货情况，按月向公司上",
+        "before_counts": {
+          "hex_escape": 2,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "反馈信息并妥善处理相关问题4参与制定本区域的销售计划任职要求xff1a;1身体健康，高中以上学历2喜欢销售工作3善长借助网络，AI等工具分析客户需求，了解本区域市场需求变化，善于拟",
+        "record_id": "mohrss:81836889"
+      },
+      {
+        "after_fragment": "1负责大发光小发光胶体金甲乙流产品销售，寻找目标客户，介绍产品信息，促成合作2完成企业产品销售目标;3了解辖区内机器使用情况，按月进行回访跟踪了解辖区内经销商订货情况，按月向公司上",
+        "before_counts": {
+          "hex_escape": 2,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "反馈信息并妥善处理相关问题4参与制定本区域的销售计划任职要求xff1a;1身体健康，高中以上学历2喜欢销售工作3善长借助网络，AI等工具分析客户需求，了解本区域市场需求变化，善于拟",
+        "record_id": "mohrss:81836886"
+      },
+      {
+        "after_fragment": "学历：大学本科及以上，电气类物资管理机械工程工程管理等理工科相关专业可适当放宽至大专学历需求专业：电气类物资管理机械工程工程管理等岗位职责：常驻现场项目部开展相关工作，包括但不限于",
+        "before_counts": {
+          "hex_escape": 10,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "学历xff1a;大学本科及以上，电气类物资管理机械工程工程管理等理工科相关专业可适当放宽至大专学历需求专业xff1a;电气类",
+        "record_id": "mohrss:81836880"
+      },
+      {
+        "after_fragment": "要求：本科及以上学历，高分子材料染整轻化相关专业",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "要求xff1a;本科及以上学历，高分子材料染整轻化相关专业",
+        "record_id": "mohrss:81836630"
+      },
+      {
+        "after_fragment": "要求：本科学历，机械电气相关专业",
+        "before_counts": {
+          "hex_escape": 1,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "要求xff1a;本科学历，机械电气相关专业",
+        "record_id": "mohrss:81836631"
+      },
+      {
+        "after_fragment": "禽苗区域销售经理（云南贵州区域或东北区域）1.岗位职责（1）市场开拓与维护：负责所辖区域内经销商规模化养殖场，以及大型养殖集团的开发与维护，建立并深化客情关系（2）产品推广与技术服",
+        "before_counts": {
+          "hex_escape": 10,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "理（云南贵州区域或东北区域）1.岗位职责（1）市场开拓与维护xff1a;负责所辖区域内经销商规模化养殖场，以及大型养殖集团的开发与维护，建立并深化客情关系（2）产品推广与技术服务x",
+        "record_id": "mohrss:81836601"
+      },
+      {
+        "after_fragment": "猪苗技术服务专家（广东海南湖南和湖北浙江江西和福建市场）1.岗位职责（1）技术推广与培训：承担公司北方区域禽用疫苗的售前售中售后技术支持工作面向经销商团队规模化养殖场及内部销售人员",
+        "before_counts": {
+          "hex_escape": 9,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "南和湖北浙江江西和福建市场）1.岗位职责（1）技术推广与培训xff1a;承担公司北方区域禽用疫苗的售前售中售后技术支持工作面向经销商团队规模化养殖场及内部销售人员，开展产品知识免疫",
+        "record_id": "mohrss:81836602"
+      },
+      {
+        "after_fragment": "要求：1有农资化肥经验优先，自带资源优先;2能接受下乡地州出差，能吃苦，沟通能力强，有团队精神;3持有C1驾照会开车优先职责：1面向云南全省开发农资经销商;2开发经销商乡镇农资店种",
+        "before_counts": {
+          "hex_escape": 3,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "要求xff1a;1有农资化肥经验优先，自带资源优先;2能接受下乡地州出差，能吃苦，沟通能力强，有团队精神;3持有C1驾照会开",
+        "record_id": "mohrss:81836874"
+      },
+      {
+        "after_fragment": "六合东门汽配厂招聘\n岗位：叉车工\n要求：要有叉车工经验，有叉车证\n时间：7:30-19:30\n地址：南京六合雄州\n联系：[手机号已脱敏]（微信同号）",
+        "before_counts": {
+          "hex_escape": 11,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "六合东门汽配厂招聘x5c;n岗位xff1a;叉车工x5c;n要求xff1a;要有叉车工经验xff0c;有叉车证x5c;n时间xff1a;7",
+        "record_id": "mohrss:81631521"
+      },
+      {
+        "after_fragment": "本地外地均可\n南京市六合区瓜埠纺织厂招聘\n岗位：普工（无需经验）\n内容：机器生产出来的印染面料用推车接，接满一车后把推车推送至指定区域即可，简单活，有手就能做\n时间：8:00-20",
+        "before_counts": {
+          "hex_escape": 15,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "本地外地均可x5c;n南京市六合区瓜埠纺织厂招聘x5c;n岗位xff1a;普工（无需经验）x5c;n内容xff1a;机器生产出来的印",
+        "record_id": "mohrss:81511475"
+      },
+      {
+        "after_fragment": "岗位要求：本岗位适合，年满18~35周岁（退伍军人优先）五官端正无色盲色弱听力正常无残疾无平足无口吃肝功能正常无传染性疾病无先天性疾病无精神类疾病和相关病史有厨师经验者优先需持证上",
+        "before_counts": {
+          "hex_escape": 6,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "岗位要求xff1a;本岗位适合，年满18x7e;35周岁（退伍军人优先）五官端正无色盲色弱听力正常无残疾无平足无口吃肝功能正常无",
+        "record_id": "mohrss:81836892"
+      },
+      {
+        "after_fragment": "岗位要求：本岗位适合，高中及中专以上学历,年满18~35周岁（退伍军人优先），需持证上岗，无经验者可获取相应证书后上岗报名时须通过我公司面试，政审合格，符合船员体检标准具体为：;身",
+        "before_counts": {
+          "hex_escape": 7,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "岗位要求xff1a;本岗位适合，高中及中专以上学历,年满18x7e;35周岁（退伍军人优先），需持证上岗，无经验者可获取相应证书",
+        "record_id": "mohrss:81836890"
+      },
+      {
+        "after_fragment": "岗位要求：本岗位适合，高中及中专以上学历,年满18~35周岁（退伍军人优先），需持证上岗，无经验者可获取相应证书后上岗报名时须通过我公司面试，政审合格，符合船员体检标准具体为：;身",
+        "before_counts": {
+          "hex_escape": 7,
+          "html_entity": 0,
+          "literal_entity": 0,
+          "replacement_char": 0
+        },
+        "before_fragment": "岗位要求xff1a;本岗位适合，高中及中专以上学历,年满18x7e;35周岁（退伍军人优先），需持证上岗，无经验者可获取相应证书",
+        "record_id": "mohrss:81836891"
+      }
+    ]
+  },
+  "fields": {
+    "area_code": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1960,
+      "missing_in_raw": 2014
+    },
+    "batch": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "city": {
+      "dropped": 178,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "collected_at": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "company": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "date_basis": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "days_per_week": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1843,
+      "missing_in_raw": 1967
+    },
+    "description": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "duration": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1843,
+      "missing_in_raw": 1967
+    },
+    "education": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "education_code": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1960,
+      "missing_in_raw": 2014
+    },
+    "experience": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "experience_code": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1960,
+      "missing_in_raw": 2014
+    },
+    "headcount": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 2612,
+      "missing_in_raw": 2713
+    },
+    "industry": {
+      "dropped": 0,
+      "filled": 2781,
+      "missing_in_clean": 0,
+      "missing_in_raw": 2781
+    },
+    "industry_code": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1960,
+      "missing_in_raw": 2014
+    },
+    "is_business_duplicate": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "job_category": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1970,
+      "missing_in_raw": 2024
+    },
+    "job_title": {
+      "dropped": 178,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "publish_date": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 785,
+      "missing_in_raw": 814
+    },
+    "record_id": {
+      "dropped": 178,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "salary_max": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 192,
+      "missing_in_raw": 199
+    },
+    "salary_min": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 192,
+      "missing_in_raw": 199
+    },
+    "salary_raw": {
+      "dropped": 178,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "salary_unit": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 191,
+      "missing_in_raw": 199
+    },
+    "skills": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 2010,
+      "missing_in_raw": 2139
+    },
+    "source": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "source_group": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "source_name": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 0,
+      "missing_in_raw": 0
+    },
+    "source_url": {
+      "dropped": 0,
+      "filled": 0,
+      "missing_in_clean": 1843,
+      "missing_in_raw": 1967
+    }
+  },
+  "history": {
+    "in": 54,
+    "out": 54,
+    "removed": 0
+  },
+  "missing": {
+    "annual_salary": 5.05,
+    "area_code": 51.54,
+    "batch": 0.0,
+    "city": 0.0,
+    "city_note": 97.08,
+    "city_std": 2.92,
+    "city_tier": 0.0,
+    "collected_at": 0.0,
+    "company": 0.0,
+    "date_basis": 0.0,
+    "date_source": 0.0,
+    "days_per_week": 48.46,
+    "description": 0.0,
+    "description_clean": 0.0,
+    "duration": 48.46,
+    "education": 0.0,
+    "education_code": 51.54,
+    "education_rank": 58.72,
+    "education_std": 0.0,
+    "exp_years": 96.13,
+    "experience": 0.0,
+    "experience_code": 51.54,
+    "experience_std": 0.0,
+    "headcount": 68.68,
+    "headcount_num": 68.68,
+    "industry": 0.0,
+    "industry_code": 51.54,
+    "is_ai_related": 0.0,
+    "is_business_duplicate": 0.0,
+    "job_category": 51.8,
+    "job_title": 0.0,
+    "month": 0.0,
+    "province": 0.0,
+    "publish_date": 20.64,
+    "publish_dt": 0.0,
+    "record_id": 0.0,
+    "repost_count": 0.0,
+    "salary_anomaly": 99.95,
+    "salary_max": 5.05,
+    "salary_mid": 5.05,
+    "salary_min": 5.05,
+    "salary_month_equiv": 5.05,
+    "salary_months": 0.0,
+    "salary_parse_status": 0.0,
+    "salary_raw": 0.0,
+    "salary_type": 0.0,
+    "salary_unit": 5.02,
+    "skill_categories": 48.2,
+    "skill_count": 0.0,
+    "skill_count_desc": 0.0,
+    "skills": 52.85,
+    "skills_desc": 48.33,
+    "skills_norm": 48.2,
+    "skills_raw": 52.85,
+    "source": 0.0,
+    "source_group": 0.0,
+    "source_name": 0.0,
+    "source_url": 48.46,
+    "year": 0.0
+  },
+  "outputs": {
+    "clean_data": "clean_data.csv",
+    "columns": 59,
+    "files": {
+      "anomaly_list.csv": {
+        "rows": 180,
+        "sha256": "588aedb366eae3ba892ff139a9274edc8643b852f78bcdf8cbbbc54aa2a253a7"
+      },
+      "clean_data.csv": {
+        "columns": 59,
+        "rows": 3803,
+        "sha256": "6eba4b98de2a62cafc6ad275085b802c6919a032b121e58167964b7ead7c8b21"
+      },
+      "history_clean.csv": {
+        "columns": 12,
+        "rows": 54,
+        "sha256": "7936e61fdd4e74ae5321ab8f2bf6f57e0e229db428da069b9482305ec4aaab54"
+      }
+    },
+    "rows": 3803
+  },
+  "pii": {
+    "after_rows": 0,
+    "email": 0,
+    "landline": 1,
+    "masked_chars_rows": 1,
+    "phone": 0,
+    "rows_with_pii": 1
+  },
+  "row_conservation": {
+    "closed": true,
+    "dropped_duplicate": 178,
+    "dropped_missing_key": 0,
+    "total_in": 3981,
+    "total_out": 3803
+  },
+  "rows": {
+    "bad_publish_date": 0,
+    "dropped_duplicate": 178,
+    "dropped_missing_key": 0,
+    "history_out": 54,
+    "salary_anomaly_rows": 2,
+    "salary_negotiable": 191,
+    "salary_unparseable": 1,
+    "total_in": 3981,
+    "total_out": 3803
+  },
+  "rule_version": "clean-v2",
   "salary": {
     "coverage_pct": 94.95,
-    "monthly": {
-      "n": 1843,
-      "mean": 5807.23,
-      "median": 5500.0,
-      "min": 1950.0,
-      "max": 51100.0
-    },
     "daily": {
-      "n": 1768,
+      "max": 1500.0,
       "mean": 198.62,
       "median": 175.0,
       "min": 7.5,
-      "max": 1500.0
+      "n": 1768
     },
-    "month_equiv_coverage_pct": 94.95,
     "iqr_bounds": [
       -843.75,
       10106.25
     ],
+    "iqr_outlier_pct": 4.07,
     "iqr_outlier_rows": 147,
-    "iqr_outlier_pct": 4.07
+    "month_equiv_coverage_pct": 94.95,
+    "monthly": {
+      "max": 51100.0,
+      "mean": 5807.23,
+      "median": 5500.0,
+      "min": 1950.0,
+      "n": 1843
+    }
   },
+  "schema_version": "clean-report-v2",
   "skills": {
     "distinct": 96,
     "top30": {
-      "人工智能": 773,
-      "视频剪辑": 449,
-      "Python": 384,
-      "数据分析": 364,
-      "测试": 348,
-      "Excel": 342,
-      "英语": 276,
-      "市场营销": 249,
-      "策划": 246,
-      "大模型": 244,
-      "SQL": 209,
-      "PPT": 209,
-      "文案": 197,
-      "Java": 185,
       "C++": 136,
-      "新媒体运营": 134,
-      "竞品分析": 129,
-      "后端": 127,
-      "Word": 125,
+      "Excel": 342,
+      "Java": 185,
       "Linux": 124,
-      "财务": 122,
-      "前端": 107,
-      "电商": 106,
-      "深度学习": 106,
       "MySQL": 102,
+      "PPT": 209,
+      "PyTorch": 93,
+      "Python": 384,
+      "SQL": 209,
+      "Word": 125,
+      "人力资源": 88,
+      "人工智能": 773,
+      "前端": 107,
+      "原型设计": 96,
+      "后端": 127,
+      "大模型": 244,
+      "市场营销": 249,
+      "数据分析": 364,
+      "文案": 197,
+      "新媒体运营": 134,
       "机器学习": 99,
       "机械设计": 97,
-      "原型设计": 96,
-      "PyTorch": 93,
-      "人力资源": 88
+      "测试": 348,
+      "深度学习": 106,
+      "电商": 106,
+      "竞品分析": 129,
+      "策划": 246,
+      "英语": 276,
+      "视频剪辑": 449,
+      "财务": 122
     },
     "zero_skill_rows": 1833
   },
-  "ai_related_pct": 22.43,
-  "dedup_key": "job_title+company+city_std（历史：category+job_or_school+year）",
-  "outputs": {
-    "clean_data": "clean_data.csv",
-    "rows": 3803,
-    "columns": 59
+  "time": {
+    "collected_at_format": "%Y-%m-%dT%H:%M:%S",
+    "collected_at_format_unified": true,
+    "collected_at_iso_count": 3803,
+    "collected_at_iso_expected": 3803,
+    "collected_at_parse_fail": 0,
+    "date_basis_counts": {
+      "collected_at": 785,
+      "publish_date": 3018
+    },
+    "publish_date_missing_count_basis": "去重后 clean 行中原始 publish_date 缺失/不可解析的行数",
+    "publish_date_missing_flag": "date_basis == 'collected_at'（缺失/不可解析时 fallback 到 collected_at）",
+    "publish_date_missing_in_raw": 785,
+    "publish_date_missing_rate_pct": 19.72,
+    "publish_dt_fallback_rows": 785,
+    "publish_dt_format": "%Y-%m-%dT%H:%M:%S",
+    "publish_dt_parse_fail": 0
   }
 }

@@ -11,19 +11,22 @@ data/raw_history.csv                B 的历史趋势数据（54 行）
 data/clean/clean_data.csv      清洗后的岗位明细（含派生字段）
 data/clean/history_clean.csv   去重后的历史趋势数据
 data/clean/anomaly_list.csv    异常清单（异常行保留原始值，只做标记）
-data/clean/quality_report.json 质量报告（行数变化、缺失率、分布）
+data/clean/quality_report.json 质量报告（可复现、无时间戳）
 
 运行
 ----
     python -m src.clean.clean
     python -m src.clean.clean --data data/processed --out data/clean
 
-设计说明见 docs/rules.md；本文件里的每条处理规则都有 RULE-xx 编号，可逐条对照。
+规则版本：clean-v2（C-02 整改；编码/时间/PII/可追溯去重）。
+设计说明与命中数量见 docs/rules.md；本文件里的每条处理规则都有 RULE-Rxx 编号。
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import html
 import json
 import re
 import sys
@@ -41,7 +44,8 @@ else:
 # ---------------------------------------------------------------------------
 # 规则常量
 # ---------------------------------------------------------------------------
-RULE_VERSIONS = "clean-v1"
+RULE_VERSIONS = "clean-v2"
+SCHEMA_VERSION = "clean-report-v2"
 
 # 日薪 / 月薪的合理区间。超出区间的值**不删除**，只标 anomaly 供分析层排除（RULE-R12）。
 DAILY_RANGE = (30, 3000)        # 元/天
@@ -62,13 +66,39 @@ RE_K_UNDER = re.compile(r"(\d+(?:\.\d+)?)\s*[kK]\s*以下")
 RE_K_OVER = re.compile(r"(\d+(?:\.\d+)?)\s*[kK]\s*以上")
 RE_MONTHS = re.compile(r"[·・]?\s*(\d{1,2})\s*薪")
 
-# 描述文本清洗（RULE-R07）
+# 描述文本清洗（RULE-R18/R19）
 RE_HTML = re.compile(r"<[^>]+>")
 RE_SPACES = re.compile(r"[ \t\u3000]+")
 RE_MULTI_NL = re.compile(r"\n{3,}")
 RE_NOISE_TAIL = re.compile(r"(举报|申请职位|投递简历|立即沟通|收藏|分享|返回顶部|扫一扫).{0,20}$")
 
-# 技能匹配用词边界（RULE-R09）：英文/符号别名两侧不能紧邻字母数字
+# 编码残留：字面十六进制转义（xff0c; / x5c;n）与无 & 的 HTML 实体名（ldquo; 等）
+RE_LITERAL_HEX = re.compile(r"x([0-9a-fA-F]{1,4});")
+RE_LITERAL_ENTITY = re.compile(
+    r"(ldquo|rdquo|lsquo|rsquo|hellip|mdash|ndash|nbsp|amp|lt|gt|quot|times|middot);"
+)
+LITERAL_ENTITY_MAP = {
+    "ldquo": "\u201c", "rdquo": "\u201d", "lsquo": "\u2018", "rsquo": "\u2019",
+    "hellip": "\u2026", "mdash": "\u2014", "ndash": "\u2013", "nbsp": " ",
+    "amp": "&", "lt": "<", "gt": ">", "quot": '"', "times": "\u00d7", "middot": "\u00b7",
+}
+# 验证残留：十六进制转义 / 无 & 实体 / 标准实体 / 替换字符
+RE_RESIDUE = re.compile(
+    r"x[0-9a-fA-F]{1,4};|(?:ldquo|rdquo|lsquo|rsquo|hellip|mdash|ndash|nbsp|amp|lt|gt|quot|times|middot);"
+    r"|&(?:[A-Za-z][A-Za-z0-9]+|#\d+|#x[0-9a-fA-F]+);|\ufffd"
+)
+
+# PII（RULE-R18）：只做脱敏，不删除行
+RE_PHONE = re.compile(r"(?<!\d)(?:\+?86[-\s]?)?1[3-9]\d{9}(?!\d)")
+RE_LANDLINE = re.compile(r"(?<!\d)0\d{2,3}[-\s]?\d{7,8}(?!\d)")
+RE_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PII_MASKS = {
+    "phone": "[手机号已脱敏]",
+    "landline": "[电话已脱敏]",
+    "email": "[邮箱已脱敏]",
+}
+
+# 技能匹配用词边界（RULE-R10/R11）：英文/符号别名两侧不能紧邻字母数字
 RE_ASCII_ALIAS = re.compile(r"(?<![A-Za-z0-9]){alias}(?![A-Za-z0-9])", re.I)
 
 # AI 相关判定词（RULE-R13）
@@ -101,16 +131,83 @@ def _norm(s: str) -> str:
     return s.strip()
 
 
+# ---------------------------------------------------------------------------
+# RULE-R19 编码修复（C-02）
+# ---------------------------------------------------------------------------
+def decode_escapes(s: str) -> str:
+    """解码 HTML 实体、字面十六进制转义（xff0c; / x5c;n）与字面实体名。
+
+    多轮解码直到稳定，覆盖 &amp;gt; 这类二次转义。
+    """
+    if not s:
+        return ""
+    s = str(s)
+    # 先移除真实 HTML 标签（保留标签内文字），实体解码后再移除一次
+    s = RE_HTML.sub(" ", s)
+    for _ in range(4):
+        nxt = html.unescape(s)
+        if nxt == s:
+            break
+        s = nxt
+
+    def _hex(m: re.Match) -> str:
+        cp = int(m.group(1), 16)
+        if 0 < cp <= 0x10FFFF and not (0xD800 <= cp <= 0xDFFF):
+            return chr(cp)
+        return m.group(0)
+
+    for _ in range(3):
+        nxt = RE_LITERAL_HEX.sub(_hex, s)
+        if nxt == s:
+            break
+        s = nxt
+    s = RE_LITERAL_ENTITY.sub(lambda m: LITERAL_ENTITY_MAP[m.group(1)], s)
+    # 字面转义换行/制表符（x5c; -> \ 后与 n/t/r 组合）
+    s = s.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\\r", "\n").replace("\\t", "\t")
+    s = RE_HTML.sub(" ", s)
+    return s
+
+
+def mask_pii(s: str) -> str:
+    """RULE-R18：手机号/座机/邮箱脱敏，保留行与其余文本。"""
+    if not s:
+        return ""
+    s = RE_PHONE.sub(PII_MASKS["phone"], s)
+    s = RE_LANDLINE.sub(PII_MASKS["landline"], s)
+    s = RE_EMAIL.sub(PII_MASKS["email"], s)
+    return s
+
+
+def pii_counts(s: str) -> dict:
+    return {
+        "phone": len(RE_PHONE.findall(s or "")),
+        "landline": len(RE_LANDLINE.findall(s or "")),
+        "email": len(RE_EMAIL.findall(s or "")),
+    }
+
+
+def residue_counts(s: str) -> dict:
+    return {
+        "hex_escape": len(re.findall(r"x[0-9a-fA-F]{1,4};", s or "")),
+        "literal_entity": len(re.findall(
+            r"(?:ldquo|rdquo|lsquo|rsquo|hellip|mdash|ndash|nbsp|amp|lt|gt|quot|times|middot);",
+            s or "")),
+        "html_entity": len(re.findall(r"&(?:[A-Za-z][A-Za-z0-9]+|#\d+|#x[0-9a-fA-F]+);", s or "")),
+        "replacement_char": (s or "").count("\ufffd"),
+    }
+
+
 def clean_description(s: str) -> str:
-    """RULE-R07：去 HTML、压缩空白、去平台操作按钮类噪声。"""
+    """RULE-R18 + R19：编码修复 → 去 HTML/压空白/去噪声 → PII 脱敏。"""
     s = _norm(s)
     if not s:
         return ""
-    s = RE_HTML.sub(" ", s)
+    s = decode_escapes(s)
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = RE_SPACES.sub(" ", s)
     s = RE_MULTI_NL.sub("\n\n", s)
     s = RE_NOISE_TAIL.sub("", s)
+    s = mask_pii(s)
     return s.strip()
 
 
@@ -129,7 +226,7 @@ def parse_salary(raw: str, unit_hint: str = "") -> dict:
 
     特殊值处理：
         「薪资面议」→ salary_type=negotiable，数值留空，**保留该行**（实习岗常见，删掉会丢样本）；
-        min>max     → 交换后标记 swapped（RULE-R12 保守取值）；
+        min>max     → 交换后标记 swapped（RULE-R05 保守取值）；
         min<=0      → 判为无效，数值留空；
         低于/高于合理区间 → 保留数值但标 anomaly，分析层排除。
     """
@@ -215,7 +312,7 @@ def parse_salary(raw: str, unit_hint: str = "") -> dict:
 
 
 def _ordered(lo: float, hi: float, out: dict) -> tuple[float, float]:
-    """RULE-R12：min>max 时交换并打标记，不丢数据。"""
+    """RULE-R05：min>max 时交换并打标记，不丢数据。"""
     if hi < lo:
         out["parse_status"] = "swapped"
         out["anomaly"] = "salary_swapped"
@@ -302,7 +399,7 @@ def normalize_education(raw: str) -> str:
     for key, val in dicts.EDUCATION_MAP.items():
         if key and key != "nan" and key in s:
             return val
-    return "未标注" if not s else "未标注"
+    return "未标注"
 
 
 def normalize_experience(raw: str) -> str:
@@ -330,7 +427,7 @@ def normalize_experience(raw: str) -> str:
         if n >= 3:
             return "3-5年"
         return "1-3年"
-    return "未标注" if not s else "未标注"
+    return "未标注"
 
 
 def exp_years_of(label: str) -> float | None:
@@ -448,10 +545,31 @@ def compute_headcount(raw: str) -> int | None:
     return n if n > 0 else None
 
 
+def _is_missing(v) -> bool:
+    if v is None:
+        return True
+    if isinstance(v, float) and pd.isna(v):
+        return True
+    if isinstance(v, str) and not v.strip():
+        return True
+    return False
+
+
+def _fmt_iso(series: pd.Series) -> pd.Series:
+    """统一为 ISO 8601：YYYY-MM-DDTHH:MM:SS；无法解析为空串。"""
+    dt = pd.to_datetime(series, format="mixed", errors="coerce")
+    return dt.dt.strftime("%Y-%m-%dT%H:%M:%S").fillna("")
+
+
 def clean_jobs(df: pd.DataFrame, report: dict) -> tuple[pd.DataFrame, list[dict]]:
     """逐行清洗 + 派生字段。返回 (清洗后 DataFrame, 异常清单)。"""
     n_raw = len(df)
     anomalies: list[dict] = []
+    report.setdefault("rows", {})
+    report.setdefault("city", {})
+
+    # 原始缺失统计（供字段级可追溯）
+    raw_missing = {c: int(df[c].map(_is_missing).sum()) for c in df.columns}
 
     # ---- 基础规整 -------------------------------------------------------
     df["job_title"] = df["job_title"].map(_norm)
@@ -459,7 +577,50 @@ def clean_jobs(df: pd.DataFrame, report: dict) -> tuple[pd.DataFrame, list[dict]
     df["industry"] = df["industry"].map(_norm)
     df["skills_raw"] = df["skills"].map(_norm)
     df["salary_raw"] = df["salary_raw"].map(_norm)
-    df["description_clean"] = df["description"].map(clean_description)
+
+    # ---- RULE-R19/R18 描述编码修复 + PII 脱敏（description/description_clean 同步） ----
+    raw_desc = df["description"].astype(str).tolist()
+    clean_desc = [clean_description(x) for x in raw_desc]
+    df["description"] = clean_desc
+    df["description_clean"] = clean_desc
+
+    enc_samples = []
+    pii_stat = {"phone": 0, "landline": 0, "email": 0, "rows_with_pii": 0, "masked_chars_rows": 0}
+    for rid, before, after in zip(df["record_id"].tolist(), raw_desc, clean_desc):
+        rc_before = residue_counts(before)
+        rc_after = residue_counts(after)
+        if sum(rc_before.values()) > 0:
+            pos = RE_RESIDUE.search(before)
+            frag = before[max(0, pos.start() - 30): pos.start() + 60] if pos else before[:90]
+            enc_samples.append({
+                "record_id": rid,
+                "before_fragment": frag,
+                "after_fragment": after[:90],
+                "before_counts": rc_before,
+            })
+        pc = pii_counts(decode_escapes(before))
+        pii_stat["phone"] += pc["phone"]
+        pii_stat["landline"] += pc["landline"]
+        pii_stat["email"] += pc["email"]
+        if sum(pc.values()) > 0:
+            pii_stat["rows_with_pii"] += 1
+            pii_stat["masked_chars_rows"] += 1
+
+    residue_after = 0
+    for _, after in zip(df["record_id"].tolist(), clean_desc):
+        residue_after += sum(residue_counts(after).values())
+    report["encoding"] = {
+        "rows_with_residue_in_raw": len(enc_samples),
+        "rows_fixed": len(enc_samples),
+        "residue_after": int(residue_after),
+        "before_pattern_totals": dict(sorted(
+            {k: sum(s["before_counts"][k] for s in enc_samples) for k in ("hex_escape", "literal_entity", "html_entity", "replacement_char")}.items()
+        )),
+        "samples": enc_samples,
+    }
+    report["pii"] = {**pii_stat, "after_rows": int(sum(
+        1 for s in clean_desc if sum(pii_counts(s).values()) > 0
+    ))}
 
     # ---- RULE-R02 关键字段缺失 → 删行 -----------------------------------
     key_mask = (
@@ -544,50 +705,109 @@ def clean_jobs(df: pd.DataFrame, report: dict) -> tuple[pd.DataFrame, list[dict]
     ]
 
     # ---- RULE-R03 非关键字段缺失 → 填「未标注」 --------------------------
-    for col in ("industry",):
+    filled_counts = {}
+    for col in ("industry", "education", "experience"):
+        filled_counts[col] = int(df[col].map(_is_missing).sum())
         df[col] = df[col].replace("", "未标注")
-    df["education"] = df["education"].replace("", "未标注")
-    df["experience"] = df["experience"].replace("", "未标注")
 
     # ---- RULE-R14 人数 ---------------------------------------------------
     df["headcount_num"] = df["headcount"].map(compute_headcount)
 
-    # ---- 时间（RULE-R17：publish_date 缺失时用 collected_at 兜底并留痕） ----
-    df["publish_dt"] = pd.to_datetime(df["publish_date"], errors="coerce")
-    fallback = df["publish_dt"].isna()
-    if fallback.any():
-        df.loc[fallback, "publish_dt"] = pd.to_datetime(
-            df.loc[fallback, "collected_at"], errors="coerce"
-        )
-    df["date_source"] = ["publish_date" if not f else "collected_at" for f in fallback]
-    df["year"] = df["publish_dt"].dt.year.astype("Int64")
-    df["month"] = df["publish_dt"].dt.month.astype("Int64")
-    bad_date = int(df["publish_dt"].isna().sum())
-
-    # ---- RULE-R15 去重 ---------------------------------------------------
+    # ---- RULE-R15 去重：canonical 键 job_title+company+city_std，保留首次出现 ----
     df["_title_key"] = df["job_title"].str.replace(r"[\s【】\[\]()（）·\-—/]", "", regex=True)
     df["_company_key"] = df["company"].str.replace(r"[\s（）()·\-—]", "", regex=True)
     before = len(df)
-    # 重复发布次数≈招聘量信号：先计数，再去重（保留输入顺序中的第一条，符合任务书）
+    # 重复发布次数≈招聘量信号：先计数，再去重
     df["repost_count"] = df.groupby(["_title_key", "_company_key", "city_std"])["record_id"].transform("size")
-    df = df.drop_duplicates(subset=["_title_key", "_company_key", "city_std"], keep="first")
-    dup_removed = before - len(df)
-    if dup_removed:
+    dup_mask = df.duplicated(subset=["_title_key", "_company_key", "city_std"], keep="first")
+    kept_by_key = {}
+    for _, row in df[~dup_mask].iterrows():
+        kept_by_key[(row["_title_key"], row["_company_key"], row["city_std"])] = row["record_id"]
+    for _, row in df[dup_mask].iterrows():
+        key = (row["_title_key"], row["_company_key"], row["city_std"])
         anomalies.append({
-            "record_id": "-",
+            "record_id": row["record_id"],
             "type": "drop_duplicate_job",
-            "field": "job_title+company+city",
-            "original": f"重复 {dup_removed} 行（139 组左右，保留首次出现；重复次数存入 repost_count）",
-            "action": "删除重复行",
+            "field": "job_title+company+city_std",
+            "original": json.dumps({
+                "job_title": row["job_title"],
+                "company": row["company"],
+                "city": row["city"],
+                "city_std": row["city_std"],
+                "kept_record_id": kept_by_key.get(key, ""),
+            }, ensure_ascii=False),
+            "action": "删除重复行（保留首次出现；保留行 repost_count 记录重复次数）",
         })
-        report["dedup"] = {
-            "key": "job_title+company+city_std",
-            "removed_rows": int(dup_removed),
-            "max_repost": int(df["repost_count"].max()),
-            "repost_gt1_rows": int((df["repost_count"] > 1).sum()),
-        }
+    df = df[~dup_mask].copy()
+    dup_removed = before - len(df)
+    report["dedup"] = {
+        "key": "job_title+company+city_std",
+        "normalization": "title/company 去空白与常见标点；city 经 RULE-R04 标准化",
+        "removed_rows": int(dup_removed),
+        "kept_rows": int(len(df)),
+        "max_repost": int(df["repost_count"].max()) if len(df) else 0,
+        "repost_gt1_rows": int((df["repost_count"] > 1).sum()) if len(df) else 0,
+    }
 
-    # ---- 明细里的异常行？薪资异常的**保留**，只记录 ----------------------
+    # 与 processed dedup 对账（若有）：逐条列出差异 ID
+    dedup_path = Path(df.attrs.get("data_dir", "")) / "jobs_recent_1y_dedup.csv"
+    if dedup_path.exists():
+        try:
+            proc = pd.read_csv(dedup_path, dtype=str, keep_default_na=False)
+            proc_ids = set(proc.get("record_id", pd.Series(dtype=str)).astype(str))
+            clean_ids = set(df["record_id"].astype(str))
+            report["dedup"].update({
+                "processed_dedup_rows": int(len(proc)),
+                "processed_dedup_path": "data/processed/jobs_recent_1y_dedup.csv",
+                "only_in_processed": sorted(proc_ids - clean_ids),
+                "only_in_clean": sorted(clean_ids - proc_ids),
+                "id_sets_equal": proc_ids == clean_ids,
+            })
+        except Exception as exc:  # pragma: no cover
+            report["dedup"]["processed_reconciliation_error"] = str(exc)
+
+    # ---- RULE-R07 时间：统一 ISO 8601 + publish_date_missing 兜底 -------
+    # 在去重之后执行，保证缺失/兜底/date_basis 计数与 clean 输出行数一致。
+    collected_iso = _fmt_iso(df["collected_at"])
+    df["collected_at"] = collected_iso
+    collected_parse_fail = int((collected_iso == "").sum())
+
+    pub_date = pd.to_datetime(df["publish_date"], format="mixed", errors="coerce")
+    df["publish_date"] = pub_date.dt.strftime("%Y-%m-%d").fillna("")
+    publish_dt = pd.to_datetime(df["publish_date"], format="mixed", errors="coerce")
+    fallback_mask = publish_dt.isna()
+    publish_date_missing = int(fallback_mask.sum())
+    if fallback_mask.any():
+        # 兜底使用已统一格式的 collected_at；仍无法解析时保留空并计入异常
+        fallback_dt = pd.to_datetime(df.loc[fallback_mask, "collected_at"], format="mixed", errors="coerce")
+        publish_dt.loc[fallback_mask] = fallback_dt
+    df["publish_dt"] = publish_dt.dt.strftime("%Y-%m-%dT%H:%M:%S").fillna("")
+    df["date_source"] = ["collected_at" if f else "publish_date" for f in fallback_mask]
+    df["date_basis"] = df["date_source"]
+    dt_parsed = pd.to_datetime(df["publish_dt"], format="mixed", errors="coerce")
+    df["year"] = dt_parsed.dt.year.astype("Int64")
+    df["month"] = dt_parsed.dt.month.astype("Int64")
+    bad_date = int(dt_parsed.isna().sum())
+    report["time"] = {
+        "collected_at_parse_fail": collected_parse_fail,
+        "collected_at_format_unified": True,
+        "collected_at_iso_count": int((collected_iso != "").sum()),
+        "collected_at_iso_expected": int(len(df)),
+        "publish_date_missing_in_raw": publish_date_missing,
+        "publish_date_missing_rate_pct": round(float(publish_date_missing / n_raw * 100), 2),
+        "publish_date_missing_count_basis": "去重后 clean 行中原始 publish_date 缺失/不可解析的行数",
+        "publish_dt_fallback_rows": publish_date_missing,
+        "publish_dt_parse_fail": bad_date,
+        "date_basis_counts": {
+            "publish_date": int((df["date_basis"] == "publish_date").sum()),
+            "collected_at": int((df["date_basis"] == "collected_at").sum()),
+        },
+        "publish_date_missing_flag": "date_basis == 'collected_at'（缺失/不可解析时 fallback 到 collected_at）",
+        "publish_dt_format": "%Y-%m-%dT%H:%M:%S",
+        "collected_at_format": "%Y-%m-%dT%H:%M:%S",
+    }
+
+    # ---- 薪资异常行：保留原值，只记录 -----------------------------------
     for _, row in df[df["salary_anomaly"] != ""].iterrows():
         anomalies.append({
             "record_id": row["record_id"],
@@ -597,41 +817,66 @@ def clean_jobs(df: pd.DataFrame, report: dict) -> tuple[pd.DataFrame, list[dict]
             "action": f"保留原值，标记 {row['salary_anomaly']}",
         })
 
-    # 额外：城市无法映射的记录（不进异常清单的「异常」，但报告里统计）
     report["city"]["province_only"] = province_only
     report["city"]["unmapped"] = unmapped
-    report["rows"]["dropped_missing_key"] = dropped_key
-    report["rows"]["dropped_duplicate"] = dup_removed
-    report["rows"]["bad_publish_date"] = bad_date
-    report["rows"]["salary_negotiable"] = int((df["salary_type"] == "negotiable").sum())
-    report["rows"]["salary_unparseable"] = int((df["salary_parse_status"] == "invalid").sum())
-    report["rows"]["salary_anomaly_rows"] = int((df["salary_anomaly"] != "").sum())
-    report["rows"]["total_in"] = n_raw
-    report["rows"]["total_out"] = len(df)
+    report["rows"].update({
+        "dropped_missing_key": dropped_key,
+        "dropped_duplicate": dup_removed,
+        "bad_publish_date": bad_date,
+        "salary_negotiable": int((df["salary_type"] == "negotiable").sum()),
+        "salary_unparseable": int((df["salary_parse_status"] == "invalid").sum()),
+        "salary_anomaly_rows": int((df["salary_anomaly"] != "").sum()),
+        "total_in": n_raw,
+        "total_out": len(df),
+    })
 
+    # 字段级缺失/填充/剔除统计（缺失按行率）
+    fields = {}
+    clean_missing = {}
+    for c in raw_missing:
+        present = c in df.columns
+        clean_missing[c] = int(df[c].map(_is_missing).sum()) if present else None
+        fields[c] = {
+            "missing_in_raw": raw_missing[c],
+            "missing_in_clean": clean_missing[c],
+            "filled": filled_counts.get(c, 0),
+            "dropped": dropped_key + dup_removed if c in KEY_FIELDS or c in ("record_id", "city") else 0,
+        }
+    report["fields"] = fields
+
+    df.attrs["raw_missing"] = raw_missing
     return df, anomalies
 
 
-def clean_history(path: Path, anomalies: list[dict]) -> pd.DataFrame:
+def clean_history(path: Path, anomalies: list[dict]) -> tuple[pd.DataFrame, dict]:
     """历史趋势数据：按 category+job_or_school+year 去重（RULE-R16）。"""
+    stats = {"in": 0, "out": 0, "removed": 0}
     if not path.exists():
-        return pd.DataFrame()
+        return pd.DataFrame(), stats
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    stats["in"] = int(len(df))
     for col in ("category", "job_or_school", "field"):
         if col in df.columns:
             df[col] = df[col].map(_norm)
     before = len(df)
-    df = df.drop_duplicates(subset=["category", "job_or_school", "year"], keep="first")
-    removed = before - len(df)
-    if removed:
+    dup_mask = df.duplicated(subset=["category", "job_or_school", "year"], keep="first")
+    for _, row in df[dup_mask].iterrows():
+        rid = str(row.get("record_id", "")) or f"history:{row.get('category', '')}:{row.get('job_or_school', '')}:{row.get('year', '')}"
         anomalies.append({
-            "record_id": "history",
+            "record_id": rid,
             "type": "drop_duplicate_history",
             "field": "category+job_or_school+year",
-            "original": f"重复 {removed} 行（保留首次出现）",
-            "action": "删除重复行",
+            "original": json.dumps({
+                "category": row.get("category", ""),
+                "job_or_school": row.get("job_or_school", ""),
+                "year": row.get("year", ""),
+            }, ensure_ascii=False),
+            "action": "删除重复行（保留首次出现）",
         })
-    return df
+    df = df[~dup_mask].copy()
+    stats["removed"] = before - len(df)
+    stats["out"] = len(df)
+    return df, stats
 
 
 # ---------------------------------------------------------------------------
@@ -640,35 +885,29 @@ def clean_history(path: Path, anomalies: list[dict]) -> pd.DataFrame:
 def build_report(df: pd.DataFrame, history: pd.DataFrame, report: dict) -> dict:
     report.setdefault("rows", {})
     report.setdefault("city", {})
+    report["schema_version"] = SCHEMA_VERSION
     report["rule_version"] = RULE_VERSIONS
-    report["generated_at"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S")
     report.setdefault("columns", {})
     report.setdefault("missing", {})
     report.setdefault("distributions", {})
     report.setdefault("salary", {})
-    report["rows"]["history_in"] = int(len(history)) if len(history) else 0
+    if "history" not in report:
+        report["history"] = {"in": int(len(history)), "out": int(len(history)), "removed": 0}
+    report["rows"]["history_out"] = int(len(history))
 
     # 缺失率（对清洗后数据）：空串、None、NaN 都算缺失
-    def _is_missing(v) -> bool:
-        if v is None:
-            return True
-        if isinstance(v, float) and pd.isna(v):
-            return True
-        if isinstance(v, str) and not v.strip():
-            return True
-        return False
-
     miss = {}
     for col in df.columns:
         if col.startswith("_"):
             continue
         miss[col] = round(float(df[col].map(_is_missing).mean() * 100), 2)
-    report["missing"] = dict(sorted(miss.items(), key=lambda kv: -kv[1]))
+    report["missing"] = dict(sorted(miss.items(), key=lambda kv: (-kv[1], kv[0])))
 
-    # 关键分类分布
+    # 关键分类分布（并列按名称排序，保证确定）
     for col in ("education_std", "experience_std", "city_tier", "salary_type", "source_group"):
         vc = df[col].value_counts()
-        report["distributions"][col] = {str(k): int(v) for k, v in vc.head(30).items()}
+        items = sorted(((str(k), int(v)) for k, v in vc.items()), key=lambda kv: (-kv[1], kv[0]))
+        report["distributions"][col] = dict(items[:30])
 
     # 城市覆盖
     report["city"]["distinct_raw"] = int(df["city"].nunique())
@@ -689,7 +928,6 @@ def build_report(df: pd.DataFrame, history: pd.DataFrame, report: dict) -> dict:
                 "max": round(float(sub.max()), 2),
             }
     report["salary"]["month_equiv_coverage_pct"] = round(float(df["salary_month_equiv"].notna().mean() * 100), 2)
-    # IQR 异常：分析层会排除，这里先给出规模（RULE-R12）
     eq = df.loc[df["salary_type"].isin(["monthly", "daily"]), "salary_month_equiv"].dropna().astype(float)
     if len(eq) > 10:
         q1, q3 = float(eq.quantile(0.25)), float(eq.quantile(0.75))
@@ -705,14 +943,33 @@ def build_report(df: pd.DataFrame, history: pd.DataFrame, report: dict) -> dict:
         for item in str(s).split("|"):
             if item:
                 all_skills[item] += 1
+    top = sorted(all_skills.items(), key=lambda kv: (-kv[1], kv[0]))[:30]
     report["skills"] = {
         "distinct": len(all_skills),
-        "top30": dict(all_skills.most_common(30)),
+        "top30": dict(top),
         "zero_skill_rows": int((df["skill_count"] == 0).sum()),
     }
     report["ai_related_pct"] = round(float(df["is_ai_related"].mean() * 100), 2)
     report["dedup_key"] = "job_title+company+city_std（历史：category+job_or_school+year）"
+    report["row_conservation"] = {
+        "total_in": int(report["rows"].get("total_in", 0)),
+        "dropped_missing_key": int(report["rows"].get("dropped_missing_key", 0)),
+        "dropped_duplicate": int(report["rows"].get("dropped_duplicate", 0)),
+        "total_out": int(report["rows"].get("total_out", 0)),
+        "closed": int(report["rows"].get("total_in", 0))
+        == int(report["rows"].get("dropped_missing_key", 0))
+        + int(report["rows"].get("dropped_duplicate", 0))
+        + int(report["rows"].get("total_out", 0)),
+    }
     return report
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -729,12 +986,18 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     df_raw = load_jobs(data_dir)
+    df_raw.attrs["data_dir"] = str(data_dir)
     report: dict = {"city": {}, "rows": {}}
     anomalies: list[dict] = []
     df, anomalies = clean_jobs(df_raw, report)
 
-    history = clean_history(hist_path, anomalies)
+    history, hist_stats = clean_history(hist_path, anomalies)
+    report["history"] = hist_stats
     build_report(df, history, report)
+
+    # 异常清单稳定排序：record_id → type
+    anomalies = sorted(anomalies, key=lambda a: (str(a.get("record_id", "")), str(a.get("type", "")), str(a.get("original", ""))))
+    report["anomaly_rows"] = len(anomalies)
 
     # 列顺序：业务字段在前、派生字段在后，便于人工核对
     ordered = [
@@ -752,31 +1015,37 @@ def main(argv: list[str] | None = None) -> int:
     df_out = df[ordered].copy()
 
     clean_path = out_dir / "clean_data.csv"
-    df_out.to_csv(clean_path, index=False, encoding="utf-8-sig")
+    df_out.to_csv(clean_path, index=False, encoding="utf-8-sig", lineterminator="\n")
 
+    hist_path_out = out_dir / "history_clean.csv"
     if len(history):
-        history.to_csv(out_dir / "history_clean.csv", index=False, encoding="utf-8-sig")
-
-    an_df = pd.DataFrame(anomalies)
-    if len(an_df):
-        an_df.to_csv(out_dir / "anomaly_list.csv", index=False, encoding="utf-8-sig")
+        history.to_csv(hist_path_out, index=False, encoding="utf-8-sig", lineterminator="\n")
     else:
-        pd.DataFrame(columns=["record_id", "type", "field", "original", "action"]).to_csv(
-            out_dir / "anomaly_list.csv", index=False, encoding="utf-8-sig"
-        )
+        pd.DataFrame().to_csv(hist_path_out, index=False, encoding="utf-8-sig", lineterminator="\n")
+
+    an_path = out_dir / "anomaly_list.csv"
+    an_df = pd.DataFrame(anomalies, columns=["record_id", "type", "field", "original", "action"])
+    an_df.to_csv(an_path, index=False, encoding="utf-8-sig", lineterminator="\n")
 
     report["outputs"] = {
         "clean_data": str(clean_path.name),
         "rows": int(len(df_out)),
         "columns": int(df_out.shape[1]),
+        "files": {
+            "clean_data.csv": {"rows": int(len(df_out)), "columns": int(df_out.shape[1]), "sha256": _sha256(clean_path)},
+            "history_clean.csv": {"rows": int(len(history)), "columns": int(history.shape[1]) if len(history) else 0, "sha256": _sha256(hist_path_out)},
+            "anomaly_list.csv": {"rows": int(len(an_df)), "sha256": _sha256(an_path)},
+        },
     }
     (out_dir / "quality_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
 
     print(f"[clean] 输入 {report['rows'].get('total_in', 0)} 行 → 输出 {len(df_out)} 行 / {df_out.shape[1]} 列")
     print(f"[clean] 删关键字段缺失 {report['rows'].get('dropped_missing_key', 0)} 行，"
           f"删重复 {report['rows'].get('dropped_duplicate', 0)} 行")
+    print(f"[clean] 编码残留修复 {report['encoding']['rows_fixed']} 行，残留 {report['encoding']['residue_after']} 处；"
+          f"PII 脱敏 {report['pii']['rows_with_pii']} 行")
     print(f"[clean] 薪资解析覆盖 {report['salary'].get('coverage_pct', 0)}%，"
           f"异常行 {report['rows'].get('salary_anomaly_rows', 0)} 行")
     print(f"[clean] 地区：{report['city'].get('distinct_raw', 0)} 个原始城市 → "

@@ -1,0 +1,306 @@
+{
+  "report_version": "storage-report-v1",
+  "generated_at": "2026-12-27T19:02:18+08:00",
+  "database": "data/db/employment.db",
+  "schema": "src/storage/schema.sql",
+  "sqlite_version": "3.50.4",
+  "db_bytes": 15376384,
+  "tables": {
+    "raw_jobs": {
+      "csv": "data/processed/jobs_recent_1y.csv",
+      "csv_rows": 3981,
+      "inserted": 0,
+      "rows": 3981
+    },
+    "raw_history": {
+      "csv": "data/raw_history.csv",
+      "csv_rows": 54,
+      "inserted": 0,
+      "rows": 54
+    },
+    "clean_jobs": {
+      "csv": "data/clean/clean_data.csv",
+      "csv_rows": 3803,
+      "inserted": 3803,
+      "rows": 3803
+    },
+    "clean_history": {
+      "csv": "data/clean/history_clean.csv",
+      "csv_rows": 54,
+      "inserted": 54,
+      "rows": 54
+    },
+    "anomaly_list": {
+      "csv": "data/clean/anomaly_list.csv",
+      "csv_rows": 180,
+      "inserted": 180,
+      "rows": 180
+    },
+    "ai_validation_sample": {
+      "csv": "data/clean/ai_validation_sample.csv",
+      "csv_rows": 100,
+      "inserted": 100,
+      "rows": 100
+    },
+    "validation_issues": {
+      "inserted": 280,
+      "rows": 280
+    }
+  },
+  "snapshot": {
+    "tables": {
+      "raw_jobs": {
+        "rows": 3981,
+        "sha256": "c3fd9b56d88bbb827b370f1781b9af759789535a3d9ab868061f91b4536dd6bc"
+      },
+      "raw_history": {
+        "rows": 54,
+        "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+      },
+      "clean_jobs": {
+        "rows": 3803,
+        "sha256": "be3b22660e8de0c03eb7ba398d711c79e8dd90571f6e639f41ec1ce0d9010b9b"
+      },
+      "clean_history": {
+        "rows": 54,
+        "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+      },
+      "anomaly_list": {
+        "rows": 180,
+        "sha256": "9f67f2c9786aae75ac10f8c8f1a08952685187d129f0a80f47c6b8714d1d5af0"
+      },
+      "ai_validation_sample": {
+        "rows": 100,
+        "sha256": "14aa595fb59e832f29f52645b85763535a5ddde58dc9c3cbb3be39ad460bff79"
+      },
+      "validation_issues": {
+        "rows": 280,
+        "sha256": "a6aef19c8a81b2946edd5b60df28870f455951dda28f0f50f6817bb6b9d9f59f"
+      }
+    },
+    "views": {
+      "v_edu_salary": {
+        "rows": 4,
+        "sha256": "bf2ad413af88cfc7bb6b72d5754d09d5efaa75b02e217d297a16f79d0b6401d6"
+      },
+      "v_province_jobs": {
+        "rows": 31,
+        "sha256": "3c98b5cfe5a5ea63571dd3cf7b858ca164dab83dff29acf527360b767824e2b7"
+      },
+      "v_two_wave_diff": {
+        "rows": 8,
+        "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+      }
+    }
+  },
+  "integrity_check": "ok",
+  "checks": {
+    "schema_7_tables_3_views": {
+      "ok": true,
+      "detail": "tables_ok=True, views_ok=True, objects=10"
+    },
+    "rows_raw_jobs": {
+      "ok": true,
+      "detail": "db=3981, csv=3981, expected=3981"
+    },
+    "rows_raw_history": {
+      "ok": true,
+      "detail": "db=54, csv=54, expected=54"
+    },
+    "rows_clean_jobs": {
+      "ok": true,
+      "detail": "db=3803, csv=3803, expected=3803"
+    },
+    "rows_clean_history": {
+      "ok": true,
+      "detail": "db=54, csv=54, expected=54"
+    },
+    "rows_anomaly_list": {
+      "ok": true,
+      "detail": "db=180, csv=180, expected=180"
+    },
+    "rows_ai_validation_sample": {
+      "ok": true,
+      "detail": "db=100, csv=100, expected=100"
+    },
+    "rows_validation_issues": {
+      "ok": true,
+      "detail": "db=280, expected=280"
+    },
+    "integrity_check": {
+      "ok": true,
+      "detail": "ok"
+    },
+    "anomaly_record_ids_traceable_to_raw_jobs": {
+      "ok": true,
+      "detail": "无 raw_jobs 对应行的异常记录数=0"
+    },
+    "ai_sample_record_ids_in_clean_jobs": {
+      "ok": true,
+      "detail": "无 clean_jobs 对应行的复核记录数=0"
+    },
+    "anomaly_type_drop_duplicate_job": {
+      "ok": true,
+      "detail": "178 条（期望 178）"
+    },
+    "anomaly_type_salary_anomaly_kept": {
+      "ok": true,
+      "detail": "2 条（期望 2）"
+    },
+    "ai_validation_sample_100": {
+      "ok": true,
+      "detail": "100 条（期望 100）"
+    },
+    "view_v_edu_salary": {
+      "ok": true,
+      "detail": "一致",
+      "expected_rows": 4,
+      "actual_rows": 4,
+      "match_key": "education",
+      "source": "data/clean/agg/chart1_edu_salary.csv"
+    },
+    "view_v_province_jobs": {
+      "ok": true,
+      "detail": "一致",
+      "expected_rows": 31,
+      "actual_rows": 31,
+      "match_key": "province",
+      "source": "data/clean/agg/chart5_province_map.csv"
+    },
+    "view_v_two_wave_diff": {
+      "ok": true,
+      "detail": "一致",
+      "expected_rows": 8,
+      "actual_rows": 8,
+      "match_key": "metric",
+      "source": "data/clean/agg/chart8_two_wave_compare.csv"
+    },
+    "kpi_cards": {
+      "ok": true,
+      "detail": "一致",
+      "expected": {
+        "岗位总数": "3803.0",
+        "全职平均月薪": "5807.23",
+        "实习日薪中位数": "175.0",
+        "AI 相关岗位占比": "22.43"
+      },
+      "actual": {
+        "岗位总数": "3803",
+        "全职平均月薪": "5807.23",
+        "实习日薪中位数": "175.0",
+        "AI 相关岗位占比": "22.43"
+      }
+    },
+    "idempotence": {
+      "ok": true,
+      "detail": "两轮重建行数/checksum/视图一致"
+    }
+  },
+  "checks_passed": 19,
+  "checks_failed": [],
+  "idempotence": {
+    "checked": true,
+    "pass": true,
+    "rounds": 2,
+    "rows_equal": true,
+    "checksums_equal": true,
+    "views_equal": true,
+    "first": {
+      "tables": {
+        "raw_jobs": {
+          "rows": 3981,
+          "sha256": "c3fd9b56d88bbb827b370f1781b9af759789535a3d9ab868061f91b4536dd6bc"
+        },
+        "raw_history": {
+          "rows": 54,
+          "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+        },
+        "clean_jobs": {
+          "rows": 3803,
+          "sha256": "be3b22660e8de0c03eb7ba398d711c79e8dd90571f6e639f41ec1ce0d9010b9b"
+        },
+        "clean_history": {
+          "rows": 54,
+          "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+        },
+        "anomaly_list": {
+          "rows": 180,
+          "sha256": "9f67f2c9786aae75ac10f8c8f1a08952685187d129f0a80f47c6b8714d1d5af0"
+        },
+        "ai_validation_sample": {
+          "rows": 100,
+          "sha256": "14aa595fb59e832f29f52645b85763535a5ddde58dc9c3cbb3be39ad460bff79"
+        },
+        "validation_issues": {
+          "rows": 280,
+          "sha256": "a6aef19c8a81b2946edd5b60df28870f455951dda28f0f50f6817bb6b9d9f59f"
+        }
+      },
+      "views": {
+        "v_edu_salary": {
+          "rows": 4,
+          "sha256": "bf2ad413af88cfc7bb6b72d5754d09d5efaa75b02e217d297a16f79d0b6401d6"
+        },
+        "v_province_jobs": {
+          "rows": 31,
+          "sha256": "3c98b5cfe5a5ea63571dd3cf7b858ca164dab83dff29acf527360b767824e2b7"
+        },
+        "v_two_wave_diff": {
+          "rows": 8,
+          "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+        }
+      }
+    },
+    "second": {
+      "tables": {
+        "raw_jobs": {
+          "rows": 3981,
+          "sha256": "c3fd9b56d88bbb827b370f1781b9af759789535a3d9ab868061f91b4536dd6bc"
+        },
+        "raw_history": {
+          "rows": 54,
+          "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+        },
+        "clean_jobs": {
+          "rows": 3803,
+          "sha256": "be3b22660e8de0c03eb7ba398d711c79e8dd90571f6e639f41ec1ce0d9010b9b"
+        },
+        "clean_history": {
+          "rows": 54,
+          "sha256": "8e60c2abca9f7a8e9f5970e65922abc5693f077958613c9c49d336b80ef72497"
+        },
+        "anomaly_list": {
+          "rows": 180,
+          "sha256": "9f67f2c9786aae75ac10f8c8f1a08952685187d129f0a80f47c6b8714d1d5af0"
+        },
+        "ai_validation_sample": {
+          "rows": 100,
+          "sha256": "14aa595fb59e832f29f52645b85763535a5ddde58dc9c3cbb3be39ad460bff79"
+        },
+        "validation_issues": {
+          "rows": 280,
+          "sha256": "a6aef19c8a81b2946edd5b60df28870f455951dda28f0f50f6817bb6b9d9f59f"
+        }
+      },
+      "views": {
+        "v_edu_salary": {
+          "rows": 4,
+          "sha256": "bf2ad413af88cfc7bb6b72d5754d09d5efaa75b02e217d297a16f79d0b6401d6"
+        },
+        "v_province_jobs": {
+          "rows": 31,
+          "sha256": "3c98b5cfe5a5ea63571dd3cf7b858ca164dab83dff29acf527360b767824e2b7"
+        },
+        "v_two_wave_diff": {
+          "rows": 8,
+          "sha256": "36a984f5ef96af3eec0d26444af394e8c8e74f887eff2b40279c7f3daabdd5c1"
+        }
+      }
+    }
+  },
+  "legacy_database": {
+    "path": "data/processed/recent_1y.db",
+    "status": "Deprecated",
+    "note": "旧原型库（分层 JSON 重建，仅覆盖部分 raw/字段），已由 data/db/employment.db 取代；保留文件供历史追溯，不再作为存储层入口。"
+  }
+}

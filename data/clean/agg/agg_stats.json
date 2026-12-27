@@ -1,4 +1,648 @@
 {
+  "ai_sensitivity": [
+    {
+      "definition": "标题或清洗后描述命中 RE_AI，或技能命中 AI_SKILLS（当前正式口径）",
+      "n_hit": 853,
+      "n_jobs": 3803,
+      "name": "wide_title_desc_skill",
+      "share_pct": 22.43
+    },
+    {
+      "definition": "仅标题命中 RE_AI",
+      "n_hit": 240,
+      "n_jobs": 3803,
+      "name": "title_only",
+      "share_pct": 6.31
+    },
+    {
+      "definition": "仅清洗后描述命中 RE_AI",
+      "n_hit": 741,
+      "n_jobs": 3803,
+      "name": "description_only",
+      "share_pct": 19.48
+    },
+    {
+      "definition": "仅技能标签/描述挖掘命中 AI_SKILLS",
+      "n_hit": 839,
+      "n_jobs": 3803,
+      "name": "skills_only",
+      "share_pct": 22.06
+    },
+    {
+      "definition": "标题命中 RE_AI 或技能命中 AI_SKILLS（不含描述自由文本）",
+      "n_hit": 853,
+      "n_jobs": 3803,
+      "name": "title_or_skills",
+      "share_pct": 22.43
+    }
+  ],
+  "ai_validation": {
+    "confusion": {
+      "fn": 0,
+      "fp": 30,
+      "tn": 50,
+      "tp": 20
+    },
+    "interpretation": {
+      "limitations": "分层抽样 50 预测阳性 + 50 预测阴性，非按总体 22.43% 自然比例抽取；per_source 子样本量小（mohrss 批次仅 1 个 TP），仅作描述；标签由单一复核人 AI 辅助完成，未做独立双人盲标一致性检验。",
+      "precision": "宽口径（标题/描述/技能任一命中）判为 AI 的岗位中，按“AI 实质相关”人工口径真正相关的比例；低精确率说明宽口径把大量仅提及/仅使用 AI 工具的非 AI 核心岗位计入。",
+      "recall": "人工判为 AI 实质相关的岗位中，被宽口径规则命中的比例；本样本 50 条预测阴性中人工复核仍为 0 例 AI，故召回率点估计为 1.0，但该结果受分层抽样与 100 条样本量限制，不能外推为总体召回率。",
+      "recommendation": "对外报告 AI 占比时，以宽口径 22.43% 作为“含 AI 提及/工具”的上限；严格 AI 岗位占比建议采用标题口径/窄口径并引用本复核精确率。"
+    },
+    "label_guideline": "1=AI 实质相关：AI 是岗位核心职责/任职要求之一（AI 技术研发、算法/模型开发、AI 应用开发、AI 产品设计/项目管理、AIGC 内容生产、AI 数据标注/评测等）；岗位名称明确为 AI/AIGC/算法岗且描述无相反信息的计 1。0=仅出现关键词：AI 仅在公司/团队/产品介绍或福利文案中提及；AI 指 Adobe Illustrator；AI 工具仅为一般办公提效的优先/加分/兴趣要求；岗位本身是运营/销售/市场/采购/财务等，为 AI 产品做推广引流而不要求 AI 技术能力；岗位名含 AI 但实际职责为 RPA/普通开发测试等无 AI 职责。",
+    "manual_label_counts": {
+      "0": 80,
+      "1": 20
+    },
+    "metrics": {
+      "accuracy": 0.7,
+      "accuracy_ci95": [
+        0.61,
+        0.79
+      ],
+      "bootstrap_replicates": 2000,
+      "ci_method": "对 100 条样本按 record 级别有放回重抽样（2000 次）取 2.5%/97.5% 分位数",
+      "f1": 0.5714,
+      "f1_ci95": [
+        0.4127,
+        0.697
+      ],
+      "precision": 0.4,
+      "precision_ci95": [
+        0.26,
+        0.5349
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "per_source": {
+      "mohrss_2026W1": {
+        "accuracy": 1.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 18,
+          "tp": 1
+        },
+        "f1": 1.0,
+        "n": 19,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "mohrss_2026W1_strat": {
+        "accuracy": 1.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 13,
+          "tp": 1
+        },
+        "f1": 1.0,
+        "n": 14,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "shixiseng_2026-12": {
+        "accuracy": 0.55,
+        "confusion": {
+          "fn": 0,
+          "fp": 18,
+          "tn": 11,
+          "tp": 11
+        },
+        "f1": 0.55,
+        "n": 40,
+        "precision": 0.3793,
+        "recall": 1.0
+      },
+      "shixiseng_2026W1": {
+        "accuracy": 0.5556,
+        "confusion": {
+          "fn": 0,
+          "fp": 12,
+          "tn": 8,
+          "tp": 7
+        },
+        "f1": 0.5385,
+        "n": 27,
+        "precision": 0.3684,
+        "recall": 1.0
+      }
+    },
+    "reviewer": "C（数据清洗与分析工程师，AI辅助逐条复核）",
+    "sample_size": 100,
+    "sampling": {
+      "n_predicted_negative": 50,
+      "n_predicted_positive": 50,
+      "sample_file": "data/clean/ai_validation_sample.csv",
+      "seed": 20261210,
+      "stratified_by": "predicted(is_ai_related) 后再按 source 最大余数法配额"
+    }
+  },
+  "chart2_meta": {
+    "daily_top_n": 8,
+    "min_sample_count": 40,
+    "monthly_top_n": 10,
+    "note": "月薪取 Top10、日薪取 Top8；仅保留样本量 >= 40 的城市；地图/全职样本偏湖北，不可外推。",
+    "sample_count_basis": "salary_type 对应且 salary_mid 有效的岗位数",
+    "tie_break": "样本量降序，并列按城市名 Unicode 升序"
+  },
+  "chart5_meta": {
+    "excluded": [
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_1yrxwfuzozst"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_4ltgr0iuzeyj"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_iafcng0az9rr"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_ohknn5a73ukm"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_rxiqutimbdar"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_twj8tejqeqj6"
+      },
+      {
+        "city": "香港",
+        "province": "香港",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_uq47itdt13ys"
+      },
+      {
+        "city": "全国",
+        "province": "全国",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_wnnmxy8voqwc"
+      },
+      {
+        "city": "香港",
+        "province": "香港",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_yy4pv34h3lhd"
+      },
+      {
+        "city": "香港",
+        "province": "香港",
+        "reason": "省份不在 31 个省级地图口径内（全国/香港/澳门/台湾等）",
+        "record_id": "shixiseng:inn_zhgujsx3lvmp"
+      }
+    ],
+    "excluded_jobs": 10,
+    "excluded_reason": "全国/香港/澳门/台湾等不在 31 个省级地图口径内",
+    "expected_rows": 31,
+    "headcount_rule": "headcount_num 有效用原值，缺失按 1 人估算（仅用于地图/展示，不等同真实招聘人数）",
+    "headcount_sum": 73910,
+    "job_count_sum": 3793,
+    "map_provinces": 31
+  },
+  "chart6_meta": {
+    "denominator": 3803,
+    "multi_label": true,
+    "ratio_formula": "ratio = freq / 全部岗位数 × 100；同一岗位可命中多个技能，合计可 > 100",
+    "skill_count_distinct_total": 96,
+    "top_n": 60
+  },
+  "chart8_meta": {
+    "change_abs": "wave2_value - wave1_value（原生单位；占比类为百分点 pp）",
+    "change_rate": "占比类为 pp（与 change_abs 相同）；数值类为相对变化 %",
+    "change_unit": "pp = 百分点；relative_pct = 相对变化百分比",
+    "n1_n2": "各指标的有效样本量（占比类为各期岗位数；薪资类为有效日薪样本数）",
+    "waves": [
+      "shixiseng_2026W1",
+      "shixiseng_2026-12"
+    ]
+  },
+  "chart9_monthly_n_sum": 1843,
+  "chart9_n_jobs_sum": 3803,
+  "city_daily_top": [
+    {
+      "city": "上海",
+      "median": 175.0,
+      "n": 589
+    },
+    {
+      "city": "北京",
+      "median": 200.0,
+      "n": 470
+    },
+    {
+      "city": "广州",
+      "median": 150.0,
+      "n": 113
+    },
+    {
+      "city": "深圳",
+      "median": 200.0,
+      "n": 109
+    },
+    {
+      "city": "杭州",
+      "median": 145.0,
+      "n": 86
+    },
+    {
+      "city": "成都",
+      "median": 150.0,
+      "n": 82
+    },
+    {
+      "city": "南京",
+      "median": 165.0,
+      "n": 61
+    },
+    {
+      "city": "苏州",
+      "median": 150.0,
+      "n": 44
+    },
+    {
+      "city": "武汉",
+      "median": 135.0,
+      "n": 23
+    },
+    {
+      "city": "重庆",
+      "median": 130.0,
+      "n": 20
+    }
+  ],
+  "city_distinct": 105,
+  "city_monthly_top": [
+    {
+      "city": "杭州",
+      "mean": 7243.59,
+      "median": 7000.0,
+      "n": 39
+    },
+    {
+      "city": "上海",
+      "mean": 7996.25,
+      "median": 6900.0,
+      "n": 40
+    },
+    {
+      "city": "苏州",
+      "mean": 7440.53,
+      "median": 6875.0,
+      "n": 36
+    },
+    {
+      "city": "厦门",
+      "mean": 7390.0,
+      "median": 6500.0,
+      "n": 40
+    },
+    {
+      "city": "福州",
+      "mean": 6587.5,
+      "median": 6500.0,
+      "n": 40
+    },
+    {
+      "city": "重庆",
+      "mean": 6252.63,
+      "median": 6500.0,
+      "n": 38
+    },
+    {
+      "city": "青岛",
+      "mean": 8023.81,
+      "median": 6500.0,
+      "n": 21
+    },
+    {
+      "city": "荆门",
+      "mean": 8078.57,
+      "median": 6250.0,
+      "n": 14
+    },
+    {
+      "city": "昆明",
+      "mean": 5863.64,
+      "median": 6200.0,
+      "n": 22
+    },
+    {
+      "city": "长春",
+      "mean": 5345.52,
+      "median": 6060.0,
+      "n": 29
+    }
+  ],
+  "city_tier_share": {
+    "一线": 39.34,
+    "三线及以下": 24.64,
+    "二线": 12.17,
+    "新一线": 20.93,
+    "未知": 2.92
+  },
+  "conclusions": [
+    {
+      "caveat": "学历仅在 shixiseng 实习日薪岗位中可用；mohrss 全职岗位学历全部未标注，不可外推全职。",
+      "ci95": [
+        39.25,
+        90.34
+      ],
+      "conclusion": "日薪样本中硕士平均 259.81 元/天，本科平均 197.13 元/天，差 62.68 元/天（95%CI 39.25~90.34）。",
+      "confidence": "中",
+      "effect": {
+        "cohens_d": 0.56,
+        "diff_yuan_per_day": 62.68
+      },
+      "id": "edu_daily_salary",
+      "n": {
+        "n_本科": 1108,
+        "n_硕士": 183
+      },
+      "p_value": 0.0005,
+      "source": "clean_data.salary_type=daily & education_std",
+      "test": "Welch 均值差置换检验（两组独立，双侧）",
+      "title": "硕士 vs 本科日薪",
+      "wording": "实习日薪中，硕士学历比本科高约 62.68 元/天（描述性差异，非因果）。"
+    },
+    {
+      "caveat": "经验字段大量缺失（未标注）；仅 shixiseng 日薪样本可比较。",
+      "ci95": [
+        -30.04,
+        19.33
+      ],
+      "conclusion": "在校/实习平均 201.29 元/天，经验优先平均 196.44 元/天，差 -4.85 元/天（95%CI -30.04~19.33，p=0.6642）。",
+      "confidence": "中",
+      "effect": {
+        "cohens_d": -0.05,
+        "diff_yuan_per_day": -4.85
+      },
+      "id": "exp_daily_salary",
+      "n": {
+        "n_在校实习": 122,
+        "n_经验优先": 221
+      },
+      "p_value": 0.6642,
+      "source": "clean_data.salary_type=daily & experience_std",
+      "test": "Welch 均值差置换检验（两组独立，双侧）",
+      "title": "在校/实习 vs 经验优先日薪",
+      "wording": "经验要求对实习日薪的区分度有限，未见统计显著差异。"
+    },
+    {
+      "caveat": "只针对 mohrss 月薪岗位；全样本湖北占比另见 city_tier_share/结论附表。",
+      "ci95": [
+        45.47,
+        49.97
+      ],
+      "conclusion": "月薪岗位中湖北占 47.69%（95%CI 45.47~49.97，n=1843），说明 mohrss 招聘样本高度集中于湖北，不能代表全国。",
+      "confidence": "高",
+      "effect": {
+        "share_pct": 47.69
+      },
+      "id": "hubei_monthly_concentration",
+      "n": {
+        "n_hubei": 879,
+        "n_monthly": 1843
+      },
+      "p_value": null,
+      "source": "clean_data.salary_type=monthly & province",
+      "test": "描述性比例 + bootstrap 95%CI（无假设检验）",
+      "title": "月薪样本省份集中度",
+      "wording": "全职招聘样本主要来自湖北（约一半），涉及地域的结论须明确限定在样本来源。"
+    },
+    {
+      "caveat": "城市中位数受样本结构影响；不宜直接外推到全国同城市劳动力市场。",
+      "ci95": [
+        4500.0,
+        4500.0
+      ],
+      "conclusion": "荆州月薪岗位样本 n=314，中位月薪 4500.0 元/月（95%CI 4500.0~4500.0）。",
+      "confidence": "中",
+      "effect": {
+        "median_yuan_per_month": 4500.0
+      },
+      "id": "jingzhou_monthly_median",
+      "n": {
+        "n": 314
+      },
+      "p_value": null,
+      "source": "clean_data.city_std=荆州 & salary_type=monthly",
+      "test": "描述性中位数 + bootstrap 95%CI（无假设检验）",
+      "title": "荆州月薪中位数",
+      "wording": "荆州以 4500.0 元/月的中位月薪位居样本城市前列，但仅代表本样本。"
+    },
+    {
+      "caveat": "词表口径会包含提到 AI 工具但非 AI 技术岗的职位；详见 AI 人工复核与敏感性分析。",
+      "ci95": [
+        21.17,
+        23.75
+      ],
+      "conclusion": "按标题/描述/技能词表口径，AI 相关岗位 853/3803 = 22.43%（95%CI 21.17~23.75）。",
+      "confidence": "中",
+      "effect": {
+        "share_pct": 22.43
+      },
+      "id": "ai_share_wide",
+      "n": {
+        "n": 3803,
+        "n_ai": 853
+      },
+      "p_value": null,
+      "source": "clean_data.is_ai_related=1",
+      "test": "描述性比例 + bootstrap 95%CI（无假设检验）",
+      "title": "AI 相关岗位占比（宽口径）",
+      "wording": "约五分之一岗位与 AI 相关；口径较宽，已同时给出窄口径敏感性结果。"
+    },
+    {
+      "caveat": "技术类岗位占比较高，技能词频不代表劳动力市场总体需求。",
+      "ci95": [
+        19.12,
+        21.64
+      ],
+      "conclusion": "出现最多的技能为「人工智能」，773/3803 = 20.33%（95%CI 19.12~21.64）。",
+      "confidence": "中",
+      "effect": {
+        "share_pct": 20.33
+      },
+      "id": "top_skill_share",
+      "n": {
+        "n": 3803,
+        "n_hit": 773
+      },
+      "p_value": null,
+      "source": "clean_data.skills_norm",
+      "test": "描述性比例 + bootstrap 95%CI（无假设检验）",
+      "title": "Top 技能覆盖率",
+      "wording": "「人工智能」是样本中出现频率最高的技能；技能为多标签，占比分母为全部岗位。"
+    },
+    {
+      "caveat": "两期样本量、岗位结构不同，非面板追踪；不能推断趋势对总体的因果关系。",
+      "ci95": [
+        -3.57,
+        5.11
+      ],
+      "conclusion": "shixiseng W1 → 2026-12，AI 相关岗位占比由 41.66% 变为 42.55%，变化 0.9pp（95%CI -3.57~5.11pp，p=0.7051）。",
+      "confidence": "中",
+      "effect": {
+        "change_pp": 0.9
+      },
+      "id": "two_wave_ai_share",
+      "n": {
+        "n_w1": 785,
+        "n_w2": 1175
+      },
+      "p_value": 0.7051,
+      "source": "shixiseng_2026W1 vs shixiseng_2026-12",
+      "test": "两独立比例差置换检验（双侧）+ bootstrap 95%CI",
+      "title": "两期变化：AI 相关岗位占比",
+      "wording": "两期同源样本中 AI 相关岗位占比 变化 0.9 个百分点（仅描述两期样本差异）。"
+    },
+    {
+      "caveat": "两期样本量、岗位结构不同，非面板追踪；不能推断趋势对总体的因果关系。",
+      "ci95": [
+        -19.59,
+        -12.45
+      ],
+      "conclusion": "shixiseng W1 → 2026-12，Python 技能占比由 29.17% 变为 13.11%，变化 -16.07pp（95%CI -19.59~-12.45pp，p=0.0005）。",
+      "confidence": "中",
+      "effect": {
+        "change_pp": -16.07
+      },
+      "id": "two_wave_python_share",
+      "n": {
+        "n_w1": 785,
+        "n_w2": 1175
+      },
+      "p_value": 0.0005,
+      "source": "shixiseng_2026W1 vs shixiseng_2026-12",
+      "test": "两独立比例差置换检验（双侧）+ bootstrap 95%CI",
+      "title": "两期变化：Python 技能占比",
+      "wording": "两期同源样本中 Python 技能占比 变化 -16.07 个百分点（仅描述两期样本差异）。"
+    },
+    {
+      "caveat": "薪资为招聘标价，非实际在职薪酬；样本偏湖北。",
+      "ci95": [
+        5674.31,
+        5952.31
+      ],
+      "conclusion": "月薪岗位 n=1843，平均月薪 5807.23 元/月（95%CI 5674.31~5952.31）。",
+      "confidence": "中",
+      "effect": {
+        "mean_yuan_per_month": 5807.23
+      },
+      "id": "monthly_salary_mean",
+      "n": {
+        "n": 1843
+      },
+      "p_value": null,
+      "source": "clean_data.salary_type=monthly",
+      "test": "描述性均值 + bootstrap 95%CI（无假设检验）",
+      "title": "全职月薪均值",
+      "wording": "全职工资样本平均 5807.23 元/月；来源为 mohrss 两批次合计 n=1843。"
+    },
+    {
+      "caveat": "仅有 2 个年度、A 类线；无 B 类线，不做 B 类结论。",
+      "ci95": [
+        0.0,
+        3.0
+      ],
+      "conclusion": "14 个科目中 9 升 3 降 2 平，平均变化 1.5 分（95%CI 0.0~3.0，符号翻转检验 p=0.0985）。",
+      "confidence": "中",
+      "effect": {
+        "mean_change_points": 1.5
+      },
+      "id": "kaoyan_mean_change",
+      "n": {
+        "n_subjects": 14
+      },
+      "p_value": 0.0985,
+      "source": "history_clean.csv category=考研",
+      "test": "符号翻转置换检验（双侧）+ bootstrap 95%CI",
+      "title": "考研国家线 A 类 2025→2026 变化",
+      "wording": "2025→2026 考研国家线 A 类整体略有上升，但科目间分化明显。"
+    },
+    {
+      "caveat": "缺失非随机（mohrss 全部未标注学历），会系统性影响结论。",
+      "ci95": [
+        null,
+        null
+      ],
+      "conclusion": "education 未标注 48.46%，experience 未标注 89.48%。",
+      "confidence": "高",
+      "effect": {
+        "edu_missing_pct": 48.46,
+        "exp_missing_pct": 89.48
+      },
+      "id": "missingness",
+      "n": {
+        "n": 3803
+      },
+      "p_value": null,
+      "source": "clean_data education_std/experience_std",
+      "test": "描述性统计（无假设检验）",
+      "title": "关键维度缺失率",
+      "wording": "学历与经验字段缺失严重，相关图表须标注样本量与缺失率，不能视为全量分布。"
+    },
+    {
+      "caveat": "分层抽样 50 预测阳性 + 50 预测阴性，非自然比例；per_source 子样本量小；单一复核人 AI 辅助标注，未做双人一致性检验；样本非全量，结论受 100 条样本误差影响。",
+      "ci95": [
+        [
+          0.26,
+          0.5349
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.4127,
+          0.697
+        ],
+        [
+          0.61,
+          0.79
+        ]
+      ],
+      "conclusion": "抽样 n=100，混淆矩阵 TP=20/FP=30/TN=50/FN=0，精确率 0.4（95%CI [0.26, 0.5349]），召回率 1.0（95%CI [1.0, 1.0]），F1 0.5714（95%CI [0.4127, 0.697]），准确率 0.7（95%CI [0.61, 0.79]）。",
+      "confidence": "中",
+      "effect": {
+        "accuracy": 0.7,
+        "f1": 0.5714,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "id": "ai_manual_validation",
+      "n": {
+        "n": 100
+      },
+      "p_value": null,
+      "source": "data/clean/ai_validation_sample.csv",
+      "test": "人工标注抽样评估 + bootstrap 95%CI",
+      "title": "AI 相关判定人工抽样复核",
+      "wording": "宽口径规则精确率仅 0.4：多数被判为 AI 的岗位只是提及 AI 或把 AI 当工具使用，并非 AI 实质核心岗位；对外引用宽口径占比时宜将其视为上限，并同时给出标题/窄口径。"
+    }
+  ],
   "edu": [
     {
       "education": "大专",
@@ -25,328 +669,218 @@
       "sample_count": 341
     }
   ],
+  "edu_missing_pct": 48.46,
+  "edu_ratio": {
+    "不限": 390,
+    "博士": 1,
+    "大专": 156,
+    "未标注": 1843,
+    "本科": 1208,
+    "硕士": 205
+  },
   "edu_test": {
-    "n_a": 1108,
-    "n_b": 183,
+    "ci95": [
+      39.25,
+      90.34
+    ],
+    "cohens_d": 0.56,
+    "diff": 62.68,
+    "estimate": 62.68,
     "mean_a": 197.13,
     "mean_b": 259.81,
     "median_a": 175.0,
     "median_b": 225.0,
-    "diff": 62.68,
-    "p_value": 0.0001
+    "n_a": 1108,
+    "n_b": 183,
+    "p_value": 0.0005
   },
-  "edu_ratio": {
-    "未标注": 1843,
-    "本科": 1208,
-    "不限": 390,
-    "硕士": 205,
-    "大专": 156,
-    "博士": 1
-  },
-  "city_monthly_top": [
-    {
-      "city": "杭州",
-      "n": 39,
-      "mean": 7243.59,
-      "median": 7000.0
-    },
-    {
-      "city": "上海",
-      "n": 40,
-      "mean": 7996.25,
-      "median": 6900.0
-    },
-    {
-      "city": "苏州",
-      "n": 36,
-      "mean": 7440.53,
-      "median": 6875.0
-    },
-    {
-      "city": "重庆",
-      "n": 38,
-      "mean": 6252.63,
-      "median": 6500.0
-    },
-    {
-      "city": "厦门",
-      "n": 40,
-      "mean": 7390.0,
-      "median": 6500.0
-    },
-    {
-      "city": "福州",
-      "n": 40,
-      "mean": 6587.5,
-      "median": 6500.0
-    },
-    {
-      "city": "青岛",
-      "n": 21,
-      "mean": 8023.81,
-      "median": 6500.0
-    },
-    {
-      "city": "荆门",
-      "n": 14,
-      "mean": 8078.57,
-      "median": 6250.0
-    },
-    {
-      "city": "昆明",
-      "n": 22,
-      "mean": 5863.64,
-      "median": 6200.0
-    },
-    {
-      "city": "长春",
-      "n": 29,
-      "mean": 5345.52,
-      "median": 6060.0
-    }
-  ],
-  "city_daily_top": [
-    {
-      "city": "上海",
-      "n": 589,
-      "median": 175.0
-    },
-    {
-      "city": "北京",
-      "n": 470,
-      "median": 200.0
-    },
-    {
-      "city": "广州",
-      "n": 113,
-      "median": 150.0
-    },
-    {
-      "city": "深圳",
-      "n": 109,
-      "median": 200.0
-    },
-    {
-      "city": "杭州",
-      "n": 86,
-      "median": 145.0
-    },
-    {
-      "city": "成都",
-      "n": 82,
-      "median": 150.0
-    },
-    {
-      "city": "南京",
-      "n": 61,
-      "median": 165.0
-    },
-    {
-      "city": "苏州",
-      "n": 44,
-      "median": 150.0
-    },
-    {
-      "city": "武汉",
-      "n": 23,
-      "median": 135.0
-    },
-    {
-      "city": "重庆",
-      "n": 20,
-      "median": 130.0
-    }
-  ],
-  "city_tier_share": {
-    "一线": 39.34,
-    "三线及以下": 24.64,
-    "新一线": 20.93,
-    "二线": 12.17,
-    "未知": 2.92
-  },
-  "city_distinct": 105,
   "exp": [
     {
       "exp": "在校/实习",
-      "n": 122,
+      "mean": 201.29,
       "median": 165.0,
-      "mean": 201.29
+      "n": 122
     },
     {
       "exp": "经验优先",
-      "n": 221,
+      "mean": 196.44,
       "median": 175.0,
-      "mean": 196.44
+      "n": 221
     }
   ],
+  "exp_missing_pct": 89.48,
   "exp_test": {
-    "n_a": 122,
-    "n_b": 221,
+    "ci95": [
+      -30.04,
+      19.33
+    ],
+    "cohens_d": -0.05,
+    "diff": -4.85,
+    "estimate": -4.85,
     "mean_a": 201.29,
     "mean_b": 196.44,
     "median_a": 165.0,
     "median_b": 175.0,
-    "diff": -4.85,
-    "p_value": 0.6776
+    "n_a": 122,
+    "n_b": 221,
+    "p_value": 0.6642
   },
-  "exp_missing_pct": 89.48,
-  "edu_missing_pct": 48.46,
+  "gongkao_ratio": [
+    {
+      "ratio": 97.08,
+      "recruit": 14537,
+      "year": 2019
+    },
+    {
+      "ratio": 53.79,
+      "recruit": 24128,
+      "year": 2020
+    },
+    {
+      "ratio": 58.46,
+      "recruit": 25726,
+      "year": 2021
+    },
+    {
+      "ratio": 64.77,
+      "recruit": 31242,
+      "year": 2022
+    },
+    {
+      "ratio": 67.45,
+      "recruit": 37100,
+      "year": 2023
+    },
+    {
+      "ratio": 71.57,
+      "recruit": 39561,
+      "year": 2024
+    },
+    {
+      "ratio": 80.47,
+      "recruit": 39721,
+      "year": 2025
+    },
+    {
+      "ratio": 31.93,
+      "recruit": 166000,
+      "year": 2025
+    },
+    {
+      "ratio": 97.54,
+      "recruit": 38119,
+      "year": 2026
+    }
+  ],
+  "gongkao_trend": {
+    "first_year": 2019,
+    "last_year": 2026,
+    "ratio_first": 97.08,
+    "ratio_last": 97.54
+  },
   "industry_top": [
     {
+      "ai_share": 57.44,
       "industry": "互联网/游戏/软件",
-      "n": 437,
-      "ai_share": 57.44
+      "n": 437
     },
     {
+      "ai_share": 43.0,
       "industry": "汽车/机械/制造",
-      "n": 100,
-      "ai_share": 43.0
+      "n": 100
     },
     {
+      "ai_share": 26.26,
       "industry": "广告/传媒/公关/展览",
-      "n": 99,
-      "ai_share": 26.26
+      "n": 99
     },
     {
+      "ai_share": 33.33,
       "industry": "教育/培训",
-      "n": 93,
-      "ai_share": 33.33
+      "n": 93
     },
     {
+      "ai_share": 30.11,
       "industry": "金融/经济/投资/财会",
-      "n": 93,
-      "ai_share": 30.11
+      "n": 93
     },
     {
+      "ai_share": 33.71,
       "industry": "企业服务/咨询",
-      "n": 89,
-      "ai_share": 33.71
+      "n": 89
     },
     {
+      "ai_share": 50.0,
       "industry": "快消/百货/批发/零售",
-      "n": 72,
-      "ai_share": 50.0
+      "n": 72
     },
     {
+      "ai_share": 44.68,
       "industry": "电子/通信/硬件",
-      "n": 47,
-      "ai_share": 44.68
+      "n": 47
     },
     {
+      "ai_share": 18.6,
       "industry": "医疗/健康/制药/生物",
-      "n": 43,
-      "ai_share": 18.6
+      "n": 43
     },
     {
+      "ai_share": 4.17,
       "industry": "房产/家居/物业/建筑",
-      "n": 24,
-      "ai_share": 4.17
+      "n": 24
     }
   ],
-  "skill_top": [
+  "kaobian": [
     {
-      "skill": "人工智能",
-      "freq": 773,
-      "ratio": 20.33
+      "apply": 70000,
+      "plan": 1111,
+      "ratio": 63.01,
+      "region": "青海"
     },
     {
-      "skill": "视频剪辑",
-      "freq": 449,
-      "ratio": 11.81
+      "apply": 120000,
+      "plan": 2981,
+      "ratio": 40.25,
+      "region": "山西"
     },
     {
-      "skill": "Python",
-      "freq": 384,
-      "ratio": 10.1
+      "apply": 400000,
+      "plan": 13710,
+      "ratio": 29.18,
+      "region": "云南"
     },
     {
-      "skill": "数据分析",
-      "freq": 364,
-      "ratio": 9.57
+      "apply": 250000,
+      "plan": 11709,
+      "ratio": 21.35,
+      "region": "贵州"
     },
     {
-      "skill": "测试",
-      "freq": 348,
-      "ratio": 9.15
-    },
-    {
-      "skill": "Excel",
-      "freq": 342,
-      "ratio": 8.99
-    },
-    {
-      "skill": "英语",
-      "freq": 276,
-      "ratio": 7.26
-    },
-    {
-      "skill": "市场营销",
-      "freq": 249,
-      "ratio": 6.55
-    },
-    {
-      "skill": "策划",
-      "freq": 246,
-      "ratio": 6.47
-    },
-    {
-      "skill": "大模型",
-      "freq": 244,
-      "ratio": 6.42
-    },
-    {
-      "skill": "SQL",
-      "freq": 209,
-      "ratio": 5.5
-    },
-    {
-      "skill": "PPT",
-      "freq": 209,
-      "ratio": 5.5
-    },
-    {
-      "skill": "文案",
-      "freq": 197,
-      "ratio": 5.18
-    },
-    {
-      "skill": "Java",
-      "freq": 185,
-      "ratio": 4.86
-    },
-    {
-      "skill": "C++",
-      "freq": 136,
-      "ratio": 3.58
-    },
-    {
-      "skill": "新媒体运营",
-      "freq": 134,
-      "ratio": 3.52
-    },
-    {
-      "skill": "竞品分析",
-      "freq": 129,
-      "ratio": 3.39
-    },
-    {
-      "skill": "后端",
-      "freq": 127,
-      "ratio": 3.34
-    },
-    {
-      "skill": "Word",
-      "freq": 125,
-      "ratio": 3.29
-    },
-    {
-      "skill": "Linux",
-      "freq": 124,
-      "ratio": 3.26
+      "apply": 150000,
+      "plan": 8490,
+      "ratio": 17.67,
+      "region": "辽宁"
     }
   ],
-  "skill_count_distinct": 60,
+  "kaoyan_rows": 28,
+  "kaoyan_type_b_missing": 28,
+  "kaoyan_years": [
+    2025,
+    2026
+  ],
   "kaoyan_yoy": {
+    "down": 3,
+    "flat": 2,
+    "max_down": {
+      "delta": -5,
+      "subject": "农学"
+    },
+    "max_up": {
+      "delta": 6,
+      "subject": "教育学"
+    },
+    "mean_change": 1.5,
+    "n": 14,
     "subjects": [
       "交叉学科",
       "军事学",
@@ -363,165 +897,366 @@
       "经济学",
       "艺术学"
     ],
-    "n": 14,
-    "up": 9,
-    "down": 3,
-    "flat": 2,
-    "mean_change": 1.5,
-    "max_up": {
-      "subject": "教育学",
-      "delta": 6
-    },
-    "max_down": {
-      "subject": "农学",
-      "delta": -5
-    }
+    "up": 9
   },
-  "kaoyan_rows": 28,
-  "kaoyan_years": [
-    2025,
-    2026
-  ],
-  "kaoyan_type_b_missing": 28,
-  "gongkao_ratio": [
+  "kpi_fulltime_monthly_n": 1843,
+  "skill_boundary_compare_summary": {
+    "notes": "语料为 job_title + description_clean；裸匹配=子串，词边界匹配=RE_ASCII_ALIAS；go/r/c 为演示项，未在技能词典中启用。r、c 未收录于词典。",
+    "rows": 98,
+    "top10": [
+      {
+        "alias": "c",
+        "bare_jobs": 1265,
+        "boundary_jobs": 201,
+        "example_record_ids": "mohrss:74609853|mohrss:74943728|mohrss:78402866",
+        "false_positive_jobs": 1064,
+        "kind": "demo_unused",
+        "note": "演示项：词典未收录 C 语言，未启用",
+        "skill": "C 语言"
+      },
+      {
+        "alias": "r",
+        "bare_jobs": 1055,
+        "boundary_jobs": 42,
+        "example_record_ids": "mohrss:78541196|mohrss:80509249|mohrss:80560971",
+        "false_positive_jobs": 1013,
+        "kind": "demo_unused",
+        "note": "演示项：词典未收录 R 语言，未启用",
+        "skill": "R 语言"
+      },
+      {
+        "alias": "pr",
+        "bare_jobs": 375,
+        "boundary_jobs": 55,
+        "example_record_ids": "mohrss:81841172|mohrss:81845243|shixiseng:inn_04rxtdliju2k",
+        "false_positive_jobs": 320,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "视频剪辑"
+      },
+      {
+        "alias": "es",
+        "bare_jobs": 297,
+        "boundary_jobs": 3,
+        "example_record_ids": "mohrss:81641750|mohrss:81811946|mohrss:81845239",
+        "false_positive_jobs": 294,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "Elasticsearch"
+      },
+      {
+        "alias": "Go",
+        "bare_jobs": 195,
+        "boundary_jobs": 63,
+        "example_record_ids": "mohrss:81715791|shixiseng:inn_0dfgixtelowd|shixiseng:inn_0iaupbl6a7k4",
+        "false_positive_jobs": 132,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "Go"
+      },
+      {
+        "alias": "go",
+        "bare_jobs": 195,
+        "boundary_jobs": 63,
+        "example_record_ids": "mohrss:81715791|shixiseng:inn_0dfgixtelowd|shixiseng:inn_0iaupbl6a7k4",
+        "false_positive_jobs": 132,
+        "kind": "demo_unused",
+        "note": "候选短词未启用：词典只启用 golang/go语言，避免 go 误命中",
+        "skill": "Go 语言"
+      },
+      {
+        "alias": "ai",
+        "bare_jobs": 713,
+        "boundary_jobs": 592,
+        "example_record_ids": "mohrss:81614660|mohrss:81836737|shixiseng:inn_04rxtdliju2k",
+        "false_positive_jobs": 121,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "人工智能"
+      },
+      {
+        "alias": "torch",
+        "bare_jobs": 93,
+        "boundary_jobs": 0,
+        "example_record_ids": "mohrss:81689118|mohrss:81786056|shixiseng:inn_0f6owefhmeny",
+        "false_positive_jobs": 93,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "PyTorch"
+      },
+      {
+        "alias": "SQL",
+        "bare_jobs": 274,
+        "boundary_jobs": 209,
+        "example_record_ids": "mohrss:81811946|shixiseng:inn_1t57kghjquel|shixiseng:inn_31qjzlryicce",
+        "false_positive_jobs": 65,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "SQL"
+      },
+      {
+        "alias": "Java",
+        "bare_jobs": 233,
+        "boundary_jobs": 192,
+        "example_record_ids": "shixiseng:inn_0qv6xy09urvd|shixiseng:inn_31qjzlryicce|shixiseng:inn_5tuzhzhnxtri",
+        "false_positive_jobs": 41,
+        "kind": "dictionary",
+        "note": "",
+        "skill": "Java"
+      }
+    ],
+    "total_false_positive_jobs": 3536
+  },
+  "skill_count_distinct": 60,
+  "skill_top": [
     {
-      "year": 2019,
-      "ratio": 97.08,
-      "recruit": 14537
+      "freq": 773,
+      "ratio": 20.33,
+      "skill": "人工智能"
     },
     {
-      "year": 2020,
-      "ratio": 53.79,
-      "recruit": 24128
+      "freq": 449,
+      "ratio": 11.81,
+      "skill": "视频剪辑"
     },
     {
-      "year": 2021,
-      "ratio": 58.46,
-      "recruit": 25726
+      "freq": 384,
+      "ratio": 10.1,
+      "skill": "Python"
     },
     {
-      "year": 2022,
-      "ratio": 64.77,
-      "recruit": 31242
+      "freq": 364,
+      "ratio": 9.57,
+      "skill": "数据分析"
     },
     {
-      "year": 2023,
-      "ratio": 67.45,
-      "recruit": 37100
+      "freq": 348,
+      "ratio": 9.15,
+      "skill": "测试"
     },
     {
-      "year": 2024,
-      "ratio": 71.57,
-      "recruit": 39561
+      "freq": 342,
+      "ratio": 8.99,
+      "skill": "Excel"
     },
     {
-      "year": 2025,
-      "ratio": 80.47,
-      "recruit": 39721
+      "freq": 276,
+      "ratio": 7.26,
+      "skill": "英语"
     },
     {
-      "year": 2025,
-      "ratio": 31.93,
-      "recruit": 166000
+      "freq": 249,
+      "ratio": 6.55,
+      "skill": "市场营销"
     },
     {
-      "year": 2026,
-      "ratio": 97.54,
-      "recruit": 38119
+      "freq": 246,
+      "ratio": 6.47,
+      "skill": "策划"
+    },
+    {
+      "freq": 244,
+      "ratio": 6.42,
+      "skill": "大模型"
+    },
+    {
+      "freq": 209,
+      "ratio": 5.5,
+      "skill": "PPT"
+    },
+    {
+      "freq": 209,
+      "ratio": 5.5,
+      "skill": "SQL"
+    },
+    {
+      "freq": 197,
+      "ratio": 5.18,
+      "skill": "文案"
+    },
+    {
+      "freq": 185,
+      "ratio": 4.86,
+      "skill": "Java"
+    },
+    {
+      "freq": 136,
+      "ratio": 3.58,
+      "skill": "C++"
+    },
+    {
+      "freq": 134,
+      "ratio": 3.52,
+      "skill": "新媒体运营"
+    },
+    {
+      "freq": 129,
+      "ratio": 3.39,
+      "skill": "竞品分析"
+    },
+    {
+      "freq": 127,
+      "ratio": 3.34,
+      "skill": "后端"
+    },
+    {
+      "freq": 125,
+      "ratio": 3.29,
+      "skill": "Word"
+    },
+    {
+      "freq": 124,
+      "ratio": 3.26,
+      "skill": "Linux"
     }
   ],
-  "gongkao_trend": {
-    "first_year": 2019,
-    "last_year": 2026,
-    "ratio_first": 97.08,
-    "ratio_last": 97.54
+  "skill_wordcloud_meta": {
+    "denominator": 3803,
+    "multi_label": true,
+    "ratio_formula": "ratio = freq / 全部岗位数 × 100；同一岗位可命中多个技能，合计可 > 100",
+    "skill_count_distinct_total": 96,
+    "top_n": 60
   },
-  "kaobian": [
+  "source_trend": [
     {
-      "region": "青海",
-      "plan": 1111,
-      "apply": 70000,
-      "ratio": 63.01
+      "batch": "2026W1",
+      "daily_mean": "",
+      "daily_median": "",
+      "monthly_mean": 5515.55,
+      "monthly_median": 4500.0,
+      "n_daily": 0,
+      "n_jobs": 1040,
+      "n_monthly": 1040,
+      "source": "mohrss_2026W1"
     },
     {
-      "region": "山西",
-      "plan": 2981,
-      "apply": 120000,
-      "ratio": 40.25
+      "batch": "2026W1_strat",
+      "daily_mean": "",
+      "daily_median": "",
+      "monthly_mean": 6185.01,
+      "monthly_median": 5999.5,
+      "n_daily": 0,
+      "n_jobs": 803,
+      "n_monthly": 803,
+      "source": "mohrss_2026W1_strat"
     },
     {
-      "region": "云南",
-      "plan": 13710,
-      "apply": 400000,
-      "ratio": 29.18
+      "batch": "2026W1",
+      "daily_mean": 210.19,
+      "daily_median": 175.0,
+      "monthly_mean": "",
+      "monthly_median": "",
+      "n_daily": 743,
+      "n_jobs": 785,
+      "n_monthly": 0,
+      "source": "shixiseng_2026W1"
     },
     {
-      "region": "贵州",
-      "plan": 11709,
-      "apply": 250000,
-      "ratio": 21.35
-    },
-    {
-      "region": "辽宁",
-      "plan": 8490,
-      "apply": 150000,
-      "ratio": 17.67
+      "batch": "2026-12",
+      "daily_mean": 190.24,
+      "daily_median": 165.0,
+      "monthly_mean": "",
+      "monthly_median": "",
+      "n_daily": 1025,
+      "n_jobs": 1175,
+      "n_monthly": 0,
+      "source": "shixiseng_2026-12"
     }
   ],
   "two_wave": [
     {
+      "change_abs": 390.0,
+      "change_rate": 49.68,
+      "change_unit": "relative_pct",
       "metric": "岗位数",
+      "n1": 785,
+      "n2": 1175,
+      "note": "W1 与 2026-12 两期 shixiseng 岗位数",
       "wave1_value": 785.0,
-      "wave2_value": 1175.0,
-      "change_rate": 49.68
+      "wave2_value": 1175.0
     },
     {
+      "change_abs": -19.95,
+      "change_rate": -9.49,
+      "change_unit": "relative_pct",
       "metric": "日薪均值",
+      "n1": 743,
+      "n2": 1025,
+      "note": "仅 salary_type=daily 且 salary_mid 有效",
       "wave1_value": 210.19,
-      "wave2_value": 190.24,
-      "change_rate": -9.49
+      "wave2_value": 190.24
     },
     {
+      "change_abs": -10.0,
+      "change_rate": -5.71,
+      "change_unit": "relative_pct",
       "metric": "日薪中位数",
+      "n1": 743,
+      "n2": 1025,
+      "note": "仅 salary_type=daily 且 salary_mid 有效",
       "wave1_value": 175.0,
-      "wave2_value": 165.0,
-      "change_rate": -5.71
+      "wave2_value": 165.0
     },
     {
+      "change_abs": 0.89,
+      "change_rate": 0.89,
+      "change_unit": "pp",
       "metric": "AI 相关岗位占比",
+      "n1": 785,
+      "n2": 1175,
+      "note": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 2.14%",
       "wave1_value": 41.66,
-      "wave2_value": 42.55,
-      "change_rate": 0.89
+      "wave2_value": 42.55
     },
     {
+      "change_abs": 4.63,
+      "change_rate": 4.63,
+      "change_unit": "pp",
       "metric": "人工智能技能占比",
+      "n1": 785,
+      "n2": 1175,
+      "note": "仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 12.93%",
       "wave1_value": 35.8,
-      "wave2_value": 40.43,
-      "change_rate": 4.63
+      "wave2_value": 40.43
     },
     {
+      "change_abs": -16.06,
+      "change_rate": -16.06,
+      "change_unit": "pp",
       "metric": "Python 技能占比",
+      "n1": 785,
+      "n2": 1175,
+      "note": "仅描述文本挖掘口径 skills_desc；分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 -55.06%",
       "wave1_value": 29.17,
-      "wave2_value": 13.11,
-      "change_rate": -16.06
+      "wave2_value": 13.11
     },
     {
+      "change_abs": -3.89,
+      "change_rate": -3.89,
+      "change_unit": "pp",
       "metric": "一线城市岗位占比",
+      "n1": 785,
+      "n2": 1175,
+      "note": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 -5.24%",
       "wave1_value": 74.27,
-      "wave2_value": 70.38,
-      "change_rate": -3.89
+      "wave2_value": 70.38
     },
     {
+      "change_abs": -1.39,
+      "change_rate": -28.14,
+      "change_unit": "relative_pct",
       "metric": "平均技能数",
+      "n1": 785,
+      "n2": 1175,
+      "note": "skill_count_desc（仅描述文本挖掘）",
       "wave1_value": 4.94,
-      "wave2_value": 3.55,
-      "change_rate": -28.14
+      "wave2_value": 3.55
     }
   ],
   "wave_sizes": {
-    "shixiseng_2026-12": 1175,
     "mohrss_2026W1": 1040,
     "mohrss_2026W1_strat": 803,
+    "shixiseng_2026-12": 1175,
     "shixiseng_2026W1": 785
   }
 }

@@ -1,0 +1,208 @@
+{
+  "confusion": {
+    "fn": 0,
+    "fp": 30,
+    "tn": 50,
+    "tp": 20
+  },
+  "interpretation": {
+    "limitations": "分层抽样 50 预测阳性 + 50 预测阴性，非按总体 22.43% 自然比例抽取；per_source 子样本量小（mohrss 批次仅 1 个 TP），仅作描述；标签由单一复核人 AI 辅助完成，未做独立双人盲标一致性检验。",
+    "precision": "宽口径（标题/描述/技能任一命中）判为 AI 的岗位中，按“AI 实质相关”人工口径真正相关的比例；低精确率说明宽口径把大量仅提及/仅使用 AI 工具的非 AI 核心岗位计入。",
+    "recall": "人工判为 AI 实质相关的岗位中，被宽口径规则命中的比例；本样本 50 条预测阴性中人工复核仍为 0 例 AI，故召回率点估计为 1.0，但该结果受分层抽样与 100 条样本量限制，不能外推为总体召回率。",
+    "recommendation": "对外报告 AI 占比时，以宽口径 22.43% 作为“含 AI 提及/工具”的上限；严格 AI 岗位占比建议采用标题口径/窄口径并引用本复核精确率。"
+  },
+  "label_guideline": "1=AI 实质相关：AI 是岗位核心职责/任职要求之一（AI 技术研发、算法/模型开发、AI 应用开发、AI 产品设计/项目管理、AIGC 内容生产、AI 数据标注/评测等）；岗位名称明确为 AI/AIGC/算法岗且描述无相反信息的计 1。0=仅出现关键词：AI 仅在公司/团队/产品介绍或福利文案中提及；AI 指 Adobe Illustrator；AI 工具仅为一般办公提效的优先/加分/兴趣要求；岗位本身是运营/销售/市场/采购/财务等，为 AI 产品做推广引流而不要求 AI 技术能力；岗位名含 AI 但实际职责为 RPA/普通开发测试等无 AI 职责。",
+  "manual_label_counts": {
+    "0": 80,
+    "1": 20
+  },
+  "metrics": {
+    "accuracy": 0.7,
+    "accuracy_ci95": [
+      0.61,
+      0.79
+    ],
+    "bootstrap_replicates": 2000,
+    "ci_method": "对 100 条样本按 record 级别有放回重抽样（2000 次）取 2.5%/97.5% 分位数",
+    "f1": 0.5714,
+    "f1_ci95": [
+      0.4127,
+      0.697
+    ],
+    "precision": 0.4,
+    "precision_ci95": [
+      0.26,
+      0.5349
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "per_source": {
+    "mohrss_2026W1": {
+      "accuracy": 1.0,
+      "confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 18,
+        "tp": 1
+      },
+      "f1": 1.0,
+      "n": 19,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "mohrss_2026W1_strat": {
+      "accuracy": 1.0,
+      "confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 13,
+        "tp": 1
+      },
+      "f1": 1.0,
+      "n": 14,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "shixiseng_2026-12": {
+      "accuracy": 0.55,
+      "confusion": {
+        "fn": 0,
+        "fp": 18,
+        "tn": 11,
+        "tp": 11
+      },
+      "f1": 0.55,
+      "n": 40,
+      "precision": 0.3793,
+      "recall": 1.0
+    },
+    "shixiseng_2026W1": {
+      "accuracy": 0.5556,
+      "confusion": {
+        "fn": 0,
+        "fp": 12,
+        "tn": 8,
+        "tp": 7
+      },
+      "f1": 0.5385,
+      "n": 27,
+      "precision": 0.3684,
+      "recall": 1.0
+    }
+  },
+  "record_ids": [
+    "mohrss:77551286",
+    "mohrss:78323519",
+    "mohrss:78542292",
+    "mohrss:81577015",
+    "mohrss:81599854",
+    "mohrss:81614633",
+    "mohrss:81614660",
+    "mohrss:81641266",
+    "mohrss:81709626",
+    "mohrss:81797160",
+    "mohrss:81809748",
+    "mohrss:81836477",
+    "mohrss:81839095",
+    "mohrss:81839322",
+    "mohrss:81839464",
+    "mohrss:81839812",
+    "mohrss:81839984",
+    "mohrss:81840003",
+    "mohrss:81840012",
+    "mohrss:81840050",
+    "mohrss:81840055",
+    "mohrss:81840110",
+    "mohrss:81840644",
+    "mohrss:81840760",
+    "mohrss:81840809",
+    "mohrss:81841011",
+    "mohrss:81841222",
+    "mohrss:81841411",
+    "mohrss:81841715",
+    "mohrss:81841795",
+    "mohrss:81845234",
+    "mohrss:81849233",
+    "mohrss:81852995",
+    "shixiseng:inn_01cscp7iyoy2",
+    "shixiseng:inn_0tnduevc20x0",
+    "shixiseng:inn_1da2ucsm5dap",
+    "shixiseng:inn_2hobqmhh1qik",
+    "shixiseng:inn_4cvswz2plcem",
+    "shixiseng:inn_4qrcqvvjq0vg",
+    "shixiseng:inn_5a3pupbbzfzk",
+    "shixiseng:inn_5quu58p0mj4k",
+    "shixiseng:inn_6o2qykn2z2qm",
+    "shixiseng:inn_89jl7rzoensg",
+    "shixiseng:inn_8ogwxo076fup",
+    "shixiseng:inn_8ue5u1hjzyoy",
+    "shixiseng:inn_8ytyqf1af2nk",
+    "shixiseng:inn_a7riauv7klxl",
+    "shixiseng:inn_acgtn3dhutlv",
+    "shixiseng:inn_aod8dpewlkds",
+    "shixiseng:inn_asqxhkgkc2ja",
+    "shixiseng:inn_aw42rk011jis",
+    "shixiseng:inn_bkoymqmbj5ua",
+    "shixiseng:inn_byb7njhhwgwd",
+    "shixiseng:inn_cl4g75b9bijx",
+    "shixiseng:inn_cqcc2rqbwknh",
+    "shixiseng:inn_ekdfar7uwcvn",
+    "shixiseng:inn_erb90yndwc9g",
+    "shixiseng:inn_fw6xloxtmtvq",
+    "shixiseng:inn_gc0v4c2vqtms",
+    "shixiseng:inn_h4ek4qe7zixf",
+    "shixiseng:inn_h8palnaaec0z",
+    "shixiseng:inn_i2ecf5bfecie",
+    "shixiseng:inn_iaks0l3o16zl",
+    "shixiseng:inn_ikdppedgvwqx",
+    "shixiseng:inn_jlfz1t68hbqk",
+    "shixiseng:inn_kmchrfhtanfy",
+    "shixiseng:inn_kyvqxks2ulf2",
+    "shixiseng:inn_ltovzpaorhuk",
+    "shixiseng:inn_lz4ufloerhb5",
+    "shixiseng:inn_mbfggl6jb6iy",
+    "shixiseng:inn_mckpuxghcnj7",
+    "shixiseng:inn_opehd7o4xu6s",
+    "shixiseng:inn_org3mlyedxs2",
+    "shixiseng:inn_ozs7xxtxqi5t",
+    "shixiseng:inn_pbulwc312wfy",
+    "shixiseng:inn_plcnbrm917j0",
+    "shixiseng:inn_pqhddrd1r7xt",
+    "shixiseng:inn_pqmtdcjqo97h",
+    "shixiseng:inn_prkzuojttcyv",
+    "shixiseng:inn_ps0sv28devmn",
+    "shixiseng:inn_qftbrwyo2xmn",
+    "shixiseng:inn_quwu4kewe5u7",
+    "shixiseng:inn_qv6mmboqfaeu",
+    "shixiseng:inn_qwae4zpfmjow",
+    "shixiseng:inn_r6r213vwublm",
+    "shixiseng:inn_rntazmcq9jns",
+    "shixiseng:inn_s4hgrimsi1td",
+    "shixiseng:inn_tpk6daxzvycu",
+    "shixiseng:inn_vbgztvpoi1oi",
+    "shixiseng:inn_vwanxexmp8ka",
+    "shixiseng:inn_w0nwp9yya2dz",
+    "shixiseng:inn_wbmjqgoof0vi",
+    "shixiseng:inn_wgd5d03jshwr",
+    "shixiseng:inn_wsjzzkuurorn",
+    "shixiseng:inn_x9swhlo5tja1",
+    "shixiseng:inn_xh6tdsnryihq",
+    "shixiseng:inn_zezuxuwkaahs",
+    "shixiseng:inn_zleue7zyzqfx",
+    "shixiseng:inn_zrzzyppbpyak",
+    "shixiseng:inn_zt7u2xx08wxm"
+  ],
+  "reviewer": "C（数据清洗与分析工程师，AI辅助逐条复核）",
+  "sample_size": 100,
+  "sampling": {
+    "n_predicted_negative": 50,
+    "n_predicted_positive": 50,
+    "sample_file": "data/clean/ai_validation_sample.csv",
+    "seed": 20261210,
+    "stratified_by": "predicted(is_ai_related) 后再按 source 最大余数法配额"
+  }
+}

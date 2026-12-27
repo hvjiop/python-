@@ -1,0 +1,86 @@
+{
+  "artifacts_note": "临时目录 .rule-demo 在报告生成后清理；完整命令与输出见 docs/规则变更演示.md",
+  "baseline": {
+    "chart_count": 9,
+    "city_tier_distribution": {
+      "一线": 1496,
+      "三线及以下": 937,
+      "二线": 463,
+      "新一线": 796,
+      "未知": 111
+    },
+    "columns": 59,
+    "rows": 3803
+  },
+  "change": "演示副本中把城市“北京”的 city_tier 由“一线”改为“新一线”；生产规则不变",
+  "changed": {
+    "chart_count": 9,
+    "city_tier_distribution": {
+      "一线": 927,
+      "三线及以下": 937,
+      "二线": 463,
+      "新一线": 1365,
+      "未知": 111
+    },
+    "columns": 59,
+    "rows": 3803
+  },
+  "conclusion": "RULE-R04 的层级判定会同时影响 clean_data.city_tier、quality_report 分布、chart8 一线城市占比与相关结论；重跑 clean 后必须重跑 stats/reconcile，并重新检查结论与文档；本次只影响 chart8，其他 8 张图数值不变。自动比对仅检查结论条目文本是否变化（本次 0 条），涉及城市层级口径的结论仍须人工复核。",
+  "demo": "改规则安全演示（C-07）",
+  "impact": {
+    "chart_files_changed": [
+      {
+        "changed_rows": [
+          {
+            "diffs": {
+              "change_abs": {
+                "baseline": "-3.89",
+                "changed": "3.37"
+              },
+              "change_rate": {
+                "baseline": "-3.89",
+                "changed": "3.37"
+              },
+              "note": {
+                "baseline": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 -5.24%",
+                "changed": "分母为各期全部岗位；占比类：change_abs/change_rate 均为百分点(pp)，相对变化 7.85%"
+              },
+              "wave1_value": {
+                "baseline": "74.27",
+                "changed": "42.93"
+              },
+              "wave2_value": {
+                "baseline": "70.38",
+                "changed": "46.3"
+              }
+            },
+            "row": 7
+          }
+        ],
+        "file": "chart8_two_wave_compare.csv"
+      }
+    ],
+    "clean_rows_tier_changed": 569,
+    "conclusion_changes": []
+  },
+  "reconcile": {
+    "baseline": {
+      "failed_checks": 0,
+      "passed": true,
+      "passed_checks": 50,
+      "total": 50
+    },
+    "changed": {
+      "failed_checks": 0,
+      "passed": true,
+      "passed_checks": 50,
+      "total": 50
+    }
+  },
+  "rule": "RULE-R04",
+  "scope": "临时目录 clean → stats → reconcile；不覆盖 data/clean 现有产物",
+  "timing_seconds": {
+    "baseline_full_chain": 38.34,
+    "changed_full_chain": 38.45
+  }
+}

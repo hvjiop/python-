@@ -1,0 +1,323 @@
+{
+  "checks": [
+    {
+      "detail": "实际 3803×59",
+      "id": "REC-01",
+      "name": "clean_data 行×列 = 3803×59",
+      "passed": true
+    },
+    {
+      "detail": "重复 0 个",
+      "id": "REC-02",
+      "name": "clean_data record_id 唯一",
+      "passed": true
+    },
+    {
+      "detail": "C:\\Users\\贾舒妮\\Documents\\deepseek-harness\\default-workspace\\python-\\data\\clean\\history_clean.csv",
+      "id": "REC-03",
+      "name": "history_clean.csv 存在",
+      "passed": true
+    },
+    {
+      "detail": "C:\\Users\\贾舒妮\\Documents\\deepseek-harness\\default-workspace\\python-\\data\\clean\\quality_report.json",
+      "id": "REC-04",
+      "name": "quality_report.json 可解析",
+      "passed": true
+    },
+    {
+      "detail": "148 bytes",
+      "id": "REC-101",
+      "name": "chart1_edu_salary.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['education', 'salary_avg', 'salary_median', 'sample_count']",
+      "id": "REC-201",
+      "name": "chart1_edu_salary.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "4 行 × 4 列逐格一致",
+      "id": "REC-301",
+      "name": "chart1_edu_salary.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "957 bytes",
+      "id": "REC-102",
+      "name": "chart2_city_salary_box.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['city', 'salary_type', 'p10', 'p25', 'p50', 'p75', 'p90', 'sample_count']",
+      "id": "REC-202",
+      "name": "chart2_city_salary_box.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "18 行 × 8 列逐格一致",
+      "id": "REC-302",
+      "name": "chart2_city_salary_box.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "18345 bytes",
+      "id": "REC-103",
+      "name": "chart3_exp_salary.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['job_id', 'exp_level', 'salary_mid', 'job_category', 'salary_type']",
+      "id": "REC-203",
+      "name": "chart3_exp_salary.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "343 行 × 5 列逐格一致",
+      "id": "REC-303",
+      "name": "chart3_exp_salary.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "2483 bytes",
+      "id": "REC-104",
+      "name": "chart4_city_industry_heat.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['city', 'industry', 'job_count']",
+      "id": "REC-204",
+      "name": "chart4_city_industry_heat.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "77 行 × 3 列逐格一致",
+      "id": "REC-304",
+      "name": "chart4_city_industry_heat.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "470 bytes",
+      "id": "REC-105",
+      "name": "chart5_province_map.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['province', 'job_count', 'headcount_sum']",
+      "id": "REC-205",
+      "name": "chart5_province_map.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "31 行 × 3 列逐格一致",
+      "id": "REC-305",
+      "name": "chart5_province_map.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "1062 bytes",
+      "id": "REC-106",
+      "name": "chart6_skill_wordcloud.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['skill', 'freq', 'ratio']",
+      "id": "REC-206",
+      "name": "chart6_skill_wordcloud.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "60 行 × 3 列逐格一致",
+      "id": "REC-306",
+      "name": "chart6_skill_wordcloud.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "554 bytes",
+      "id": "REC-107",
+      "name": "chart7_kaoyan_line.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['year', 'subject', 'type_a', 'type_b']",
+      "id": "REC-207",
+      "name": "chart7_kaoyan_line.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "28 行 × 4 列逐格一致",
+      "id": "REC-307",
+      "name": "chart7_kaoyan_line.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "1241 bytes",
+      "id": "REC-108",
+      "name": "chart8_two_wave_compare.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['metric', 'wave1_value', 'wave2_value', 'change_abs', 'change_rate', 'change_unit', 'n1', 'n2', 'note']",
+      "id": "REC-208",
+      "name": "chart8_two_wave_compare.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "8 行 × 9 列逐格一致",
+      "id": "REC-308",
+      "name": "chart8_two_wave_compare.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "305 bytes",
+      "id": "REC-109",
+      "name": "chart9_source_trend.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['source', 'batch', 'n_jobs', 'n_monthly', 'monthly_mean', 'monthly_median', 'n_daily', 'daily_mean', 'daily_median']",
+      "id": "REC-209",
+      "name": "chart9_source_trend.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "4 行 × 9 列逐格一致",
+      "id": "REC-309",
+      "name": "chart9_source_trend.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "实际 31",
+      "id": "REC-40",
+      "name": "chart5 31 个省级单位",
+      "passed": true
+    },
+    {
+      "detail": "实际 10",
+      "id": "REC-41",
+      "name": "chart5 剔除 10 条无法映射记录",
+      "passed": true
+    },
+    {
+      "detail": "18 行",
+      "id": "REC-42",
+      "name": "chart2 行数 10–20 且 日/月分列",
+      "passed": true
+    },
+    {
+      "detail": "1767 <= 1768",
+      "id": "REC-43",
+      "name": "chart1 仅日薪样本",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "id": "REC-44",
+      "name": "chart3 job_id 均来自 clean_data",
+      "passed": true
+    },
+    {
+      "detail": "ratio 合计 210.43, 行数 60",
+      "id": "REC-45",
+      "name": "chart6 ratio = freq/全部岗位数×100（多标签可>100）",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "id": "REC-46",
+      "name": "chart7 type_b 不用 A 线填充",
+      "passed": true
+    },
+    {
+      "detail": "pp 4 行, relative_pct 4 行",
+      "id": "REC-47",
+      "name": "chart8 占比类 change_abs=pp、change_rate=pp、note 注明百分点",
+      "passed": true
+    },
+    {
+      "detail": "行数 4, n_jobs 3803",
+      "id": "REC-48",
+      "name": "chart9 四批次齐全且 n_jobs 合计=清理后总数",
+      "passed": true
+    },
+    {
+      "detail": "n_monthly 1843, n_daily 1768",
+      "id": "REC-49",
+      "name": "chart9 n_monthly 合计 = 1843 = KPI 全职月薪 n",
+      "passed": true
+    },
+    {
+      "detail": "KPI 3803 vs 3803",
+      "id": "REC-50",
+      "name": "KPI 岗位总数 = clean_data 行数 3803",
+      "passed": true
+    },
+    {
+      "detail": "KPI 22.43",
+      "id": "REC-51",
+      "name": "KPI AI 相关岗位占比 = 22.43%",
+      "passed": true
+    },
+    {
+      "detail": "463 bytes",
+      "id": "REC-60",
+      "name": "kpi_cards.csv 非空",
+      "passed": true
+    },
+    {
+      "detail": "落盘 ['metric_name', 'value', 'unit', 'note']",
+      "id": "REC-61",
+      "name": "kpi_cards.csv 列名=契约",
+      "passed": true
+    },
+    {
+      "detail": "4 行 × 4 列逐格一致",
+      "id": "REC-62",
+      "name": "kpi_cards.csv vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "id": "REC-64",
+      "name": "agg_stats.json 非空",
+      "passed": true
+    },
+    {
+      "detail": "全部键值一致",
+      "id": "REC-65",
+      "name": "agg_stats.json vs clean_data 重算一致",
+      "passed": true
+    },
+    {
+      "detail": "实际 12",
+      "id": "REC-66",
+      "name": "结论卡片数 = 12",
+      "passed": true
+    },
+    {
+      "detail": "{\"accuracy\": 0.7, \"accuracy_ci95\": [0.61, 0.79], \"bootstrap_replicates\": 2000, \"ci_method\": \"对 100 条样本按 record 级别有放回重抽样（2000 次）取 2.5%/97.5% 分位数\", \"f1\": 0.5714, \"f1_ci95\": [0.4127, 0.697], \"precision\": 0.4, \"precision_ci95\": [0.26, 0.5349], \"recall\": 1.0, \"recall_ci95\": [1.0, 1.0]}",
+      "id": "REC-67",
+      "name": "AI 人工复核指标(TP=20/FP=30/TN=50/FN=0, precision=0.4)",
+      "passed": true
+    }
+  ],
+  "generated_by": "src/analysis/reconcile.py",
+  "passed": true,
+  "summary": {
+    "chart_rows": {
+      "chart1_edu_salary.csv": 4,
+      "chart2_city_salary_box.csv": 18,
+      "chart3_exp_salary.csv": 343,
+      "chart4_city_industry_heat.csv": 77,
+      "chart5_province_map.csv": 31,
+      "chart6_skill_wordcloud.csv": 60,
+      "chart7_kaoyan_line.csv": 28,
+      "chart8_two_wave_compare.csv": 8,
+      "chart9_source_trend.csv": 4
+    },
+    "charts": 9,
+    "failed": 0,
+    "passed": 50,
+    "total": 50
+  }
+}

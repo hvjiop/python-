@@ -23,6 +23,9 @@
 .PARAMETER Cutoff
     “近一年”截止日（yyyy-MM-dd）。默认取今天往前一年。
 
+.PARAMETER SkipC
+    跳过角色 C 的清洗/统计/对账/契约/存储/测试步骤（只跑旧采集下游步骤）。
+
 .PARAMETER Python
     Python 解释器路径。默认自动查找 D:\py\python.exe，其次 PATH 里的 python。
 
@@ -41,6 +44,10 @@
 .EXAMPLE
     .\run_all.ps1 -History -SkipCrawl
     只刷历史数据后重跑下游。
+
+.EXAMPLE
+    .\run_all.ps1 -SkipCrawl -SkipC
+    只跑旧采集下游（质检/旧建库/整理/格式化/完整性校验），不跑角色 C 流水线。
 #>
 [CmdletBinding()]
 param(
@@ -49,7 +56,8 @@ param(
     [switch]$History,
     [int]$Target = 1200,
     [string]$Cutoff = "",
-    [string]$Python = ""
+    [string]$Python = "",
+    [switch]$SkipC
 )
 
 $ErrorActionPreference = 'Stop'
@@ -109,8 +117,14 @@ function Invoke-Step([string]$Name, [string[]]$ArgList) {
     Write-Head ("[{0}/{1}] {2}" -f $script:StepIndex, $script:StepTotal, $Name) 'Cyan'
     Write-Host ("       {0} {1}" -f $script:Py, ($ArgList -join ' ')) -ForegroundColor DarkGray
 
-    & $script:Py @ArgList
-    $code = $LASTEXITCODE
+    $oldPref = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & $script:Py @ArgList
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $oldPref
+    }
     $sw.Stop()
 
     $script:Results += [pscustomobject]@{
@@ -172,7 +186,7 @@ try {
 
     $script:Py = Resolve-PythonPath $Python
     Write-Host ("Python  ：{0}" -f $script:Py) -ForegroundColor Gray
-    & $script:Py '-c' 'import requests, bs4, openpyxl'
+    & $script:Py '-c' 'import requests, bs4, openpyxl, pandas, numpy'
     if ($LASTEXITCODE -ne 0) {
         throw "Python 依赖缺失，请先执行：`"$script:Py`" -m pip install -r requirements.txt"
     }
@@ -195,10 +209,39 @@ try {
     $steps += @{ Name = '整理 · 近一年数据'; Args = @('organize_recent_data.py', '--cutoff', $CutoffValue) }
     $steps += @{ Name = '格式化 · Excel 表'; Args = @('format_data_tables.py') }
     $steps += @{ Name = '校验 · SHA256/MANIFEST'; Args = @('verify_data_integrity.py') }
+    $hasPytest = $false
+    if (-not $SkipC) {
+        $localPy = Join-Path $Root '.pytest_deps'
+        if (Test-Path -LiteralPath $localPy) {
+            $env:PYTHONPATH = $localPy + ';' + $env:PYTHONPATH
+        }
+        $oldPref = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & $script:Py '-m' 'pytest' '--version' *> $null
+            $hasPytest = ($LASTEXITCODE -eq 0)
+        } catch {
+            $hasPytest = $false
+        } finally {
+            $ErrorActionPreference = $oldPref
+        }
+        $steps += @{ Name = '清洗 · 角色C clean.py'; Args = @('src/clean/clean.py', '--data', 'data/processed', '--history', 'data/raw_history.csv', '--out', 'data/clean') }
+        $steps += @{ Name = '分析 · 角色C stats.py（9 图 + KPI）'; Args = @('src/analysis/stats.py', '--data', 'data/clean', '--out', 'data/clean/agg') }
+        $steps += @{ Name = '对账 · 角色C reconcile.py'; Args = @('src/analysis/reconcile.py', '--data', 'data/clean', '--out', 'data/clean/agg') }
+        $steps += @{ Name = '契约自检 · 角色C verify_contract.py'; Args = @('src/analysis/verify_contract.py', '--root', '.') }
+        $steps += @{ Name = '存储 · 角色C load_to_db.py（7 表 3 视图）'; Args = @('src/storage/load_to_db.py') }
+        if ($hasPytest) {
+            $steps += @{ Name = '测试 · 角色C pytest -q'; Args = @('-m', 'pytest', '-q') }
+        } else {
+            Write-Warning '未检测到 pytest，角色C测试回退到 unittest（请执行 pip install -r requirements-dev.txt 后使用 pytest）。'
+            $steps += @{ Name = '测试 · 角色C unittest'; Args = @('-m', 'unittest', 'discover', '-s', 'tests', '-v') }
+        }
+    }
     $script:StepTotal = $steps.Count
 
     foreach ($s in $steps) {
         foreach ($f in @($s.Args[0])) {
+            if ($f -like '-*') { continue }
             if (-not (Test-Path -LiteralPath (Join-Path $Root $f))) {
                 throw "缺少脚本：$f"
             }

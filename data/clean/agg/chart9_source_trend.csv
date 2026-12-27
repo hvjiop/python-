@@ -1,0 +1,5 @@
+﻿source,batch,n_jobs,n_monthly,monthly_mean,monthly_median,n_daily,daily_mean,daily_median
+mohrss_2026W1,2026W1,1040,1040,5515.55,4500.0,0,,
+mohrss_2026W1_strat,2026W1_strat,803,803,6185.01,5999.5,0,,
+shixiseng_2026W1,2026W1,785,0,,,743,210.19,175.0
+shixiseng_2026-12,2026-12,1175,0,,,1025,190.24,165.0

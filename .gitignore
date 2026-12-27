@@ -59,3 +59,12 @@ logs/requests.jsonl
 # ===== 采集备份（本地留存，不进 Git）=====
 data/raw_jobs_*.jsonl
 data/jobs_index_*.json
+
+# ===== C 流水线本地临时/依赖目录 =====
+.pip-tmp/
+tmp_pip/
+.test-tmp/
+.rule-demo/
+.pytest_tmp/
+.pytest_deps/
+.pytest_cache/
