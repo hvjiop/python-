@@ -54,28 +54,36 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 var ch=echarts.init(document.getElementById('c'),null,{renderer:'canvas'});
 ch.setOption({
     "backgroundColor": "transparent",
-    "animation": true,
-    "animationThreshold": 2000,
-    "animationDuration": 1000,
-    "animationEasing": "cubicOut",
-    "animationDelay": 0,
-    "animationDurationUpdate": 300,
-    "animationEasingUpdate": "cubicOut",
-    "animationDelayUpdate": 0,
-    "aria": {
-        "enabled": false
-    },
+    "color": [
+        "#c23531",
+        "#2f4554",
+        "#61a0a8",
+        "#d48265",
+        "#749f83",
+        "#ca8622",
+        "#bda29a",
+        "#6e7074",
+        "#546570",
+        "#c4ccd3",
+        "#f05b72",
+        "#ef5b9c",
+        "#f47920",
+        "#905a3d",
+        "#fab27b",
+        "#2a5caa",
+        "#444693",
+        "#726930",
+        "#b2d235",
+        "#6d8346",
+        "#ac6767",
+        "#1d953f",
+        "#6950a1",
+        "#918597"
+    ],
     "series": [
         {
             "type": "boxplot",
             "name": "\u6708\u85aa\u5206\u4f4d",
-            "legendHoverLink": true,
-            "hoverAnimation": true,
-            "boxWidth": [
-                7,
-                50
-            ],
-            "selectedMode": false,
             "data": [
                 [
                     3500.0,
@@ -106,18 +114,18 @@ ch.setOption({
                     8500.0
                 ],
                 [
-                    3500.0,
-                    3875.0,
-                    5250.0,
-                    6050.0,
-                    6500.0
-                ],
-                [
                     3190.0,
                     4375.0,
                     5250.0,
                     6500.0,
                     8000.0
+                ],
+                [
+                    3500.0,
+                    3875.0,
+                    5250.0,
+                    6050.0,
+                    6500.0
                 ],
                 [
                     2500.0,
@@ -150,23 +158,26 @@ ch.setOption({
             ],
             "label": {
                 "show": true,
-                "margin": 8,
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "position": "top",
+                "margin": 8
             },
-            "markPoint": {},
+            "markPoint": {
+                "label": {
+                    "show": true,
+                    "position": "inside",
+                    "color": "#fff",
+                    "margin": 8
+                }
+            },
             "markLine": {
                 "silent": false,
                 "precision": 2,
                 "label": {
                     "show": true,
-                    "margin": 8,
-                    "richInheritPlainLabel": true,
-                    "valueAnimation": false
+                    "position": "top",
+                    "margin": 8
                 }
             },
-            "zlevel": 0,
-            "z": 2,
             "itemStyle": {
                 "color": "#F5A524",
                 "borderColor": "#A78BFA"
@@ -178,27 +189,10 @@ ch.setOption({
             "data": [
                 "\u6708\u85aa\u5206\u4f4d"
             ],
-            "selected": {},
-            "show": true,
-            "padding": 5,
-            "itemGap": 10,
-            "itemWidth": 25,
-            "itemHeight": 14,
-            "backgroundColor": "transparent",
-            "borderColor": "#ccc",
-            "borderRadius": 0,
-            "pageButtonItemGap": 5,
-            "pageButtonPosition": "end",
-            "pageFormatter": "{current}/{total}",
-            "pageIconColor": "#2f4554",
-            "pageIconInactiveColor": "#aaa",
-            "pageIconSize": 15,
-            "animationDurationUpdate": 800,
-            "selector": false,
-            "selectorPosition": "auto",
-            "selectorItemGap": 7,
-            "selectorButtonGap": 10,
-            "triggerEvent": false
+            "selected": {
+                "\u6708\u85aa\u5206\u4f4d": true
+            },
+            "show": true
         }
     ],
     "tooltip": {
@@ -208,26 +202,14 @@ ch.setOption({
         "axisPointer": {
             "type": "cross"
         },
-        "showContent": true,
-        "alwaysShowContent": false,
-        "showDelay": 0,
-        "hideDelay": 100,
-        "enterable": false,
-        "confine": false,
-        "appendToBody": false,
-        "transitionDuration": 0.4,
-        "displayTransition": true,
         "textStyle": {
             "color": "#E6EDF7",
             "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-            "fontSize": 12,
-            "richInheritPlainLabel": true
+            "fontSize": 12
         },
         "backgroundColor": "#0E1B30",
         "borderColor": "#22D3EE",
-        "borderWidth": 1,
-        "padding": 5,
-        "order": "seriesAsc"
+        "borderWidth": 1
     },
     "xAxis": [
         {
@@ -235,53 +217,47 @@ ch.setOption({
             "scale": false,
             "nameLocation": "end",
             "nameGap": 15,
-            "nameTruncate": {},
-            "nameMoveOverlap": true,
+            "gridIndex": 0,
             "axisLine": {
                 "show": true,
                 "onZero": true,
                 "onZeroAxisIndex": 0,
                 "lineStyle": {
-                    "show": false,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid",
                     "color": "rgba(90,160,230,0.16)"
                 }
             },
             "axisLabel": {
                 "show": true,
+                "position": "top",
                 "color": "#9FB3CC",
                 "margin": 8,
                 "fontSize": 10,
-                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif"
             },
             "inverse": false,
             "offset": 0,
             "splitNumber": 5,
             "minInterval": 0,
-            "silent": false,
-            "triggerEvent": false,
             "splitLine": {
-                "show": true,
+                "show": false,
                 "lineStyle": {
-                    "show": false
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
                 }
             },
-            "animation": true,
-            "animationThreshold": 2000,
-            "animationDuration": 1000,
-            "animationEasing": "cubicOut",
-            "animationDelay": 0,
-            "animationDurationUpdate": 300,
-            "animationEasingUpdate": "cubicOut",
-            "animationDelayUpdate": 0,
             "data": [
                 "\u9ec4\u5188",
                 "\u6b66\u6c49",
-                "\u5b5d\u611f",
                 "\u9ec4\u77f3",
-                "\u5357\u660c",
+                "\u5b5d\u611f",
                 "\u5b9c\u660c",
+                "\u5357\u660c",
                 "\u8346\u5dde",
                 "\u8944\u9633",
                 "\u5341\u5830",
@@ -296,71 +272,51 @@ ch.setOption({
             "scale": false,
             "nameLocation": "end",
             "nameGap": 15,
-            "nameTruncate": {},
-            "nameMoveOverlap": true,
             "nameTextStyle": {
                 "color": "#6B829E",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
+                "fontSize": 10
             },
+            "gridIndex": 0,
             "axisLabel": {
                 "show": true,
+                "position": "top",
                 "color": "#9FB3CC",
                 "margin": 8,
                 "fontSize": 10,
-                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif"
             },
             "inverse": false,
             "offset": 0,
             "splitNumber": 5,
             "minInterval": 0,
-            "silent": false,
-            "triggerEvent": false,
             "splitLine": {
                 "show": false,
                 "lineStyle": {
-                    "show": false,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid",
                     "color": "rgba(120,160,210,0.10)"
                 }
-            },
-            "animation": true,
-            "animationThreshold": 2000,
-            "animationDuration": 1000,
-            "animationEasing": "cubicOut",
-            "animationDelay": 0,
-            "animationDurationUpdate": 300,
-            "animationEasingUpdate": "cubicOut",
-            "animationDelayUpdate": 0
+            }
         }
     ],
     "title": [
         {
-            "show": true,
             "text": "\u2461b \u57ce\u5e02 \u00d7 \u5168\u804c\u6708\u85aa\u5206\u5e03",
-            "target": "blank",
-            "subtext": "mohrss \u6708\u85aa\u5c97 Top10\uff1b\u6837\u672c\u6e56\u5317\u96c6\u4e2d\uff0c\u4e0d\u5b9c\u5916\u63a8\u5168\u56fd",
-            "subtarget": "blank",
+            "subtext": "mohrss \u6708\u85aa\u5c97 Top10\uff1b\u5176\u4e2d 9 \u57ce\u4f4d\u4e8e\u6e56\u5317\uff0c\u4ec5\u4f5c\u6837\u672c\u5185\u63cf\u8ff0\u3001\u4e0d\u53ef\u5916\u63a8\u5168\u56fd",
             "left": "center",
             "top": "2%",
-            "padding": 5,
-            "itemGap": 10,
-            "textAlign": "auto",
-            "textVerticalAlign": "auto",
-            "triggerEvent": false,
             "textStyle": {
                 "color": "#E6EDF7",
                 "fontWeight": "bold",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 15,
-                "richInheritPlainLabel": true
+                "fontSize": 15
             },
             "subtextStyle": {
                 "color": "#6B829E",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
+                "fontSize": 10
             }
         }
     ],
@@ -373,18 +329,6 @@ ch.setOption({
         "right": "6%",
         "top": "2%",
         "feature": {
-            "saveAsImage": {
-                "type": "png",
-                "backgroundColor": "#0A1628",
-                "connectedBackgroundColor": "#fff",
-                "show": true,
-                "title": "\u4e0b\u8f7d\u56fe\u7247",
-                "pixelRatio": 2
-            },
-            "restore": {
-                "show": true,
-                "title": "\u8fd8\u539f"
-            },
             "dataView": {
                 "show": true,
                 "title": "\u6570\u636e\u89c6\u56fe",
@@ -395,28 +339,19 @@ ch.setOption({
                     "\u5237\u65b0"
                 ],
                 "backgroundColor": "#0E1B30",
-                "textareaColor": "#fff",
-                "textareaBorderColor": "#333",
                 "textColor": "#E6EDF7",
                 "buttonColor": "#22D3EE",
                 "buttonTextColor": "#0A1628"
             },
-            "dataZoom": {
+            "saveAsImage": {
                 "show": true,
-                "title": {},
-                "icon": {},
-                "filterMode": "filter"
+                "title": "\u4e0b\u8f7d\u56fe\u7247",
+                "pixelRatio": 2,
+                "backgroundColor": "#0A1628"
             },
-            "magicType": {
+            "restore": {
                 "show": true,
-                "type": [
-                    "line",
-                    "bar",
-                    "stack",
-                    "tiled"
-                ],
-                "title": {},
-                "icon": {}
+                "title": "\u8fd8\u539f"
             }
         }
     },

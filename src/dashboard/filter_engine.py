@@ -137,11 +137,16 @@ def compute_city_count(df: pd.DataFrame, topn: int = 12) -> dict:
 
 
 def compute_salary_trend(df: pd.DataFrame) -> dict:
-    """按来源批次看薪资对比（双期联动版）。"""
+    """按来源批次看薪资对比（双期联动版）。
+
+    mohrss 包含主批次与分层批次两个 source 值，必须合并为「全职」，
+    使全职样本量 n=1,843 与 kpi_cards.csv 的口径一致。
+    """
     rows = []
-    for src, label in [("shixiseng_2026W1", "W1 实习"), ("shixiseng_2026-12", "W2 实习"),
-                       ("mohrss_2026W1", "全职")]:
-        g = df[df["source"] == src]
+    for srcs, label in [(["shixiseng_2026W1"], "W1 实习"),
+                        (["shixiseng_2026-12"], "W2 实习"),
+                        (["mohrss_2026W1", "mohrss_2026W1_strat"], "全职")]:
+        g = df[df["source"].isin(srcs)]
         daily = pd.to_numeric(g.loc[g["salary_type"] == "daily", "salary_mid"], errors="coerce").dropna()
         monthly = pd.to_numeric(g.loc[g["salary_type"] == "monthly", "salary_mid"], errors="coerce").dropna()
         rows.append({"label": label, "n": int(len(g)),

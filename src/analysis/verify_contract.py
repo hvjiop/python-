@@ -25,12 +25,13 @@ CONTRACT = {
     "chart5_province_map.csv": ["province", "job_count", "headcount_sum"],
     "chart6_skill_wordcloud.csv": ["skill", "freq", "ratio"],
     "chart7_kaoyan_line.csv": ["year", "subject", "type_a", "type_b"],
-    "chart8_two_wave_compare.csv": ["metric", "wave1_value", "wave2_value", "change_rate"],
+    "chart8_two_wave_compare.csv": ["metric", "wave1_value", "wave2_value", "change_abs",
+                                   "change_rate", "change_unit", "unit", "note"],
     "kpi_cards.csv": ["metric_name", "value", "unit", "note"],
 }
 NUMERIC_COLS = {"salary_avg", "salary_median", "sample_count", "p10", "p25", "p50", "p75", "p90",
                 "salary_mid", "job_count", "headcount_sum", "freq", "ratio", "year",
-                "wave1_value", "wave2_value", "change_rate", "value", "type_a"}
+                "wave1_value", "wave2_value", "change_abs", "change_rate", "value", "type_a"}
 BAD_TOKENS = {"nan", "NaN", "NULL", "null", "None", "-1"}
 
 
@@ -106,6 +107,14 @@ def main(argv: list[str] | None = None) -> int:
         check("chart7 type_b 未用 A 线填充（允许为空）", (a7["type_b"] == "").all())
         a8 = pd.read_csv(root / AGG / "chart8_two_wave_compare.csv", dtype=str, keep_default_na=False)
         check("chart8 指标数 6–10", 6 <= len(a8) <= 10, f"实际 {len(a8)}")
+        check("chart8 change_unit 仅 relative_pct/pp", set(a8["change_unit"]) <= {"relative_pct", "pp"})
+        pp = a8[a8["change_unit"] == "pp"]
+        check("chart8 pp 行 change_rate == change_abs",
+              all(abs(float(r["change_rate"]) - float(r["change_abs"])) < 0.011 for _, r in pp.iterrows()))
+        excluded = c.loc[c["province"].isin(["全国", "香港", "澳门", "台湾"]), "record_id"].nunique()
+        check("chart5 合计 + 剔除的全国/港澳台 = clean 行数",
+              int(a5["job_count"].astype(int).sum()) + excluded == len(c),
+              f"{int(a5['job_count'].astype(int).sum())}+{excluded}!={len(c)}")
         check("月薪样本数 > 0", n_monthly > 0)
         hr = pd.read_csv(root / "data/clean/history_clean.csv", dtype=str, keep_default_na=False)
         check("history_clean 覆盖 3 类", {"考研", "考公", "考编"} == set(hr["category"]))

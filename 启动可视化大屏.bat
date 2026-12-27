@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Job Market Dashboard Launcher
+title Employment Market Dashboard Launcher
 cd /d "%~dp0"
 
 echo ============================================
@@ -8,11 +8,15 @@ echo   Employment Market Dashboard Launcher
 echo ============================================
 echo.
 
-set "PY=%USERPROFILE%\.workbuddy\binaries\python\versions\3.13.12\python.exe"
+if exist "%~dp0.venv\Scripts\python.exe" (
+    set "PY=%~dp0.venv\Scripts\python.exe"
+) else (
+    set "PY=python"
+)
 
-if not exist "%PY%" (
-    echo [ERROR] Python not found: %PY%
-    echo Please install dependencies first.
+where "%PY%" >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] Python not found. Install Python 3.10+ and run: pip install -r requirements.txt
     pause
     exit /b 1
 )

@@ -1,5 +1,8 @@
 # EDA 探索性数据分析报告（角色 C）
 
+> **口径与路径校正提示（2026-12-27，A 维护）**：本文为历史阶段文档，部分路径/样本量/结论已被最终版本替代。引用前请以 docs/交付目录与路径清单.md、docs/接口契约.md（v2.0）、docs/数字对账表.md 与最终数据 data/clean/clean_data.csv（3,803 行）、data/clean/agg/ 为准；旧数字（如 1,173、1,043、42.9%、Python 29.3%）与旧路径（data/agg、src/spider/、src/storage/、logs/requests.jsonl、erify_shots、docs/team）不再代表最终状态。整改要求见 优化任务书/。
+
+
 > 数据来源：`data/processed/jobs_recent_1y.csv`（岗位，A 角色产出）+ `data/raw_history.csv`（历史趋势，B 角色产出）
 > 分析目的：在写任何清洗代码之前，先把数据的**形状、缺失、分布、脏点**摸清楚，作为清洗规则（`docs/rules.md`）和结论（`docs/统计结论.md`）的依据。
 > 复现：`python -c "import pandas as pd; pd.read_csv('data/processed/jobs_recent_1y.csv')..."`，本报告所有数字均可用一行 pandas 复核。

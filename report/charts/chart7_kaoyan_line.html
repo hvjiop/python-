@@ -54,29 +54,41 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 var ch=echarts.init(document.getElementById('c'),null,{renderer:'canvas'});
 ch.setOption({
     "backgroundColor": "transparent",
-    "animation": true,
-    "animationThreshold": 2000,
-    "animationDuration": 1000,
-    "animationEasing": "cubicOut",
-    "animationDelay": 0,
-    "animationDurationUpdate": 300,
-    "animationEasingUpdate": "cubicOut",
-    "animationDelayUpdate": 0,
-    "aria": {
-        "enabled": false
-    },
+    "color": [
+        "#c23531",
+        "#2f4554",
+        "#61a0a8",
+        "#d48265",
+        "#749f83",
+        "#ca8622",
+        "#bda29a",
+        "#6e7074",
+        "#546570",
+        "#c4ccd3",
+        "#f05b72",
+        "#ef5b9c",
+        "#f47920",
+        "#905a3d",
+        "#fab27b",
+        "#2a5caa",
+        "#444693",
+        "#726930",
+        "#b2d235",
+        "#6d8346",
+        "#ac6767",
+        "#1d953f",
+        "#6950a1",
+        "#918597"
+    ],
     "series": [
         {
             "type": "line",
             "name": "2025",
             "connectNulls": false,
-            "xAxisIndex": 0,
             "symbolSize": 6,
             "showSymbol": true,
             "smooth": true,
-            "clip": true,
             "step": false,
-            "stackStrategy": "samesign",
             "data": [
                 [
                     "\u4ea4\u53c9\u5b66\u79d1",
@@ -135,18 +147,16 @@ ch.setOption({
                     351
                 ]
             ],
-            "hoverAnimation": true,
             "label": {
-                "show": true,
-                "margin": 8,
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
-            },
-            "logBase": 10,
-            "seriesLayoutBy": "column",
-            "lineStyle": {
                 "show": false,
+                "position": "top",
+                "margin": 8
+            },
+            "lineStyle": {
                 "width": 2,
+                "opacity": 1,
+                "curveness": 0,
+                "type": "solid",
                 "color": "#3B82F6"
             },
             "areaStyle": {
@@ -154,21 +164,16 @@ ch.setOption({
             },
             "itemStyle": {
                 "color": "#3B82F6"
-            },
-            "zlevel": 0,
-            "z": 0
+            }
         },
         {
             "type": "line",
             "name": "2026",
             "connectNulls": false,
-            "xAxisIndex": 0,
             "symbolSize": 6,
             "showSymbol": true,
             "smooth": true,
-            "clip": true,
             "step": false,
-            "stackStrategy": "samesign",
             "data": [
                 [
                     "\u4ea4\u53c9\u5b66\u79d1",
@@ -227,18 +232,16 @@ ch.setOption({
                     354
                 ]
             ],
-            "hoverAnimation": true,
             "label": {
-                "show": true,
-                "margin": 8,
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
-            },
-            "logBase": 10,
-            "seriesLayoutBy": "column",
-            "lineStyle": {
                 "show": false,
+                "position": "top",
+                "margin": 8
+            },
+            "lineStyle": {
                 "width": 2,
+                "opacity": 1,
+                "curveness": 0,
+                "type": "solid",
                 "color": "#22D3EE"
             },
             "areaStyle": {
@@ -246,9 +249,7 @@ ch.setOption({
             },
             "itemStyle": {
                 "color": "#22D3EE"
-            },
-            "zlevel": 0,
-            "z": 0
+            }
         }
     ],
     "legend": [
@@ -257,35 +258,18 @@ ch.setOption({
                 "2025",
                 "2026"
             ],
-            "selected": {},
+            "selected": {
+                "2025": true,
+                "2026": true
+            },
             "show": true,
             "left": "center",
-            "top": "7%",
-            "padding": 5,
-            "itemGap": 10,
-            "itemWidth": 25,
-            "itemHeight": 14,
+            "top": "15%",
             "textStyle": {
                 "color": "#9FB3CC",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
-            },
-            "backgroundColor": "transparent",
-            "borderColor": "#ccc",
-            "borderRadius": 0,
-            "pageButtonItemGap": 5,
-            "pageButtonPosition": "end",
-            "pageFormatter": "{current}/{total}",
-            "pageIconColor": "#2f4554",
-            "pageIconInactiveColor": "#aaa",
-            "pageIconSize": 15,
-            "animationDurationUpdate": 800,
-            "selector": false,
-            "selectorPosition": "auto",
-            "selectorItemGap": 7,
-            "selectorButtonGap": 10,
-            "triggerEvent": false
+                "fontSize": 10
+            }
         }
     ],
     "tooltip": {
@@ -295,26 +279,14 @@ ch.setOption({
         "axisPointer": {
             "type": "cross"
         },
-        "showContent": true,
-        "alwaysShowContent": false,
-        "showDelay": 0,
-        "hideDelay": 100,
-        "enterable": false,
-        "confine": false,
-        "appendToBody": false,
-        "transitionDuration": 0.4,
-        "displayTransition": true,
         "textStyle": {
             "color": "#E6EDF7",
             "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-            "fontSize": 12,
-            "richInheritPlainLabel": true
+            "fontSize": 12
         },
         "backgroundColor": "#0E1B30",
         "borderColor": "#22D3EE",
-        "borderWidth": 1,
-        "padding": 5,
-        "order": "seriesAsc"
+        "borderWidth": 1
     },
     "xAxis": [
         {
@@ -322,47 +294,41 @@ ch.setOption({
             "scale": false,
             "nameLocation": "end",
             "nameGap": 15,
-            "nameTruncate": {},
-            "nameMoveOverlap": true,
+            "gridIndex": 0,
             "axisLine": {
                 "show": true,
                 "onZero": true,
                 "onZeroAxisIndex": 0,
                 "lineStyle": {
-                    "show": false,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid",
                     "color": "rgba(90,160,230,0.16)"
                 }
             },
             "axisLabel": {
                 "show": true,
+                "position": "top",
                 "color": "#9FB3CC",
                 "margin": 8,
                 "fontSize": 9,
-                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif"
             },
             "inverse": false,
             "offset": 0,
             "splitNumber": 5,
             "boundaryGap": false,
             "minInterval": 0,
-            "silent": false,
-            "triggerEvent": false,
             "splitLine": {
-                "show": true,
+                "show": false,
                 "lineStyle": {
-                    "show": false
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
                 }
             },
-            "animation": true,
-            "animationThreshold": 2000,
-            "animationDuration": 1000,
-            "animationEasing": "cubicOut",
-            "animationDelay": 0,
-            "animationDurationUpdate": 300,
-            "animationEasingUpdate": "cubicOut",
-            "animationDelayUpdate": 0,
             "data": [
                 "\u4ea4\u53c9\u5b66\u79d1",
                 "\u519b\u4e8b\u5b66",
@@ -388,71 +354,51 @@ ch.setOption({
             "scale": false,
             "nameLocation": "end",
             "nameGap": 15,
-            "nameTruncate": {},
-            "nameMoveOverlap": true,
             "nameTextStyle": {
                 "color": "#6B829E",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
+                "fontSize": 10
             },
+            "gridIndex": 0,
             "axisLabel": {
                 "show": true,
+                "position": "top",
                 "color": "#9FB3CC",
                 "margin": 8,
                 "fontSize": 10,
-                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif"
             },
             "inverse": false,
             "offset": 0,
             "splitNumber": 5,
             "minInterval": 0,
-            "silent": false,
-            "triggerEvent": false,
             "splitLine": {
                 "show": false,
                 "lineStyle": {
-                    "show": false,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid",
                     "color": "rgba(120,160,210,0.10)"
                 }
-            },
-            "animation": true,
-            "animationThreshold": 2000,
-            "animationDuration": 1000,
-            "animationEasing": "cubicOut",
-            "animationDelay": 0,
-            "animationDurationUpdate": 300,
-            "animationEasingUpdate": "cubicOut",
-            "animationDelayUpdate": 0
+            }
         }
     ],
     "title": [
         {
-            "show": true,
             "text": "\u2466 \u8003\u7814\u56fd\u5bb6\u7ebf\uff08A\u7c7b\u603b\u5206\uff09",
-            "target": "blank",
             "subtext": "14 \u5b66\u79d1\uff1a9 \u6da8 / 3 \u8dcc / 2 \u5e73\uff0c\u5e73\u5747 +1.5 \u5206",
-            "subtarget": "blank",
             "left": "center",
             "top": "2%",
-            "padding": 5,
-            "itemGap": 10,
-            "textAlign": "auto",
-            "textVerticalAlign": "auto",
-            "triggerEvent": false,
             "textStyle": {
                 "color": "#E6EDF7",
                 "fontWeight": "bold",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 15,
-                "richInheritPlainLabel": true
+                "fontSize": 15
             },
             "subtextStyle": {
                 "color": "#6B829E",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
+                "fontSize": 10
             }
         }
     ],
@@ -465,18 +411,6 @@ ch.setOption({
         "right": "6%",
         "top": "2%",
         "feature": {
-            "saveAsImage": {
-                "type": "png",
-                "backgroundColor": "#0A1628",
-                "connectedBackgroundColor": "#fff",
-                "show": true,
-                "title": "\u4e0b\u8f7d\u56fe\u7247",
-                "pixelRatio": 2
-            },
-            "restore": {
-                "show": true,
-                "title": "\u8fd8\u539f"
-            },
             "dataView": {
                 "show": true,
                 "title": "\u6570\u636e\u89c6\u56fe",
@@ -487,28 +421,19 @@ ch.setOption({
                     "\u5237\u65b0"
                 ],
                 "backgroundColor": "#0E1B30",
-                "textareaColor": "#fff",
-                "textareaBorderColor": "#333",
                 "textColor": "#E6EDF7",
                 "buttonColor": "#22D3EE",
                 "buttonTextColor": "#0A1628"
             },
-            "dataZoom": {
+            "saveAsImage": {
                 "show": true,
-                "title": {},
-                "icon": {},
-                "filterMode": "filter"
+                "title": "\u4e0b\u8f7d\u56fe\u7247",
+                "pixelRatio": 2,
+                "backgroundColor": "#0A1628"
             },
-            "magicType": {
+            "restore": {
                 "show": true,
-                "type": [
-                    "line",
-                    "bar",
-                    "stack",
-                    "tiled"
-                ],
-                "title": {},
-                "icon": {}
+                "title": "\u8fd8\u539f"
             }
         }
     },
@@ -516,34 +441,23 @@ ch.setOption({
         {
             "show": true,
             "type": "slider",
-            "showDetail": true,
-            "showDataShadow": true,
             "realtime": true,
             "start": 0,
             "end": 100,
             "orient": "horizontal",
             "xAxisIndex": 0,
             "zoomLock": false,
-            "bottom": "2%",
-            "filterMode": "filter"
+            "bottom": "2%"
         },
         {
             "show": true,
             "type": "inside",
-            "showDetail": true,
-            "showDataShadow": true,
             "realtime": true,
             "start": 0,
             "end": 100,
             "orient": "horizontal",
             "xAxisIndex": 0,
-            "zoomLock": false,
-            "filterMode": "filter",
-            "disabled": false,
-            "zoomOnMouseWheel": true,
-            "moveOnMouseMove": true,
-            "moveOnMouseWheel": true,
-            "preventDefaultMouseMove": true
+            "zoomLock": false
         }
     ],
     "grid": {

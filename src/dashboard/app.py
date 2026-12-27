@@ -66,7 +66,7 @@ def get_all_charts():
     """调用 charts.build_all()，返回每张图的 ECharts option（JSON 对象）。"""
     result = {}
     for cid, chart in C.build_all().items():
-        result[cid] = json.loads(chart.dump_options())
+        result[cid] = chart.get_options()
     return {"charts": result, "count": len(result)}
 
 
@@ -75,7 +75,7 @@ def get_one_chart(chart_id: str):
     all_charts = C.build_all()
     if chart_id not in all_charts:
         return JSONResponse({"error": f"未知图表 {chart_id}"}, status_code=404)
-    return json.loads(all_charts[chart_id].dump_options())
+    return all_charts[chart_id].get_options()
 
 
 @app.get("/api/kpi")

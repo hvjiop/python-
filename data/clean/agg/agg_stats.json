@@ -63,15 +63,15 @@
       "median": 6875.0
     },
     {
-      "city": "重庆",
-      "n": 38,
-      "mean": 6252.63,
+      "city": "青岛",
+      "n": 21,
+      "mean": 8023.81,
       "median": 6500.0
     },
     {
-      "city": "厦门",
-      "n": 40,
-      "mean": 7390.0,
+      "city": "重庆",
+      "n": 38,
+      "mean": 6252.63,
       "median": 6500.0
     },
     {
@@ -81,9 +81,9 @@
       "median": 6500.0
     },
     {
-      "city": "青岛",
-      "n": 21,
-      "mean": 8023.81,
+      "city": "厦门",
+      "n": 40,
+      "mean": 7390.0,
       "median": 6500.0
     },
     {
@@ -208,14 +208,14 @@
       "ai_share": 26.26
     },
     {
-      "industry": "教育/培训",
-      "n": 93,
-      "ai_share": 33.33
-    },
-    {
       "industry": "金融/经济/投资/财会",
       "n": 93,
       "ai_share": 30.11
+    },
+    {
+      "industry": "教育/培训",
+      "n": 93,
+      "ai_share": 33.33
     },
     {
       "industry": "企业服务/咨询",
@@ -473,49 +473,81 @@
       "metric": "岗位数",
       "wave1_value": 785.0,
       "wave2_value": 1175.0,
-      "change_rate": 49.68
+      "change_abs": 390.0,
+      "change_rate": 49.68,
+      "change_unit": "relative_pct",
+      "unit": "个",
+      "note": "相对变化率"
     },
     {
       "metric": "日薪均值",
       "wave1_value": 210.19,
       "wave2_value": 190.24,
-      "change_rate": -9.49
+      "change_abs": -19.95,
+      "change_rate": -9.49,
+      "change_unit": "relative_pct",
+      "unit": "元/天",
+      "note": "元/天"
     },
     {
       "metric": "日薪中位数",
       "wave1_value": 175.0,
       "wave2_value": 165.0,
-      "change_rate": -5.71
+      "change_abs": -10.0,
+      "change_rate": -5.71,
+      "change_unit": "relative_pct",
+      "unit": "元/天",
+      "note": "元/天"
     },
     {
       "metric": "AI 相关岗位占比",
       "wave1_value": 41.66,
       "wave2_value": 42.55,
-      "change_rate": 0.89
+      "change_abs": 0.89,
+      "change_rate": 0.89,
+      "change_unit": "pp",
+      "unit": "%",
+      "note": "百分点差"
     },
     {
       "metric": "人工智能技能占比",
       "wave1_value": 35.8,
       "wave2_value": 40.43,
-      "change_rate": 4.63
+      "change_abs": 4.63,
+      "change_rate": 4.63,
+      "change_unit": "pp",
+      "unit": "%",
+      "note": "百分点差；仅描述文本口径"
     },
     {
       "metric": "Python 技能占比",
       "wave1_value": 29.17,
       "wave2_value": 13.11,
-      "change_rate": -16.06
+      "change_abs": -16.06,
+      "change_rate": -16.06,
+      "change_unit": "pp",
+      "unit": "%",
+      "note": "百分点差；仅描述文本口径"
     },
     {
       "metric": "一线城市岗位占比",
       "wave1_value": 74.27,
       "wave2_value": 70.38,
-      "change_rate": -3.89
+      "change_abs": -3.89,
+      "change_rate": -3.89,
+      "change_unit": "pp",
+      "unit": "%",
+      "note": "百分点差"
     },
     {
       "metric": "平均技能数",
       "wave1_value": 4.94,
       "wave2_value": 3.55,
-      "change_rate": -28.14
+      "change_abs": -1.39,
+      "change_rate": -28.14,
+      "change_unit": "relative_pct",
+      "unit": "个",
+      "note": "仅描述文本口径"
     }
   ],
   "wave_sizes": {

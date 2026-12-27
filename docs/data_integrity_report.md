@@ -1,6 +1,6 @@
 # 数据完整性校验报告
 
-- 校验时间：2026-12-04 20:40:19
+- 校验时间：2026-12-27 15:59:54
 - 结论：**通过**（致命问题 0 项，已记录异常 2 条）
 - 一年内截止日：2025-12-04
 
@@ -73,14 +73,14 @@
 
 | 文件 | 字节 | SHA256 |
 |---|---:|---|
-| `data/processed/jobs_recent_1y.csv` | 3,965,566 | `881c3402b466c9f9…` |
-| `data/processed/jobs_recent_1y_dedup.csv` | 3,840,330 | `91887aa684c5d4c0…` |
+| `data/processed/jobs_recent_1y.csv` | 3,988,841 | `6ec236912ea0a3dd…` |
+| `data/processed/jobs_recent_1y_dedup.csv` | 3,863,063 | `ec4f3074bd44691f…` |
 | `data/processed/history_recent_1y.csv` | 6,131 | `d0b8f009545f1f00…` |
 | `data/processed/history_full.csv` | 16,868 | `358f54c11cf54a6c…` |
 | `data/processed/excluded_older_than_1y.csv` | 5,566 | `ba72a1b170fa459a…` |
 | `data/processed/recent_1y.db` | 9,777,152 | `04d32cba383eb624…` |
-| `data/processed/formatted/jobs_recent_1y_formatted.csv` | 3,635,504 | `5ac66aaed29c0486…` |
-| `data/processed/formatted/jobs_recent_1y_dedup_formatted.csv` | 3,524,165 | `1cf59db7926e0847…` |
+| `data/processed/formatted/jobs_recent_1y_formatted.csv` | 3,658,779 | `fe6371b6096ce839…` |
+| `data/processed/formatted/jobs_recent_1y_dedup_formatted.csv` | 3,546,898 | `c0ca882a062c8023…` |
 | `data/processed/formatted/history_recent_1y_formatted.csv` | 6,290 | `64493c6568d1d528…` |
 | `data/processed/formatted/近一年就业数据整理表.xlsx` | 1,750,301 | `dd74abf607efe15d…` |
 

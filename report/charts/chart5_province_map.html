@@ -54,28 +54,42 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 var ch=echarts.init(document.getElementById('c'),null,{renderer:'canvas'});
 ch.setOption({
     "backgroundColor": "transparent",
-    "animation": true,
-    "animationThreshold": 2000,
-    "animationDuration": 1000,
-    "animationEasing": "cubicOut",
-    "animationDelay": 0,
-    "animationDurationUpdate": 300,
-    "animationEasingUpdate": "cubicOut",
-    "animationDelayUpdate": 0,
-    "aria": {
-        "enabled": false
-    },
+    "color": [
+        "#c23531",
+        "#2f4554",
+        "#61a0a8",
+        "#d48265",
+        "#749f83",
+        "#ca8622",
+        "#bda29a",
+        "#6e7074",
+        "#546570",
+        "#c4ccd3",
+        "#f05b72",
+        "#ef5b9c",
+        "#f47920",
+        "#905a3d",
+        "#fab27b",
+        "#2a5caa",
+        "#444693",
+        "#726930",
+        "#b2d235",
+        "#6d8346",
+        "#ac6767",
+        "#1d953f",
+        "#6950a1",
+        "#918597"
+    ],
     "series": [
         {
             "type": "map",
             "name": "\u5c97\u4f4d\u6570",
             "label": {
                 "show": false,
-                "margin": 8,
-                "richInheritPlainLabel": true,
-                "valueAnimation": false
+                "position": "top",
+                "margin": 8
             },
-            "map": "china",
+            "mapType": "china",
             "data": [
                 {
                     "name": "\u5317\u4eac",
@@ -203,18 +217,8 @@ ch.setOption({
                 }
             ],
             "roam": false,
-            "aspectScale": 0.75,
-            "nameProperty": "name",
-            "selectedMode": false,
             "zoom": 1,
-            "zlevel": 0,
-            "z": 2,
-            "seriesLayoutBy": "column",
-            "datasetIndex": 0,
-            "mapValueCalculation": "sum",
             "showLegendSymbol": true,
-            "preserveAspect": false,
-            "clip": false,
             "emphasis": {}
         }
     ],
@@ -223,27 +227,10 @@ ch.setOption({
             "data": [
                 "\u5c97\u4f4d\u6570"
             ],
-            "selected": {},
-            "show": true,
-            "padding": 5,
-            "itemGap": 10,
-            "itemWidth": 25,
-            "itemHeight": 14,
-            "backgroundColor": "transparent",
-            "borderColor": "#ccc",
-            "borderRadius": 0,
-            "pageButtonItemGap": 5,
-            "pageButtonPosition": "end",
-            "pageFormatter": "{current}/{total}",
-            "pageIconColor": "#2f4554",
-            "pageIconInactiveColor": "#aaa",
-            "pageIconSize": 15,
-            "animationDurationUpdate": 800,
-            "selector": false,
-            "selectorPosition": "auto",
-            "selectorItemGap": 7,
-            "selectorButtonGap": 10,
-            "triggerEvent": false
+            "selected": {
+                "\u5c97\u4f4d\u6570": true
+            },
+            "show": true
         }
     ],
     "tooltip": {
@@ -253,53 +240,31 @@ ch.setOption({
         "axisPointer": {
             "type": "cross"
         },
-        "showContent": true,
-        "alwaysShowContent": false,
-        "showDelay": 0,
-        "hideDelay": 100,
-        "enterable": false,
-        "confine": false,
-        "appendToBody": false,
-        "transitionDuration": 0.4,
-        "displayTransition": true,
         "textStyle": {
             "color": "#E6EDF7",
             "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-            "fontSize": 12,
-            "richInheritPlainLabel": true
+            "fontSize": 12
         },
         "backgroundColor": "#0E1B30",
         "borderColor": "#22D3EE",
-        "borderWidth": 1,
-        "padding": 5,
-        "order": "seriesAsc"
+        "borderWidth": 1
     },
     "title": [
         {
-            "show": true,
             "text": "\u2464 \u533a\u57df\u5c97\u4f4d\u5206\u5e03\uff08\u7701\u4efd\uff09",
-            "target": "blank",
-            "subtext": "\u6e56\u5317 908 / \u4e0a\u6d77 678 / \u5317\u4eac 569\uff1b\u5730\u56fe\u542b\u5b8c\u6574\u4e2d\u56fd\u7586\u57df",
-            "subtarget": "blank",
+            "subtext": "\u6e56\u5317 908 / \u4e0a\u6d77 678 / \u5317\u4eac 569\uff1b\u4e0d\u542b\u5168\u56fd/\u6e2f\u6fb3\u53f0 10 \u6761\uff08\u5168\u56fd 7\u3001\u9999\u6e2f 3\uff09\uff0c\u5408\u8ba1 3,793",
             "left": "center",
             "top": "2%",
-            "padding": 5,
-            "itemGap": 10,
-            "textAlign": "auto",
-            "textVerticalAlign": "auto",
-            "triggerEvent": false,
             "textStyle": {
                 "color": "#E6EDF7",
                 "fontWeight": "bold",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 15,
-                "richInheritPlainLabel": true
+                "fontSize": 15
             },
             "subtextStyle": {
                 "color": "#6B829E",
                 "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-                "fontSize": 10,
-                "richInheritPlainLabel": true
+                "fontSize": 10
             }
         }
     ],
@@ -312,18 +277,6 @@ ch.setOption({
         "right": "6%",
         "top": "2%",
         "feature": {
-            "saveAsImage": {
-                "type": "png",
-                "backgroundColor": "#0A1628",
-                "connectedBackgroundColor": "#fff",
-                "show": true,
-                "title": "\u4e0b\u8f7d\u56fe\u7247",
-                "pixelRatio": 2
-            },
-            "restore": {
-                "show": true,
-                "title": "\u8fd8\u539f"
-            },
             "dataView": {
                 "show": true,
                 "title": "\u6570\u636e\u89c6\u56fe",
@@ -334,33 +287,23 @@ ch.setOption({
                     "\u5237\u65b0"
                 ],
                 "backgroundColor": "#0E1B30",
-                "textareaColor": "#fff",
-                "textareaBorderColor": "#333",
                 "textColor": "#E6EDF7",
                 "buttonColor": "#22D3EE",
                 "buttonTextColor": "#0A1628"
             },
-            "dataZoom": {
+            "saveAsImage": {
                 "show": true,
-                "title": {},
-                "icon": {},
-                "filterMode": "filter"
+                "title": "\u4e0b\u8f7d\u56fe\u7247",
+                "pixelRatio": 2,
+                "backgroundColor": "#0A1628"
             },
-            "magicType": {
+            "restore": {
                 "show": true,
-                "type": [
-                    "line",
-                    "bar",
-                    "stack",
-                    "tiled"
-                ],
-                "title": {},
-                "icon": {}
+                "title": "\u8fd8\u539f"
             }
         }
     },
     "visualMap": {
-        "show": true,
         "type": "continuous",
         "min": 0,
         "max": 908,
@@ -371,8 +314,7 @@ ch.setOption({
         "textStyle": {
             "color": "#9FB3CC",
             "fontFamily": "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif",
-            "fontSize": 10,
-            "richInheritPlainLabel": true
+            "fontSize": 10
         },
         "inRange": {
             "color": [
@@ -384,17 +326,14 @@ ch.setOption({
             ]
         },
         "calculable": true,
-        "inverse": false,
         "splitNumber": 5,
-        "hoverLink": true,
         "orient": "vertical",
         "left": "left",
         "bottom": "10%",
-        "padding": 5,
         "showLabel": true,
+        "show": true,
         "itemWidth": 10,
-        "itemHeight": 120,
-        "borderWidth": 0
+        "itemHeight": 120
     }
 });
 window.addEventListener('resize',function(){ch.resize();});

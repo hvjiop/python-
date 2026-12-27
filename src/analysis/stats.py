@@ -67,6 +67,9 @@ def save(df: pd.DataFrame, path: Path, cols: list[str]) -> pd.DataFrame:
             out[c] = ""
     out = out[cols]
     for c in out.columns:
+        # Categorical 列不能直接 fillna("")（pandas 2.x 会抛 TypeError），先转 object
+        if isinstance(out[c].dtype, pd.CategoricalDtype):
+            out[c] = out[c].astype(object)
         if pd.api.types.is_float_dtype(out[c]):
             out[c] = out[c].round(2)
         out[c] = out[c].fillna("")
@@ -274,7 +277,8 @@ def chart8_two_wave(df: pd.DataFrame) -> pd.DataFrame:
     w1 = df[df["source"] == "shixiseng_2026W1"]
     w2 = df[df["source"] == "shixiseng_2026-12"]
     if not len(w1) or not len(w2):
-        return pd.DataFrame(columns=["metric", "wave1_value", "wave2_value", "change_rate"])
+        return pd.DataFrame(columns=["metric", "wave1_value", "wave2_value", "change_abs",
+                                     "change_rate", "change_unit", "unit", "note"])
 
     def rate(a: float, b: float) -> float:
         if a in (0, None) or pd.isna(a):
@@ -290,31 +294,50 @@ def chart8_two_wave(df: pd.DataFrame) -> pd.DataFrame:
         return round(float(mask.mean() * 100), 2)
 
     m1, m2 = daily_stats(w1), daily_stats(w2)
+
+    def item(metric, a, b, unit, change_unit, change_rate=None, note=""):
+        abs_change = round(float(b) - float(a), 2)
+        if change_rate is None:
+            change_rate = rate(a, b)
+        return {
+            "metric": metric, "wave1_value": a, "wave2_value": b,
+            "change_abs": abs_change, "change_rate": change_rate,
+            "change_unit": change_unit, "unit": unit, "note": note,
+        }
+
+    # 计数/金额/技能数使用相对变化率；占比类指标使用百分点差（pp），单位分列避免混用
     rows = [
-        ("岗位数", len(w1), len(w2), rate(len(w1), len(w2)), "个"),
-        ("日薪均值", m1[0], m2[0], rate(m1[0], m2[0]), "元/天"),
-        ("日薪中位数", m1[1], m2[1], rate(m1[1], m2[1]), "元/天"),
-        ("AI 相关岗位占比", share(w1, w1["is_ai_related"].astype(str) == "1"),
-         share(w2, w2["is_ai_related"].astype(str) == "1"), 0.0, "%"),
+        item("岗位数", len(w1), len(w2), "个", "relative_pct", note="相对变化率"),
+        item("日薪均值", m1[0], m2[0], "元/天", "relative_pct", note="元/天"),
+        item("日薪中位数", m1[1], m2[1], "元/天", "relative_pct", note="元/天"),
+        item("AI 相关岗位占比", share(w1, w1["is_ai_related"].astype(str) == "1"),
+             share(w2, w2["is_ai_related"].astype(str) == "1"), "%", "pp",
+             change_rate=round(share(w2, w2["is_ai_related"].astype(str) == "1")
+                               - share(w1, w1["is_ai_related"].astype(str) == "1"), 2),
+             note="百分点差"),
         # 技能类指标统一用「仅描述文本」挖掘口径：W1 没有 skills 标签，若用 skills_norm
         # 会让一期含标签、一期纯文本，两期不可比（见 docs/rules.md RULE-R11）。
-        ("人工智能技能占比", share(w1, w1["skills_desc"].str.contains("人工智能")),
-         share(w2, w2["skills_desc"].str.contains("人工智能")), 0.0, "%"),
-        ("Python 技能占比", share(w1, w1["skills_desc"].str.contains("Python")),
-         share(w2, w2["skills_desc"].str.contains("Python")), 0.0, "%"),
-        ("一线城市岗位占比", share(w1, w1["city_tier"] == "一线"),
-         share(w2, w2["city_tier"] == "一线"), 0.0, "%"),
-        ("平均技能数", round(float(to_num(w1["skill_count_desc"]).mean()), 2),
-         round(float(to_num(w2["skill_count_desc"]).mean()), 2), 0.0, "个"),
+        item("人工智能技能占比", share(w1, w1["skills_desc"].str.contains("人工智能")),
+             share(w2, w2["skills_desc"].str.contains("人工智能")), "%", "pp",
+             change_rate=round(share(w2, w2["skills_desc"].str.contains("人工智能"))
+                               - share(w1, w1["skills_desc"].str.contains("人工智能")), 2),
+             note="百分点差；仅描述文本口径"),
+        item("Python 技能占比", share(w1, w1["skills_desc"].str.contains("Python")),
+             share(w2, w2["skills_desc"].str.contains("Python")), "%", "pp",
+             change_rate=round(share(w2, w2["skills_desc"].str.contains("Python"))
+                               - share(w1, w1["skills_desc"].str.contains("Python")), 2),
+             note="百分点差；仅描述文本口径"),
+        item("一线城市岗位占比", share(w1, w1["city_tier"] == "一线"),
+             share(w2, w2["city_tier"] == "一线"), "%", "pp",
+             change_rate=round(share(w2, w2["city_tier"] == "一线")
+                               - share(w1, w1["city_tier"] == "一线"), 2),
+             note="百分点差"),
+        item("平均技能数", round(float(to_num(w1["skill_count_desc"]).mean()), 2),
+             round(float(to_num(w2["skill_count_desc"]).mean()), 2), "个", "relative_pct",
+             note="仅描述文本口径"),
     ]
-    out = pd.DataFrame(rows, columns=["metric", "wave1_value", "wave2_value", "change_rate", "_unit"])
-    for i, (metric, a, b, _, unit) in enumerate(rows):
-        if out.at[i, "change_rate"] == 0.0:
-            if unit == "%":
-                out.at[i, "change_rate"] = round(float(b) - float(a), 2)
-            else:
-                out.at[i, "change_rate"] = rate(a, b)
-    return out[["metric", "wave1_value", "wave2_value", "change_rate"]]
+    return pd.DataFrame(rows)[["metric", "wave1_value", "wave2_value", "change_abs",
+                               "change_rate", "change_unit", "unit", "note"]]
 
 
 # ---------------------------------------------------------------------------
@@ -492,7 +515,8 @@ def main(argv: list[str] | None = None) -> int:
         "chart5": ("chart5_province_map.csv", ["province", "job_count", "headcount_sum"]),
         "chart6": ("chart6_skill_wordcloud.csv", ["skill", "freq", "ratio"]),
         "chart7": ("chart7_kaoyan_line.csv", ["year", "subject", "type_a", "type_b"]),
-        "chart8": ("chart8_two_wave_compare.csv", ["metric", "wave1_value", "wave2_value", "change_rate"]),
+        "chart8": ("chart8_two_wave_compare.csv", ["metric", "wave1_value", "wave2_value", "change_abs",
+                                                   "change_rate", "change_unit", "unit", "note"]),
     }
     for key, (fname, cols) in files.items():
         save(charts[key], out_dir / fname, cols)

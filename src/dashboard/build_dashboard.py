@@ -70,6 +70,21 @@ def load_china_geojson_short() -> str:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
+def build_header_meta() -> dict:
+    """顶栏统计与 KPI/清洗数据同源，禁止手写业务数字。"""
+    import pandas as pd
+    kpi = dl.load_kpi()
+    total = int(float(kpi.loc[kpi["metric_name"] == "岗位总数", "value"].iloc[0]))
+    clean = pd.read_csv(ROOT / "data" / "clean" / "clean_data.csv", dtype=str, keep_default_na=False)
+    city_count = int(clean.loc[~clean["city_std"].isin(["", "未知", "不限"]), "city_std"].nunique())
+    hist_path = ROOT / "data" / "processed" / "history_full.csv"
+    if hist_path.exists():
+        history_count = int(len(pd.read_csv(hist_path, dtype=str, keep_default_na=False)))
+    else:
+        history_count = 0
+    return {"total_jobs": f"{total:,}", "city_count": str(city_count), "history_count": str(history_count)}
+
+
 def build_kpi_cards() -> str:
     """由 kpi_cards.csv 生成 4 张 KPI 卡片的 HTML。"""
     df = dl.load_kpi()
@@ -104,7 +119,7 @@ def get_options() -> dict[str, str]:
     all_charts = C.build_all()
     out = {}
     for cid, ch in all_charts.items():
-        out[cid] = ch.dump_options_with_quotes()
+        out[cid] = ch.dump_options()
     return out
 
 
@@ -153,6 +168,7 @@ def build_dashboard():
     print("[3/5] 生成 KPI 卡片与图表网格 ...")
     kpi_html = build_kpi_cards()
     grid_html = build_chart_grid(options)
+    header_meta = build_header_meta()
 
     # 把所有图表 option 拼成一个 JS 对象： { "id": {...}, ... }
     opt_obj = "{\n" + ",\n".join(f'"{k}": {v}' for k, v in options.items()) + "\n}"
@@ -166,6 +182,9 @@ def build_dashboard():
         "__CHART_OPTIONS__": opt_obj,
         "__KPI_CARDS__": kpi_html,
         "__CHART_GRID__": grid_html,
+        "__TOTAL_JOBS__": header_meta["total_jobs"],
+        "__CITY_COUNT__": header_meta["city_count"],
+        "__HISTORY_COUNT__": header_meta["history_count"],
         "__GENERATED_AT__": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
     for k, v in replacements.items():

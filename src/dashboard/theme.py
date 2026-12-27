@@ -101,25 +101,28 @@ def tooltip(trigger: str = "axis") -> opts.TooltipOpts:
 
 
 def toolbox() -> opts.ToolboxOpts:
-    """工具箱：数据视图 + 图片下载 + 还原。"""
+    """工具箱：数据视图 + 图片下载 + 还原（兼容 pyecharts 1.2.1）。
+
+    1.2.1 没有 ToolBoxFeatureDataViewOpts 等细分类，feature 直接传 ECharts 原生字典。
+    """
     return opts.ToolboxOpts(
         is_show=True,
         pos_right="6%",
         pos_top="2%",
         item_size=12,
-        feature=opts.ToolBoxFeatureOpts(
-            data_view=opts.ToolBoxFeatureDataViewOpts(
-                is_show=True, title="数据视图",
-                lang=["数据视图", "关闭", "刷新"],
-                background_color=BG_PANEL, text_color=TEXT_MAIN,
-                button_color=ACCENT, button_text_color=BG_DEEP,
-            ),
-            save_as_image=opts.ToolBoxFeatureSaveAsImageOpts(
-                is_show=True, title="下载图片", pixel_ratio=2,
-                background_color=BG_DEEP,
-            ),
-            restore=opts.ToolBoxFeatureRestoreOpts(is_show=True, title="还原"),
-        ),
+        feature={
+            "dataView": {
+                "show": True, "title": "数据视图", "readOnly": False,
+                "lang": ["数据视图", "关闭", "刷新"],
+                "backgroundColor": BG_PANEL, "textColor": TEXT_MAIN,
+                "buttonColor": ACCENT, "buttonTextColor": BG_DEEP,
+            },
+            "saveAsImage": {
+                "show": True, "title": "下载图片", "pixelRatio": 2,
+                "backgroundColor": BG_DEEP,
+            },
+            "restore": {"show": True, "title": "还原"},
+        },
         item_gap=10,
     )
 
@@ -141,8 +144,7 @@ def datazoom() -> list:
 
 def visual_map(min_: float, max_: float, name: str, colors: list | None = None) -> opts.VisualMapOpts:
     """视觉映射：颜色深浅表示数值大小。"""
-    return opts.VisualMapOpts(
-        is_show=True,
+    vm = opts.VisualMapOpts(
         min_=min_,
         max_=max_,
         range_text=[name, ""],
@@ -151,14 +153,15 @@ def visual_map(min_: float, max_: float, name: str, colors: list | None = None) 
         pos_left="left",
         pos_bottom="10%",
         orient="vertical",
-        item_width=10,
-        item_height=120,
     )
+    # pyecharts 1.2.1 的 VisualMapOpts 不支持 is_show/item_width/item_height，直接补原生 ECharts 字段
+    vm.opts.update({"show": True, "itemWidth": 10, "itemHeight": 120})
+    return vm
 
 
 def legend_top() -> opts.LegendOpts:
     return opts.LegendOpts(
-        is_show=True, pos_top="7%", pos_left="center",
+        is_show=True, pos_top="15%", pos_left="center",
         textstyle_opts=opts.TextStyleOpts(color=TEXT_SUB, font_size=10, font_family=FONT_FAMILY),
     )
 

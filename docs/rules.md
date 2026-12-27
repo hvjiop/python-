@@ -1,5 +1,8 @@
 # 岗位数据清洗规则（角色 C · RULE-R01 ~ RULE-R17）
 
+> **口径与路径校正提示（2026-12-27，A 维护）**：本文为历史阶段文档，部分路径/样本量/结论已被最终版本替代。引用前请以 docs/交付目录与路径清单.md、docs/接口契约.md（v2.0）、docs/数字对账表.md 与最终数据 data/clean/clean_data.csv（3,803 行）、data/clean/agg/ 为准；旧数字（如 1,173、1,043、42.9%、Python 29.3%）与旧路径（data/agg、src/spider/、src/storage/、logs/requests.jsonl、erify_shots、docs/team）不再代表最终状态。整改要求见 优化任务书/。
+
+
 > 每条规则都写明「做什么 / 为什么 / 怎么验证」，对应代码见 `src/clean/clean.py`，映射表见 `src/clean/dicts.py`。
 > 规则编号在 `quality_report.json` 的 `rule_version: clean-v1` 中生效；口径冲突时以本文档为准。
 
